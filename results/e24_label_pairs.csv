@@ -1,0 +1,32 @@
+rel_diff,treat_row,bawld_row,treat_cls,bawld_cls,study,treat_site,bawld_site,treat_flux,bawld_flux,km
+0.0,118,82,PermBog,PermWet,christensen1993,Toolik Field Station,Toolik,42.8,42.8,0.37066629600042234
+0.0,120,80,PermBog,UpTundra,christensen1993,Toolik Field Station,Toolik,9.2,9.2,0.37066629600042234
+0.0,122,83,PermBog,PermWet,christensen1993,Toolik Field Station,Toolik,61.6,61.6,0.37066629600042234
+0.0,123,81,PermBog,UpTundra,christensen1993,Toolik Field Station,Toolik,22.7,22.7,0.37066629600042234
+0.0,124,300,Fen,Fen,quist2002,Stordalen,Stordalen,322.0,322.0,0.37066629600042234
+0.0,127,296,Bog,Bog,quist2002,Stordalen,Stordalen,28.0,28.0,0.37066629600042234
+0.0,128,295,Bog,Bog,quist2002,Stordalen,Stordalen,14.0,14.0,0.37066629600042234
+0.0,129,297,Bog,Bog,quist2002,Stordalen,Stordalen,32.0,32.0,0.37066629600042234
+0.0,153,117,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,-0.05,-0.05,26.40676529869755
+0.0,154,118,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,0.16,0.16,26.40676529869755
+0.0,155,119,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,0.43,0.43,26.40676529869755
+0.0,518,380,PermBog,Boreal,savage1997,Boreas NSA,Thompson,-0.2,-0.2,43.60784035293602
+0.0,761,250,Fen,PermBog,moosavi1997,OBS,Thompson,0.15,0.15,0.0
+0.0,762,252,Fen,-,moosavi1997,OBS,Thompson,2.83,2.83,0.0
+0.0012207302186216559,254,237,Fen,Fen,moore1994,interior fen,NorthPoint,6.3077,6.3,0.37066629600042234
+0.0020854210112937243,253,240,Fen,Fen,moore1994,coastal fen,NorthPoint,11.0769,11.1,0.37066629599963224
+0.0031250000000000444,392,447,Fen,Fen,van2008,Spasskaya Pad,Yakutsk,32.0,31.9,0.5677761947431057
+0.003289465384924025,710,209,Fen,Marshes,malhotra2015,Stordalen,Stordalen,198.1781,198.83,1.5426193678143232
+0.0035963942644516595,256,241,Fen,Fen,moore1994,interior fen,NorthPoint,12.8462,12.8,0.37066629600042234
+0.003989361702127653,143,420,Fen,Fen,svensson1999,Stordalen,Stordalen,45.12,45.3,0.37066629600042234
+0.004550020681912214,279,232,PermWet,PermBog,moore1994,interior fen,NorthPoint,3.3846,3.4,0.37066629600042234
+0.006748269112792468,255,238,Fen,Fen,moore1994,interior fen,NorthPoint,6.8462,6.8,0.37066629600042234
+0.009533242540547146,252,231,Fen,Fen,moore1994,coastal fen,NorthPoint,3.2308,3.2,0.37066629599963224
+0.010880316518298709,276,234,PermBog,Fen,moore1994,Leduc,NorthPoint,3.5385,3.5,42.1576291663722
+0.014509771030780737,258,235,Fen,Fen,moore1994,tamarack fen,NorthPoint,4.7692,4.7,0.0
+0.015400000000000025,278,227,PermWet,PermBog,moore1994,interior fen,NorthPoint,0.3846,0.4,0.37066629600042234
+0.02,767,255,PermBog,PermBog,moosavi1996,Lemeta Bog,Fairbanks,-0.02,0.0,0.37066629600042234
+0.023017902813299195,802,429,Fen,Fen,trudeau2013,Abeille Peatland,James,39.1,40.0,0.5560000004155634
+0.02499999999999991,269,243,Fen,Fen,moore1994,coastal fen,NorthPoint,16.0,16.4,18.569261987375373
+0.030092592592592497,136,419,PermBog,Bog,svensson1999,Stordalen,Stordalen,25.92,26.7,0.37066629600042234
+0.04761904761904755,215,205,PermBog,PermBog,lund2009,Storflaket,Storflaket,7.56,7.2,5.3225946077947315

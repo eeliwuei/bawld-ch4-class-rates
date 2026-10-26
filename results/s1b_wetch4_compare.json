@@ -1,0 +1,7 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "n_sites": 78,
+ "spearman_class_rates": 0.6695144122613848,
+ "spearman_point_tuned_ridge": -0.5209539948316084,
+ "spearman_wetch4": 0.08642701332405986
+}

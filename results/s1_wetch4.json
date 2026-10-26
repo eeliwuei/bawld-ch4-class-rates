@@ -1,0 +1,17 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "product": "WetCH4 v1 (Ying et al. 2025)",
+ "flux_var": "fch4",
+ "jja_steps": 644,
+ "coords_in_domain": 148,
+ "n_sites": 78,
+ "nonpositive_site_means": 6,
+ "pearson_linear": 0.026758607169480003,
+ "spearman": 0.08643911339729676,
+ "capture_top10": 0.14786274714987346,
+ "capture_oracle": 0.39532299702189366,
+ "random": 0.10256410256410256,
+ "network_bias": -0.06436720521579734,
+ "mean_obs": 64.91412883095788,
+ "mean_pred": 60.7357877790909
+}

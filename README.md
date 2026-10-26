@@ -1,0 +1,17 @@
+# Class-conditional methane rates from boreal–Arctic chamber data
+
+Code, derived data and result files for the analysis of the static-chamber subset of BAWLD-CH4: validation of point prediction from gridded predictors against class-conditional rates, level transfer of class rates, a boreal–Arctic wetland CH4 budget from BAWLD class areas, retransformation of log-scale rate models, and held-out and independent checks.
+
+## Layout
+- `code/` — one script per experiment (`e0`–`e25`, `s1`); `core.py` holds data loading, fold construction, learners and bootstrap helpers; `features.py` the feature-set registry; `figs.py` and `make_supp_tables.py` build every figure and supplementary table from the result files; `audit_numbers.py` checks that numbers in the manuscript text match the result files.
+- `results/` — JSON/CSV result files written by the scripts; each JSON carries a fingerprint of the canonical record table.
+- `data_mirror/` — the canonical record table with study–site blocks and the extraction tables used by the scripts.
+
+## Data sources (not redistributed here unless derived)
+- BAWLD-CH4 (Kuhn et al., 2021, ESSD, doi:10.5194/essd-13-5151-2021; data doi:10.18739/A2DN3ZX1R) and BAWLD land cover (Olefeldt et al., 2021, ESSD, doi:10.5194/essd-13-5127-2021).
+- Gridded wetland and lake CH4 emissions of Kuhn et al. (2025), Zenodo doi:10.5281/zenodo.14991411, and the input tables of their scaling code (github.com/kenziekuhn4/bawldCH4_scaling).
+- Growing-season, non-growing-season and annual CH4 fluxes of Treat et al. (2018), PANGAEA doi:10.1594/PANGAEA.886976.
+- WorldClim 2.1, TerraClimate, ESA WorldCover, ESA CCI Land Cover, GLWD v2, JRC Global Surface Water, PEATMAP, Copernicus GLO-30, SoilGrids 2.0, Obu et al. (2019) permafrost, MODIS, ALOS PALSAR and Sentinel-1/2 (see the manuscript's data availability section).
+
+## Running
+Scripts read and write under the root set in `code/core.py` (`ROOT`); external rasters and tables are expected under `ROOT/ext/`. Python 3.12 with scikit-learn 1.4.2, NumPy 2.2.6, pandas, statsmodels, rasterio, geopandas.

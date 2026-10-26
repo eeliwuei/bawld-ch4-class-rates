@@ -1,0 +1,169 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "structure": {
+  "within_coordinate_SS_share": 0.5425836667309696,
+  "within_site_SS_share": 0.6529943834855194,
+  "within_coordinate_x_class_SS_share": 0.15218778653161177,
+  "coordinate_mean_R2_ceiling": 0.4574163332690304,
+  "n_coords": 148,
+  "coords_with_multiple_classes": 58,
+  "records_at_multiclass_coords": 345,
+  "lat_decimals": [
+   [
+    2,
+    435
+   ],
+   [
+    1,
+    54
+   ],
+   [
+    0,
+    21
+   ]
+  ],
+  "lon_decimals": [
+   [
+    2,
+    131
+   ],
+   [
+    1,
+    99
+   ],
+   [
+    8,
+    78
+   ],
+   [
+    7,
+    70
+   ],
+   [
+    6,
+    68
+   ],
+   [
+    0,
+    35
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    5,
+    3
+   ]
+  ],
+  "max_lat_decimals": 2,
+  "oracle_map": {
+   "7class": {
+    "oracle_coordinate_accuracy": 0.6993736951983298,
+    "majority_class_accuracy": 0.21711899791231734
+   },
+   "4group": {
+    "oracle_coordinate_accuracy": 0.7453027139874739,
+    "majority_class_accuracy": 0.3235908141962422
+   },
+   "2group": {
+    "oracle_coordinate_accuracy": 0.9018789144050104,
+    "majority_class_accuracy": 0.81419624217119
+   }
+  }
+ },
+ "aoa": {
+  "M1_T3": {
+   "frac_inside": 0.9980392156862745,
+   "nse_inside": -0.26353494894434437,
+   "nse_outside": null,
+   "mae_inside": 0.4550284805041759,
+   "mae_outside": 0.2837746591626382,
+   "spearman_DI_abs_error": -0.03999822899586829
+  },
+  "M2_class_HGBR": {
+   "frac_inside": 1.0,
+   "nse_inside": 0.4921646439524232,
+   "nse_outside": null,
+   "mae_inside": 0.2646394973864745,
+   "mae_outside": null,
+   "spearman_DI_abs_error": NaN
+  },
+  "M2_class+clim": {
+   "frac_inside": 0.9470588235294117,
+   "nse_inside": 0.46946818049755346,
+   "nse_outside": 0.7401506256045047,
+   "mae_inside": 0.26956298908616155,
+   "mae_outside": 0.19292710820838332,
+   "spearman_DI_abs_error": -0.06045994914106429
+  }
+ },
+ "value_of_field_information": {
+  "class_mean": {
+   "nse": 0.492164644132405
+  },
+  "+water_table": {
+   "nse": 0.5338013370086538,
+   "delta": 0.041636692876248826,
+   "delta_ci": [
+    0.013378188900942342,
+    0.06571778304036566
+   ],
+   "p_le0": 0.00375,
+   "coverage_of_measurement": 0.7098039215686275,
+   "nse_complete_case": 0.52271310973519,
+   "class_mean_complete_case": 0.46951477710228706
+  },
+  "+vegetation": {
+   "nse": 0.4962414811625627,
+   "delta": 0.0040768370301577095,
+   "delta_ci": [
+    -0.02863085406715441,
+    0.0314902100480619
+   ],
+   "p_le0": 0.405,
+   "coverage_of_measurement": null
+  },
+  "+soil_temperature": {
+   "nse": 0.4897742002473555,
+   "delta": -0.002390443885049498,
+   "delta_ci": [
+    -0.005705721421106599,
+    0.00011195297446429123
+   ],
+   "p_le0": 0.96825,
+   "coverage_of_measurement": 0.696078431372549,
+   "nse_complete_case": 0.47721594544282175,
+   "class_mean_complete_case": 0.47897961341456785
+  },
+  "+water_table+vegetation": {
+   "nse": 0.5135632727061479,
+   "delta": 0.02139862857374286,
+   "delta_ci": [
+    -0.019530527930457665,
+    0.05699617143044265
+   ],
+   "p_le0": 0.14875,
+   "coverage_of_measurement": null
+  },
+  "+water_table+vegetation+soil_temperature": {
+   "nse": 0.5057275764774658,
+   "delta": 0.013562932345060785,
+   "delta_ci": [
+    -0.027515869018050913,
+    0.049232496793568836
+   ],
+   "p_le0": 0.2545,
+   "coverage_of_measurement": null
+  }
+ },
+ "hgbr_wt": {
+  "T4": 0.32862107196534485,
+  "T4+WT": 0.4774718389119549,
+  "CLS+WT": 0.5352346727241413
+ }
+}

@@ -1,0 +1,11 @@
+`%||%` <- function(a, b) if (is.null(a)) b else a
+.libPaths(c("~/Rlib", .libPaths()))
+suppressMessages(library(lme4))
+d <- read.csv("/deepet/zhu_wetland_ai/bg_v2/ext/kuhn2025/BAWLD_Wetland_Cover_Monthly_Temps.csv")
+m <- lmer(data = d, log.CH4 ~ Annual.Temp + Class + WTAv + (1|TotalID), weights = Occ.w, REML = TRUE)
+cat("FIXEF", paste(names(fixef(m)), sprintf("%.5f", fixef(m)), sep = "=", collapse = " "), "\n")
+vc <- as.data.frame(VarCorr(m)); cat("SD", paste(vc$grp, sprintf("%.4f", vc$sdcor), sep = "=", collapse = " "), "\n")
+cat("NOBS", nobs(m), "NGRP", ngrps(m), "\n")
+X <- getME(m, "X"); y <- getME(m, "y"); em <- y - as.vector(X %*% fixef(m))
+cat("DUAN_MARGINAL", sprintf("%.4f", mean(10^em)), "\n")
+cl <- model.frame(m)$Class; s <- tapply(10^em, cl, mean); cat("DUAN_BY_CLASS", paste(names(s), sprintf("%.4f", s), sep = "=", collapse = " "), "\n")

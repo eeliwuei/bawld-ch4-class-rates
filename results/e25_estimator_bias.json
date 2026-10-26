@@ -1,0 +1,624 @@
+{
+ "BAWLD-CH4 chamber, growing-season mean": {
+  "n_records": 390,
+  "n_locations": 113,
+  "classes": {
+   "Bog": 79,
+   "Fen": 104,
+   "Marshes": 29,
+   "PermBog": 76,
+   "PermWet": 102
+  },
+  "class_ratio": {
+   "Bog": {
+    "median": 0.4711973538361518,
+    "backlog10p10": 0.5636272399280006,
+    "backlog10p10_sites": 0.6514619276151543,
+    "geomean_positive": 0.38649499204611276,
+    "backln1p": 0.40627128879418284
+   },
+   "Fen": {
+    "median": 0.6766265288944558,
+    "backlog10p10": 0.6398881335207096,
+    "backlog10p10_sites": 0.702559546895422,
+    "geomean_positive": 0.5508505572282649,
+    "backln1p": 0.5662046835801837
+   },
+   "Marshes": {
+    "median": 0.6031633792746026,
+    "backlog10p10": 0.7015059541433488,
+    "backlog10p10_sites": 0.8136544514247335,
+    "geomean_positive": 0.675773990889659,
+    "backln1p": 0.6787814333581934
+   },
+   "PermBog": {
+    "median": 0.2989292737999854,
+    "backlog10p10": 0.5695915746664669,
+    "backlog10p10_sites": 0.5549759877368886,
+    "geomean_positive": 0.5965067562809951,
+    "backln1p": 0.20531457350225013
+   },
+   "PermWet": {
+    "median": 0.7868882306394123,
+    "backlog10p10": 0.74686610126352,
+    "backlog10p10_sites": 0.7327546097851397,
+    "geomean_positive": 0.6797067012935643,
+    "backln1p": 0.6769935425804939
+   }
+  },
+  "pooled_ratio": {
+   "median": 0.548701255670855,
+   "backlog10p10": 0.5279514053995639,
+   "backlog10p10_sites": 0.6292594924318767,
+   "geomean_positive": 0.4518342590900522,
+   "backln1p": 0.35444357088134815
+  },
+  "budget_factor": {
+   "median": {
+    "factor": 0.6286038347039965,
+    "ci95": [
+     0.533264441378144,
+     0.7663544331192133
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10": {
+    "factor": 0.650946397201542,
+    "ci95": [
+     0.5946492035967733,
+     0.7091974044788931
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10_sites": {
+    "factor": 0.7105098622651924,
+    "ci95": [
+     0.6123112382311262,
+     0.8221382106441512
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "geomean_positive": {
+    "factor": 0.5619824949234319,
+    "ci95": [
+     0.5013810966248367,
+     0.6391032153586411
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backln1p": {
+    "factor": 0.5588736257629918,
+    "ci95": [
+     0.4985534201912674,
+     0.6347468670994258
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   }
+  }
+ },
+ "BAWLD-CH4 eddy covariance, growing-season mean": {
+  "n_records": 27,
+  "n_locations": 15,
+  "classes": {
+   "Bog": 7,
+   "Fen": 5,
+   "Marshes": 4,
+   "PermBog": 4,
+   "PermWet": 7
+  },
+  "class_ratio": {
+   "Bog": {
+    "median": 0.9230400383601054,
+    "backlog10p10": 0.9110540679209175,
+    "backlog10p10_sites": 1.0046334356955982,
+    "geomean_positive": 0.8931882766678989,
+    "backln1p": 0.8953664848859884
+   },
+   "Fen": {
+    "median": 0.12912482065997133,
+    "backlog10p10": 0.3750987200224,
+    "backlog10p10_sites": 1.0851489051677914,
+    "geomean_positive": 0.2531016547757548,
+    "backln1p": 0.2700529604717596
+   },
+   "Marshes": {
+    "median": 0.8173076923076924,
+    "backlog10p10": 0.898072429306907,
+    "backlog10p10_sites": 0.7883898382044624,
+    "geomean_positive": 0.8876077829035356,
+    "backln1p": 0.8887602116714395
+   },
+   "PermBog": {
+    "median": 0.723055934515689,
+    "backlog10p10": 0.6976000977634431,
+    "backlog10p10_sites": 0.6877925806002776,
+    "geomean_positive": 0.9997486991264635,
+    "backln1p": 0.37398362923830586
+   },
+   "PermWet": {
+    "median": 0.6576886940181648,
+    "backlog10p10": 0.8117500714278348,
+    "backlog10p10_sites": 0.8404929330934764,
+    "geomean_positive": 0.7332132481695561,
+    "backln1p": 0.7462858020091079
+   }
+  },
+  "pooled_ratio": {
+   "median": 0.8383664202837016,
+   "backlog10p10": 0.6857987606322791,
+   "backlog10p10_sites": 0.8214484988570985,
+   "geomean_positive": 0.6305975272375908,
+   "backln1p": 0.5518298010461029
+  },
+  "budget_factor": {
+   "median": {
+    "factor": 0.6440232952908008,
+    "ci95": [
+     0.5011258374239789,
+     1.0227517010459042
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10": {
+    "factor": 0.7302469472678123,
+    "ci95": [
+     0.6696821086771085,
+     0.960494840575768
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10_sites": {
+    "factor": 0.9451250575192279,
+    "ci95": [
+     0.752253275654664,
+     1.1550367308064022
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "geomean_positive": {
+    "factor": 0.7145216832129722,
+    "ci95": [
+     0.5976501927488419,
+     1.0298180151239047
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backln1p": {
+    "factor": 0.649924137500112,
+    "ci95": [
+     0.5799680674899941,
+     0.9531024258206399
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   }
+  }
+ },
+ "Treat 2018 chamber, growing-season mean": {
+  "n_records": 392,
+  "n_locations": 54,
+  "classes": {
+   "Bog": 78,
+   "Fen": 215,
+   "Marshes": 15,
+   "PermBog": 49,
+   "PermWet": 35
+  },
+  "class_ratio": {
+   "Bog": {
+    "median": 0.24011956131277296,
+    "backlog10p10": 0.41479106331190574,
+    "backlog10p10_sites": 0.6424672891434478,
+    "geomean_positive": 0.2711902643181726,
+    "backln1p": 0.2531032795916641
+   },
+   "Fen": {
+    "median": 0.4538586781392607,
+    "backlog10p10": 0.5351817072074266,
+    "backlog10p10_sites": 0.5579261790749082,
+    "geomean_positive": 0.390322239726203,
+    "backln1p": 0.4080765763743157
+   },
+   "Marshes": {
+    "median": 0.45309816100141986,
+    "backlog10p10": 0.39233629589307556,
+    "backlog10p10_sites": 0.4931161662062122,
+    "geomean_positive": 0.4913188721651031,
+    "backln1p": 0.189730571551716
+   },
+   "PermBog": {
+    "median": 0.23195940524458394,
+    "backlog10p10": 0.6110916771633672,
+    "backlog10p10_sites": 0.39237273989240795,
+    "geomean_positive": 0.37214720139740787,
+    "backln1p": 0.32068160389490863
+   },
+   "PermWet": {
+    "median": 0.4526562953251304,
+    "backlog10p10": 0.45618244060183016,
+    "backlog10p10_sites": 0.56980183271096,
+    "geomean_positive": 0.3394229545084469,
+    "backln1p": 0.3479976056165564
+   }
+  },
+  "pooled_ratio": {
+   "median": 0.39288260577354617,
+   "backlog10p10": 0.4514088489432535,
+   "backlog10p10_sites": 0.5052614688208762,
+   "geomean_positive": 0.31550969485474417,
+   "backln1p": 0.2977858107100804
+  },
+  "budget_factor": {
+   "median": {
+    "factor": 0.394759895461344,
+    "ci95": [
+     0.31484408950588366,
+     0.6075344273903156
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10": {
+    "factor": 0.47611435621195597,
+    "ci95": [
+     0.4241752218905482,
+     0.5719607896692839
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10_sites": {
+    "factor": 0.5616905194077338,
+    "ci95": [
+     0.4411992873326997,
+     0.7582983207356812
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "geomean_positive": {
+    "factor": 0.3660255662341954,
+    "ci95": [
+     0.30139430403577,
+     0.49546584726978504
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backln1p": {
+    "factor": 0.3266011156506939,
+    "ci95": [
+     0.26642515001152517,
+     0.4435659304645498
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   }
+  }
+ },
+ "Treat 2018 eddy covariance, growing-season mean": {
+  "n_records": 18,
+  "n_locations": 9,
+  "classes": {
+   "Fen": 8,
+   "Marshes": 3,
+   "PermBog": 3,
+   "PermWet": 4
+  },
+  "class_ratio": {
+   "Fen": {
+    "median": 1.0792294205371418,
+    "backlog10p10": 0.778370574003139,
+    "backlog10p10_sites": 0.7051902582549511,
+    "geomean_positive": 0.7323306193394459,
+    "backln1p": 0.7380939767508155
+   },
+   "Marshes": {
+    "median": 0.631284217877095,
+    "backlog10p10": 0.825309494998189,
+    "backlog10p10_sites": 0.825309494998189,
+    "geomean_positive": 0.7889191890161268,
+    "backln1p": 0.793358325814357
+   },
+   "PermBog": {
+    "median": 1.0714289158162653,
+    "backlog10p10": 0.9664680577671725,
+    "backlog10p10_sites": 0.9664680577671725,
+    "geomean_positive": 0.9603010056872128,
+    "backln1p": 0.9610211104436072
+   },
+   "PermWet": {
+    "median": 0.8799016544117646,
+    "backlog10p10": 0.9735617261077973,
+    "backlog10p10_sites": 0.9140024438633817,
+    "geomean_positive": 0.9692229035026083,
+    "backln1p": 0.9697214627870444
+   }
+  },
+  "pooled_ratio": {
+   "median": 0.8462731069933755,
+   "backlog10p10": 0.8314708700833755,
+   "backlog10p10_sites": 0.806510856663365,
+   "geomean_positive": 0.7989814429510845,
+   "backln1p": 0.8030061070231781
+  },
+  "budget_factor": {
+   "median": {
+    "factor": 1.0301354802892648,
+    "ci95": [
+     0.6964432242224043,
+     1.2109555261841785
+    ],
+    "classes_used": [
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10": {
+    "factor": 0.86711739425967,
+    "ci95": [
+     0.7906642405002389,
+     0.9768867366572955
+    ],
+    "classes_used": [
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10_sites": {
+    "factor": 0.823112544444843,
+    "ci95": [
+     0.6509983754664038,
+     1.0219559626552033
+    ],
+    "classes_used": [
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "geomean_positive": {
+    "factor": 0.8399171753423805,
+    "ci95": [
+     0.7456812238616426,
+     0.9719270463841994
+    ],
+    "classes_used": [
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backln1p": {
+    "factor": 0.8432939659496153,
+    "ci95": [
+     0.7454194970671145,
+     0.9734716244068284
+    ],
+    "classes_used": [
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   }
+  }
+ },
+ "Treat 2018 measured annual flux": {
+  "n_records": 158,
+  "n_locations": 48,
+  "classes": {
+   "Bog": 42,
+   "Fen": 67,
+   "Marshes": 22,
+   "PermBog": 15,
+   "PermWet": 12
+  },
+  "class_ratio": {
+   "Bog": {
+    "median": 0.39719506287568407,
+    "backlog10p10": 0.6597239354387882,
+    "backlog10p10_sites": 0.5531809653145773,
+    "geomean_positive": 0.41221888187100664,
+    "backln1p": 0.4348221809162568
+   },
+   "Fen": {
+    "median": 0.8118359655597186,
+    "backlog10p10": 0.7880173789408718,
+    "backlog10p10_sites": 0.7291395756547242,
+    "geomean_positive": 0.6692456228243585,
+    "backln1p": 0.6688388841875653
+   },
+   "Marshes": {
+    "median": 0.8241981017947836,
+    "backlog10p10": 0.7247817312422336,
+    "backlog10p10_sites": 0.5245199496449827,
+    "geomean_positive": 0.5954676724818924,
+    "backln1p": 0.6244787634058893
+   },
+   "PermBog": {
+    "median": 0.3623726712120278,
+    "backlog10p10": 0.8354693808403385,
+    "backlog10p10_sites": 0.3584511446124124,
+    "geomean_positive": 0.49168654183543936,
+    "backln1p": 0.5423589587238276
+   },
+   "PermWet": {
+    "median": 0.9599518883708602,
+    "backlog10p10": 0.9609118211297348,
+    "backlog10p10_sites": 0.9656225590962839,
+    "geomean_positive": 0.8849716304833681,
+    "backln1p": 0.9052352887278713
+   }
+  },
+  "pooled_ratio": {
+   "median": 0.5322807989441729,
+   "backlog10p10": 0.6659780708562305,
+   "backlog10p10_sites": 0.5684723041807629,
+   "geomean_positive": 0.47135494186777327,
+   "backln1p": 0.48688424962658666
+  },
+  "budget_factor": {
+   "median": {
+    "factor": 0.678845818797131,
+    "ci95": [
+     0.5927677385844894,
+     0.8741208821979476
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10": {
+    "factor": 0.7526072544791561,
+    "ci95": [
+     0.7156995166568682,
+     0.8309412515219601
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backlog10p10_sites": {
+    "factor": 0.6335812956755198,
+    "ci95": [
+     0.5314675931305382,
+     0.814300018735652
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "geomean_positive": {
+    "factor": 0.5846998399334488,
+    "ci95": [
+     0.5220247189025125,
+     0.7188328263055986
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   },
+   "backln1p": {
+    "factor": 0.5998327055796969,
+    "ci95": [
+     0.5466198682929863,
+     0.7192176901191727
+    ],
+    "classes_used": [
+     "Bog",
+     "Fen",
+     "Marshes",
+     "PermBog",
+     "PermWet"
+    ]
+   }
+  }
+ }
+}

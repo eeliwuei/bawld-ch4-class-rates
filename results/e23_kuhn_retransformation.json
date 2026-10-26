@@ -1,0 +1,261 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "A_residuals": {
+  "n_records": 287,
+  "n_TotalID": 112,
+  "mean_marginal_residual": -0.018479644701807157,
+  "sd_marginal_residual": 0.30070943616748796,
+  "smearing_unweighted": 1.2134067230036338,
+  "smearing_Occw_weighted": 1.2537803416302329,
+  "smearing_by_class": {
+   "Bog": 1.2804937569677863,
+   "Fen": 1.2591369241294548,
+   "Marshes": 1.2635818161849042,
+   "PermBog": 1.1964347404682363,
+   "PermWet": 1.132690311527082
+  }
+ },
+ "A_records_check": {
+  "mean_CH4Av": 68.24090622090593,
+  "mean_backtransformed": 54.67496917815371,
+  "mean_smeared": 68.47704241082452
+ },
+ "A_records_check_by_class": {
+  "Bog": {
+   "n": 55,
+   "observed": 33.225966363636374,
+   "backtransformed": 22.729723097129686,
+   "smeared": 29.714466048104473,
+   "smeared_by_class": 31.91020609315892
+  },
+  "Fen": {
+   "n": 69,
+   "observed": 84.6469845710145,
+   "backtransformed": 64.27953128211725,
+   "smeared": 80.1312826392798,
+   "smeared_by_class": 83.52810054434273
+  },
+  "Marshes": {
+   "n": 19,
+   "observed": 209.64736842105265,
+   "backtransformed": 172.28936172074015,
+   "smeared": 211.19113704398737,
+   "smeared_by_class": 220.3375227542798
+  },
+  "PermBog": {
+   "n": 60,
+   "observed": 8.338166666666668,
+   "backtransformed": 5.129086594074739,
+   "smeared": 8.357735386154436,
+   "smeared_by_class": 8.100964792703282
+  },
+  "PermWet": {
+   "n": 84,
+   "observed": 88.49380952380953,
+   "backtransformed": 76.48869829742081,
+   "smeared": 94.94596797792332,
+   "smeared_by_class": 87.96491061807738
+  }
+ },
+ "A_all_records_class_means": {
+  "Bog": 43.45032732558139,
+  "Fen": 79.61004562146789,
+  "Marshes": 171.61159467969696,
+  "PermBog": 7.78075,
+  "PermWet": 81.53651376146789
+ },
+ "A_coefficients_used_for_residuals": "means of the 200 published coefficient draws",
+ "A_refit": {
+  "coef": {
+   "I": 1.6504449341668603,
+   "Annual.Temp": 0.002335030027088074,
+   "WTAv": 0.01098283133196541,
+   "Fen": 0.28724593822935884,
+   "Marshes": 0.5798480342925282,
+   "PermBog": -0.22523109621906204,
+   "PermWet": 0.30066444267957393
+  },
+  "published_central": {
+   "I": 1.65,
+   "Annual.Temp": 0.0023,
+   "WTAv": 0.011,
+   "Fen": 0.29,
+   "Marshes": 0.58,
+   "PermBog": -0.23,
+   "PermWet": 0.3
+  },
+  "sigma_u": 0.19399513608392457,
+  "sigma_e": 0.22539128615381268,
+  "max_abs_diff_vs_published": 0.004768903780937972,
+  "smearing_unweighted": 1.2060046916137313,
+  "lognormal_factor": 1.2535395559826241
+ },
+ "A_scaling": {
+  "uncorrected": {
+   "gs_total": 21.25951959385602,
+   "annual_total": 25.77738128022523,
+   "annual_by_class": {
+    "Bog": 3.6614180329682693,
+    "Fen": 11.410249857667873,
+    "Marshes": 5.304449658345593,
+    "PermBog": 1.0438989902378633,
+    "PermWet": 4.357364741005633
+   }
+  },
+  "smeared_unweighted": {
+   "gs_total": 26.844649135039404,
+   "annual_total": 32.59868888132446,
+   "annual_by_class": {
+    "Bog": 4.825314112668874,
+    "Fen": 14.231660146616608,
+    "Marshes": 6.502701689256776,
+    "PermBog": 1.6327895112299489,
+    "PermWet": 5.406223421552252
+   }
+  },
+  "smeared_Occw_weighted": {
+   "gs_total": 27.901278874262996,
+   "annual_total": 33.88918651769374,
+   "annual_by_class": {
+    "Bog": 5.0455072527042315,
+    "Fen": 14.765432191807703,
+    "Marshes": 6.729394503024092,
+    "PermBog": 1.7441995032523132,
+    "PermWet": 5.604653066905395
+   }
+  },
+  "smeared_by_class": {
+   "gs_total": 27.521926000835904,
+   "annual_total": 33.407349696696656,
+   "annual_by_class": {
+    "Bog": 5.191199192251342,
+    "Fen": 14.836250565119448,
+    "Marshes": 6.784428555493278,
+    "PermBog": 1.585955749402452,
+    "PermWet": 5.009515634430137
+   }
+  },
+  "kuhn_SI": {
+   "gs": 21.26,
+   "annual": 25.78,
+   "classmean_annual": 33.17,
+   "median_annual": 21.35
+  },
+  "k0": 0.8762797154259934,
+  "uncorrected_our_season": {
+   "gs_total": 21.25951959385602,
+   "annual_total": 19.81388522830489,
+   "annual_by_class": {
+    "Bog": 2.8890039880166793,
+    "Fen": 8.916932411677061,
+    "Marshes": 4.091640715283982,
+    "PermBog": 0.6584922375413651,
+    "PermWet": 3.2578158757858025
+   }
+  },
+  "smeared_by_class_our_season": {
+   "gs_total": 27.521926000835904,
+   "annual_total": 25.669303075229905,
+   "annual_by_class": {
+    "Bog": 4.096003452529311,
+    "Fen": 11.594266479623315,
+    "Marshes": 5.233235399453656,
+    "PermBog": 1.000389987015192,
+    "PermWet": 3.745407756608431
+   }
+  },
+  "smeared_unweighted_our_season": {
+   "gs_total": 26.844649135039404,
+   "annual_total": 25.016979857795526,
+   "annual_by_class": {
+    "Bog": 3.8073196153351296,
+    "Fen": 11.121794153190084,
+    "Marshes": 5.015922913780234,
+    "PermBog": 1.0299299890490983,
+    "PermWet": 4.042013186440982
+   }
+  }
+ },
+ "F_random_intercept": {
+  "n_records": 390,
+  "n_blocks": 49,
+  "sigma_block": 0.21508196264258103,
+  "sigma_resid": 0.2998753007441311,
+  "implied_median_abs_log10_ratio_by_class": {
+   "Bog": 0.20585415049769976,
+   "Fen": 0.1741341828575235,
+   "Marshes": 0.15655322591465592,
+   "PermBog": 0.35668133602922225,
+   "PermWet": 0.16929826912182228
+  },
+  "implied_median_abs_log10_ratio_pooled": 0.1741341828575235,
+  "implied_with_nonpositive_unbounded": {
+   "Bog": 0.20773445886304587,
+   "Fen": 0.17415538540164574,
+   "Marshes": 0.15655322591465592,
+   "PermBog": 0.48544661991060334,
+   "PermWet": 0.16929989120086852
+  },
+  "share_draws_nonpositive_flux": {
+   "Bog": 0.007335,
+   "Fen": 0.000125,
+   "Marshes": 0.0,
+   "PermBog": 0.242955,
+   "PermWet": 3e-05
+  },
+  "measured_level_transfer_median_abs_log10": [
+   0.148,
+   0.195,
+   0.196
+  ]
+ },
+ "B_season": {
+  "n_records": 33,
+  "n_sites": 14,
+  "median_D_eff": 123.02307696093017,
+  "range_D_eff": [
+   11.03202846975089,
+   524.5901639344263
+  ],
+  "sites_in_capped_cells": [
+   "Salmisuo",
+   "WesternNew"
+  ],
+  "median_D0": 153.0,
+  "median_kuhn_days": 180.72289156626508,
+  "median_gsd_cell": 150.0,
+  "median_ratio_Deff_over_D0": 0.8762797154259934,
+  "median_ratio_Deff_over_kuhn": 0.7114285714285714,
+  "site_median_ratio_Deff_over_kuhn": 0.7300925925925925,
+  "site_median_ratio_Deff_over_D0": 0.878772446970203,
+  "share_records_Deff_below_kuhn": 0.7575757575757576,
+  "median_reported_GrowSL": null,
+  "n_reported_GrowSL": 0,
+  "by_class": {
+   "Bog": {
+    "n": 3,
+    "ratio_Deff_over_kuhn": 0.35966666666666663
+   },
+   "Fen": {
+    "n": 10,
+    "ratio_Deff_over_kuhn": 0.9066366666666665
+   },
+   "Marshes": {
+    "n": 4,
+    "ratio_Deff_over_kuhn": 0.8325037429033071
+   },
+   "PermBog": {
+    "n": 3,
+    "ratio_Deff_over_kuhn": 0.5833333333333333
+   },
+   "PermWet": {
+    "n": 13,
+    "ratio_Deff_over_kuhn": 0.6339557291666666
+   }
+  },
+  "ratio_Deff_over_kuhn_site_bootstrap_ci95": [
+   0.5821666666666666,
+   0.9532112060301507
+  ]
+ }
+}

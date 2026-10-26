@@ -1,0 +1,427 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "loso_bawld": {
+  "ours_leave_site_out": {
+   "n": 33,
+   "n_sites": 14,
+   "median_abs_log10": 0.12031040582794159,
+   "median_log10_bias": -0.01339083704806737,
+   "within_x2": 0.7878787878787878,
+   "sum_ratio": 0.9155807526310071,
+   "median_abs_log10_ci95": [
+    0.08213995233635764,
+    0.2329448804780094
+   ],
+   "median_log10_bias_ci95": [
+    -0.11109066435074122,
+    0.03869563607318828
+   ],
+   "sum_ratio_ci95": [
+    0.7845993144781628,
+    1.075975375267745
+   ]
+  },
+  "kuhn_season_term": {
+   "n": 33,
+   "n_sites": 14,
+   "median_abs_log10": 0.16702658160818865,
+   "median_log10_bias": 0.14786869725453936,
+   "within_x2": 0.7575757575757576,
+   "sum_ratio": 1.2792330066927264,
+   "median_abs_log10_ci95": [
+    0.12967897732470327,
+    0.23719258752531042
+   ],
+   "median_log10_bias_ci95": [
+    0.024076811037456406,
+    0.23582386760966928
+   ],
+   "sum_ratio_ci95": [
+    1.0556702127964344,
+    1.6081896387017545
+   ]
+  },
+  "ours_minus_kuhn": {
+   "diff_median_abs_log10": -0.04671617578024706,
+   "ci95": [
+    -0.1155134617817277,
+    0.04528922201060326
+   ],
+   "share_le0": 0.91425
+  },
+  "k_range_over_folds": [
+   0.8450046685340804,
+   0.8960573476702509
+  ]
+ },
+ "treat_season_screen": {
+  "n_candidate": 27,
+  "n_implausible_D_eff_ge_365": 7,
+  "n_copy_annual": 4,
+  "n_season_too_long": 3,
+  "max_gsl_in_table": 210.0,
+  "implied_season_days_flagged": [
+   301.0,
+   365.0,
+   367.0
+  ],
+  "implausible_refs": [
+   "Aurela et al. 2002",
+   "Friborg et al. in prep.",
+   "Hargreaves et al. 2001",
+   "Rask et al. 2002"
+  ]
+ },
+ "treat_season": {
+  "plausible": {
+   "n_records": 20,
+   "n_locations": 8,
+   "methods": {
+    "Chambers": 12,
+    "EC": 6,
+    "Autochambers": 2
+   },
+   "ours": {
+    "n": 20,
+    "n_sites": 8,
+    "median_abs_log10": 0.07760927152120999,
+    "median_log10_bias": 0.018643909620046067,
+    "within_x2": 0.75,
+    "sum_ratio": 1.225008912676795,
+    "median_abs_log10_ci95": [
+     0.04144893205620475,
+     0.3257088116074913
+    ],
+    "median_log10_bias_ci95": [
+     -0.25947448717003974,
+     0.0969652728308149
+    ],
+    "sum_ratio_ci95": [
+     0.6709820785067351,
+     2.0916107266615733
+    ]
+   },
+   "kuhn_season_term": {
+    "n": 20,
+    "n_sites": 8,
+    "median_abs_log10": 0.1070399866067023,
+    "median_log10_bias": 0.08438238730368605,
+    "within_x2": 0.9,
+    "sum_ratio": 1.4583437164098791,
+    "median_abs_log10_ci95": [
+     0.08438243973343257,
+     0.2303503302480811
+    ],
+    "median_log10_bias_ci95": [
+     -0.186684332569809,
+     0.18793224753630833
+    ],
+    "sum_ratio_ci95": [
+     0.8693820665319302,
+     2.480938989936708
+    ]
+   }
+  },
+  "all_including_implausible": {
+   "n_records": 27,
+   "n_locations": 10,
+   "methods": {
+    "Chambers": 16,
+    "EC": 9,
+    "Autochambers": 2
+   },
+   "ours": {
+    "n": 27,
+    "n_sites": 10,
+    "median_abs_log10": 0.11151522184298564,
+    "median_log10_bias": -0.045702230813842316,
+    "within_x2": 0.5555555555555556,
+    "sum_ratio": 0.953546252302552,
+    "median_abs_log10_ci95": [
+     0.045702230813842316,
+     0.703055905842271
+    ],
+    "median_log10_bias_ci95": [
+     -0.6215309776223936,
+     0.021244558892696535
+    ],
+    "sum_ratio_ci95": [
+     0.3999804429075575,
+     1.6367036758475482
+    ]
+   },
+   "kuhn_season_term": {
+    "n": 27,
+    "n_sites": 10,
+    "median_abs_log10": 0.16010482411524884,
+    "median_log10_bias": 0.019585342616511802,
+    "within_x2": 0.6666666666666666,
+    "sum_ratio": 1.1371511747859833,
+    "median_abs_log10_ci95": [
+     0.08952189690913225,
+     0.6638055872727677
+    ],
+    "median_log10_bias_ci95": [
+     -0.38643950980658015,
+     0.11012917870971242
+    ],
+    "sum_ratio_ci95": [
+     0.4951642276660517,
+     1.9271114055363459
+    ]
+   }
+  },
+  "plausible_gs_rebuilt": {
+   "n_records": 20,
+   "n_locations": 8,
+   "methods": {
+    "Chambers": 12,
+    "EC": 6,
+    "Autochambers": 2
+   },
+   "ours": {
+    "n": 20,
+    "n_sites": 8,
+    "median_abs_log10": 0.05282860689709512,
+    "median_log10_bias": 0.018643962020448396,
+    "within_x2": 0.95,
+    "sum_ratio": 1.1181905837629689,
+    "median_abs_log10_ci95": [
+     0.04144794497506134,
+     0.19873884211145992
+    ],
+    "median_log10_bias_ci95": [
+     -0.13577917081116664,
+     0.0969652728308149
+    ],
+    "sum_ratio_ci95": [
+     0.8156846296851772,
+     1.5939772955580978
+    ]
+   },
+   "kuhn_season_term": {
+    "n": 20,
+    "n_sites": 8,
+    "median_abs_log10": 0.08438243970408836,
+    "median_log10_bias": 0.08438243970408836,
+    "within_x2": 0.9,
+    "sum_ratio": 1.3427968339091714,
+    "median_abs_log10_ci95": [
+     0.04969946446371871,
+     0.18793224753630833
+    ],
+    "median_log10_bias_ci95": [
+     -0.030364473471906135,
+     0.18793224753630833
+    ],
+    "sum_ratio_ci95": [
+     1.0562555851151574,
+     1.8956162246393462
+    ]
+   }
+  },
+  "plausible_chambers": {
+   "n_records": 14,
+   "n_locations": 4,
+   "methods": {
+    "Chambers": 12,
+    "Autochambers": 2
+   },
+   "ours": {
+    "n": 14,
+    "n_sites": 4,
+    "median_abs_log10": 0.04602875514478504,
+    "median_log10_bias": 0.021244506462949966,
+    "within_x2": 0.7142857142857143,
+    "sum_ratio": 1.3088263468213395,
+    "median_abs_log10_ci95": [
+     0.04144893205620475,
+     0.36002930757278445
+    ],
+    "median_log10_bias_ci95": [
+     -0.36002930757278445,
+     0.3030197552639393
+    ],
+    "sum_ratio_ci95": [
+     0.4401311909191472,
+     2.6010318037673286
+    ]
+   },
+   "kuhn_season_term": {
+    "n": 14,
+    "n_sites": 4,
+    "median_abs_log10": 0.09705435490303654,
+    "median_log10_bias": 0.08438238730368605,
+    "within_x2": 0.8571428571428571,
+    "sum_ratio": 1.5269038261337684,
+    "median_abs_log10_ci95": [
+     0.08438243973343257,
+     0.36615763610467544
+    ],
+    "median_log10_bias_ci95": [
+     -0.2303503302480811,
+     0.36615763610467544
+    ],
+    "sum_ratio_ci95": [
+     0.5932819345564073,
+     3.016153413654619
+    ]
+   }
+  },
+  "k0_from_bawld": 0.8762797154259934
+ },
+ "treat_class_rates": {
+  "in_domain": {
+   "n_records": 77,
+   "n_locations": 8,
+   "classes": {
+    "Fen": 49,
+    "Bog": 16,
+    "Marshes": 6,
+    "PermWet": 5,
+    "PermBog": 1
+   },
+   "locations_by_class": {
+    "Bog": 2,
+    "Fen": 6,
+    "Marshes": 2,
+    "PermBog": 1,
+    "PermWet": 2
+   },
+   "nse_class_means": 0.09070091692699112,
+   "nse_gain_over_wetland_mean": 0.09635790502158226,
+   "nse_gain_ci95": [
+    -0.1126578877736045,
+    0.33825685420831886
+   ],
+   "nse_ceiling_own_class_means": 0.15759154061010883,
+   "contrast_vs_fen": {
+    "Bog": [
+     0.47252617966250643,
+     0.5155441367857109
+    ],
+    "Fen": [
+     1.0,
+     1.0
+    ],
+    "Marshes": [
+     0.6563114223219382,
+     2.2374906238443
+    ],
+    "PermBog": [
+     0.0020957502077893564,
+     0.08865205530554933
+    ],
+    "PermWet": [
+     0.6446678533175021,
+     1.0306042153028103
+    ]
+   },
+   "level_ratio": {
+    "Bog": 1.0731341249772206,
+    "Fen": 1.1708303792010382,
+    "Marshes": 0.34343355153413163,
+    "PermBog": 0.027678636462961613,
+    "PermWet": 0.7323827090467288
+   }
+  },
+  "all_independent": {
+   "n_records": 136,
+   "n_locations": 25,
+   "classes": {
+    "Fen": 76,
+    "Bog": 42,
+    "Marshes": 9,
+    "PermWet": 8,
+    "PermBog": 1
+   },
+   "locations_by_class": {
+    "Bog": 9,
+    "Fen": 16,
+    "Marshes": 4,
+    "PermBog": 1,
+    "PermWet": 3
+   },
+   "nse_class_means": 0.15623488193726387,
+   "nse_gain_over_wetland_mean": 0.1612569311807479,
+   "nse_gain_ci95": [
+    0.02409466628565392,
+    0.3233908853983592
+   ],
+   "nse_ceiling_own_class_means": 0.18471450546574109,
+   "contrast_vs_fen": {
+    "Bog": [
+     0.4200164529278231,
+     0.5155441367857109
+    ],
+    "Fen": [
+     1.0,
+     1.0
+    ],
+    "Marshes": [
+     2.308552083961834,
+     2.2374906238443
+    ],
+    "PermBog": [
+     0.0019463242693012112,
+     0.08865205530554933
+    ],
+    "PermWet": [
+     0.43841830011930966,
+     1.0306042153028103
+    ]
+   },
+   "level_ratio": {
+    "Bog": 1.027114246716659,
+    "Fen": 1.260719012345072,
+    "Marshes": 1.3007587483155636,
+    "PermBog": 0.027678636462961613,
+    "PermWet": 0.5363089711000469
+   }
+  }
+ },
+ "label_agreement": {
+  "n_pairs": 31,
+  "n_studies": 12,
+  "n_bawld_wetland": 27,
+  "agreement_among_wetland_pairs": 0.7037037037037037,
+  "n_bawld_not_wetland": 4,
+  "bawld_not_wetland_classes": {
+   "UpTundra": 2,
+   "Boreal": 1,
+   "-": 1
+  },
+  "confusion_wetland": {
+   "Bog": {
+    "Bog": 3,
+    "Fen": 0,
+    "PermBog": 1,
+    "PermWet": 0
+   },
+   "Fen": {
+    "Bog": 0,
+    "Fen": 11,
+    "PermBog": 1,
+    "PermWet": 0
+   },
+   "Marshes": {
+    "Bog": 0,
+    "Fen": 1,
+    "PermBog": 0,
+    "PermWet": 0
+   },
+   "PermBog": {
+    "Bog": 0,
+    "Fen": 1,
+    "PermBog": 2,
+    "PermWet": 2
+   },
+   "PermWet": {
+    "Bog": 0,
+    "Fen": 0,
+    "PermBog": 2,
+    "PermWet": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "n": 35,
+ "n_sites": 15,
+ "n_with_class": 30,
+ "sites_shared_with_chamber": [
+  "Barrow",
+  "Chokurdakh",
+  "Fairbanks",
+  "Interior",
+  "James",
+  "Lena",
+  "Stordalen",
+  "Yukon",
+  "Zackenberg"
+ ],
+ "M2_classmean_log": {
+  "nse": 0.018,
+  "ci_site_bootstrap": [
+   -1.018,
+   0.336
+  ],
+  "spearman": 0.434,
+  "mean_bias_log10": 0.01,
+  "nse_classed_only": 0.027
+ },
+ "M2_classmean_raw": {
+  "nse": -0.163,
+  "ci_site_bootstrap": [
+   -1.929,
+   0.441
+  ],
+  "spearman": 0.399,
+  "mean_bias_log10": 0.155,
+  "nse_classed_only": -0.162
+ },
+ "M1_hgb": {
+  "nse": -0.433,
+  "ci_site_bootstrap": [
+   -1.45,
+   0.082
+  ],
+  "spearman": 0.063,
+  "mean_bias_log10": -0.204,
+  "nse_classed_only": -0.411
+ },
+ "M1_ridge": {
+  "nse": -0.085,
+  "ci_site_bootstrap": [
+   -0.614,
+   0.051
+  ],
+  "spearman": 0.019,
+  "mean_bias_log10": -0.082,
+  "nse_classed_only": -0.055
+ },
+ "null": {
+  "nse": -0.069,
+  "ci_site_bootstrap": [
+   -0.501,
+   -0.003
+  ],
+  "spearman": -0.394,
+  "mean_bias_log10": -0.07,
+  "nse_classed_only": -0.071
+ }
+}

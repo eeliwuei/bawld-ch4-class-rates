@@ -1,0 +1,24 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "tc_vs_worldclim_maat": {
+  "n": 509,
+  "r": 0.9705812902205425,
+  "bias": 0.7290666245561452
+ },
+ "tc_samp_vs_AveGridTemp": {
+  "n": 495,
+  "r": 0.7062256467768281,
+  "bias": 2.331431986878788
+ },
+ "cci_records_using_1992_map": 108,
+ "cci_records_target_before_1992": 104,
+ "worldcover_water_coords": 13,
+ "hand_fix_records_changed": 19,
+ "lat_decimals": {
+  "2": 435,
+  "1": 54,
+  "0": 21
+ },
+ "records_lat_le1_decimal": 75,
+ "coords_lat_le1_decimal": 24
+}

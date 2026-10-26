@@ -1,0 +1,209 @@
+{
+ "n_records": 287,
+ "n_groups": 112,
+ "refit": {
+  "beta": {
+   "(Intercept)": 1.65044,
+   "Annual.Temp": 0.00234,
+   "ClassFen": 0.28725,
+   "ClassMarshes": 0.57985,
+   "ClassPermBog": -0.22523,
+   "ClassPermWet": 0.30066,
+   "WTAv": 0.01098
+  },
+  "sigma_u": 0.19399515133067355,
+  "sigma_e": 0.22539128215811824
+ },
+ "smearing": {
+  "duan_marginal": 1.2060046909990854,
+  "duan_marginal_weighted": 1.2455304046752393,
+  "duan_conditional": 1.108118669816661,
+  "lognormal_parametric": 1.2535395700313545,
+  "duan_marginal_by_class": {
+   "Bog": 1.2690738726314617,
+   "Fen": 1.2515058031744273,
+   "Marshes": 1.2628675473591118,
+   "PermBog": 1.1689284570684377,
+   "PermWet": 1.1409546676076463
+  }
+ },
+ "smearing_bootstrap": {
+  "n": 500,
+  "duan_marginal_ci95": [
+   1.1061566520013386,
+   1.319564610795653
+  ],
+  "by_class_ci95": {
+   "Bog": [
+    1.069406039243161,
+    1.5473190319349008
+   ],
+   "Fen": [
+    0.9129057447808253,
+    1.4721584877198486
+   ],
+   "Marshes": [
+    0.9894489836389703,
+    1.5514751415685804
+   ],
+   "PermBog": [
+    1.0528920492147835,
+    1.311411828449853
+   ],
+   "PermWet": [
+    0.9791894135997111,
+    1.3942755507837563
+   ]
+  }
+ },
+ "within_data_class_means": {
+  "Bog": {
+   "n": 55,
+   "arithmetic_mean": 33.225966363636374,
+   "naive_mean_prediction": 23.00024290528341,
+   "smeared_mean_prediction": 29.798447747881074,
+   "smeared_by_class_mean_prediction": 31.879746061586935
+  },
+  "Fen": {
+   "n": 69,
+   "arithmetic_mean": 84.6469845710145,
+   "naive_mean_prediction": 64.69274710816092,
+   "smeared_mean_prediction": 80.07980339605045,
+   "smeared_by_class_mean_prediction": 83.47840646090329
+  },
+  "Marshes": {
+   "n": 19,
+   "arithmetic_mean": 209.64736842105265,
+   "naive_mean_prediction": 171.94510120296755,
+   "smeared_mean_prediction": 209.42664555508213,
+   "smeared_by_class_mean_prediction": 219.77256371019695
+  },
+  "PermBog": {
+   "n": 60,
+   "arithmetic_mean": 8.338166666666668,
+   "naive_mean_prediction": 5.432755924699071,
+   "smeared_mean_prediction": 8.611976040231008,
+   "smeared_by_class_mean_prediction": 8.039787571372278
+  },
+  "PermWet": {
+   "n": 84,
+   "arithmetic_mean": 88.49380952380953,
+   "naive_mean_prediction": 75.80814346596988,
+   "smeared_mean_prediction": 93.4850235458822,
+   "smeared_by_class_mean_prediction": 87.90320180624488
+  }
+ },
+ "upscale_reproduced": {
+  "gs_by_class": {
+   "Bog": 3.0389769673636633,
+   "Fen": 9.470507381864333,
+   "Marshes": 4.402693216426842,
+   "PermBog": 0.7307292931665043,
+   "PermWet": 3.616612735034675
+  },
+  "annual_by_class": {
+   "Bog": 3.6614180329682693,
+   "Fen": 11.410249857667873,
+   "Marshes": 5.304449658345593,
+   "PermBog": 1.0438989902378633,
+   "PermWet": 4.357364741005632
+  },
+  "gs_total": 21.25951959385602,
+  "annual_total": 25.77738128022523
+ },
+ "upscale_smeared_global": {
+  "gs_by_class": {
+   "Bog": 3.9715037433230145,
+   "Fen": 11.731053393058653,
+   "Marshes": 5.362746371223777,
+   "PermBog": 1.1286546521770517,
+   "PermWet": 4.4569702384801015
+  },
+  "annual_by_class": {
+   "Bog": 4.784944269063874,
+   "Fen": 14.133799268745367,
+   "Marshes": 6.461140206293707,
+   "PermBog": 1.6123637888243596,
+   "PermWet": 5.3698436608194
+  },
+  "gs_total": 26.650928398262597,
+  "annual_total": 32.36209119374671
+ },
+ "upscale_smeared_global_ci95": [
+  29.170560122072903,
+  35.99190722384129
+ ],
+ "upscale_smeared_by_class": {
+  "gs_by_class": {
+   "Bog": 4.257000643052815,
+   "Fen": 12.230349584490192,
+   "Marshes": 5.627746961134861,
+   "PermBog": 1.0570369932487051,
+   "PermWet": 4.191610867335785
+  },
+  "annual_by_class": {
+   "Bog": 5.1289164374130305,
+   "Fen": 14.735360945168907,
+   "Marshes": 6.780418025463688,
+   "PermBog": 1.5100528474981503,
+   "PermWet": 5.050133575103356
+  },
+  "gs_total": 27.36374504926236,
+  "annual_total": 33.20488183064713
+ },
+ "upscale_smeared_weighted": {
+  "gs_by_class": {
+   "Bog": 4.1504258162290135,
+   "Fen": 12.164779896843148,
+   "Marshes": 5.546949876136004,
+   "PermBog": 1.2050038058223034,
+   "PermWet": 4.618207974891352
+  },
+  "annual_by_class": {
+   "Bog": 5.000513031601222,
+   "Fen": 14.656361321497771,
+   "Marshes": 6.683072139922897,
+   "PermBog": 1.7214340083175763,
+   "PermWet": 5.564105993845002
+  },
+  "gs_total": 27.68536736992182,
+  "annual_total": 33.62548649518447
+ },
+ "upscale_smeared_parametric": {
+  "gs_by_class": {
+   "Bog": 4.186681112705231,
+   "Fen": 12.252666666367451,
+   "Marshes": 5.584275358532242,
+   "PermBog": 1.2204745700279647,
+   "PermWet": 4.650879862947417
+  },
+  "annual_by_class": {
+   "Bog": 5.0441941116930495,
+   "Fen": 14.762248995623438,
+   "Marshes": 6.728042600641256,
+   "PermBog": 1.7435351000399495,
+   "PermWet": 5.603469714394479
+  },
+  "gs_total": 27.894977570580306,
+  "annual_total": 33.88149052239217
+ },
+ "kuhn_SI_annual": {
+  "model": 25.78,
+  "classmean_scaling": 33.17,
+  "median_scaling": 21.35,
+  "model_by_class": {
+   "Marshes": 5.3,
+   "PermWet": 4.36,
+   "Fen": 11.41,
+   "Bog": 3.66,
+   "PermBog": 1.04
+  },
+  "classmean_by_class": {
+   "Marshes": 5.31,
+   "PermWet": 4.54,
+   "Fen": 14.41,
+   "Bog": 7.78,
+   "PermBog": 1.33
+  }
+ }
+}

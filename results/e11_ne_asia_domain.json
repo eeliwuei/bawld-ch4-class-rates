@@ -1,0 +1,38 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "training": {
+  "gs_max": 14.08,
+  "gs_p95": 12.669544499999999,
+  "maat_max": 6.664708137512207,
+  "lat_min": 48.26,
+  "n_sites": 91,
+  "column": "tcclim_tmean_gs"
+ },
+ "lower Tumen River wetlands": {
+  "lat": 42.45,
+  "lon": 130.55,
+  "tc_gs_1981_2010": 17.213000000000005,
+  "wc_maat": 6.5785298347473145,
+  "gs_above_warmest_site": 3.1330000000000044,
+  "n_sites_warmer_gs": 0,
+  "n_sites_warmer_maat": 1
+ },
+ "Sanjiang Plain (Honghe)": {
+  "lat": 47.78,
+  "lon": 133.68,
+  "tc_gs_1981_2010": 16.877000000000002,
+  "wc_maat": 1.6651041507720947,
+  "gs_above_warmest_site": 2.7970000000000024,
+  "n_sites_warmer_gs": 0,
+  "n_sites_warmer_maat": 8
+ },
+ "Hani peatland, Changbai Mountains": {
+  "lat": 42.22,
+  "lon": 126.52,
+  "tc_gs_1981_2010": 15.676333333333336,
+  "wc_maat": 2.5386459827423096,
+  "gs_above_warmest_site": 1.5963333333333356,
+  "n_sites_warmer_gs": 0,
+  "n_sites_warmer_maat": 7
+ }
+}

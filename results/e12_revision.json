@@ -1,0 +1,681 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "purge_counts": {
+  "geo_records_with_shared_block": 140,
+  "country_records_with_shared_block": 103
+ },
+ "purged_designs": {
+  "leave_block": {
+   "train_frac": 0.9821428571428571,
+   "CM": 0.492164644132405,
+   "CM_raw": 0.41153157506334015,
+   "T3_hgb": -0.2640114747434781,
+   "T3_ridge": -0.06035176500844619,
+   "T4_hgb": 0.32862107196534485,
+   "T3_gridge": -0.019238508842242208,
+   "T4_gridge": 0.49488215665778146,
+   "null": -0.01679477931650375,
+   "CM_ci": [
+    0.38371831442626425,
+    0.5616602804527735
+   ],
+   "CM_equal_site": 0.5428769849521582
+  },
+  "geo_purged": {
+   "train_frac": 0.8337254901960784,
+   "CM": 0.4813807686320035,
+   "CM_raw": 0.4037710554625291,
+   "T3_hgb": -0.38235698273982344,
+   "T3_ridge": -0.1248916886252065,
+   "T4_hgb": 0.34720969077167774,
+   "T3_gridge": -0.014115815440500779,
+   "T4_gridge": 0.45880448631196724,
+   "per_unit": {
+    "7": {
+     "n": 25,
+     "nse": 0.5383833256518569,
+     "bias_log10": 0.06244632808195872
+    },
+    "0": {
+     "n": 71,
+     "nse": 0.4819545697568425,
+     "bias_log10": -0.1630887616052612
+    },
+    "1": {
+     "n": 130,
+     "nse": 0.4494960266578446,
+     "bias_log10": 0.014442834671379703
+    },
+    "5": {
+     "n": 69,
+     "nse": 0.43431533936864253,
+     "bias_log10": 0.012023042957611408
+    },
+    "3": {
+     "n": 61,
+     "nse": 0.3381524064013206,
+     "bias_log10": -0.14307048769895764
+    },
+    "4": {
+     "n": 60,
+     "nse": 0.6276726701018853,
+     "bias_log10": 0.005600002907739166
+    },
+    "6": {
+     "n": 23,
+     "nse": 0.6747133067651296,
+     "bias_log10": -0.0006931803482837144
+    },
+    "8": {
+     "n": 14,
+     "nse": -168.11034229810272,
+     "bias_log10": 0.2720619589390901
+    },
+    "2": {
+     "n": 42,
+     "nse": -0.06711713838012945,
+     "bias_log10": 0.21039585643989978
+    },
+    "9": {
+     "n": 15,
+     "nse": 0.18208751422483016,
+     "bias_log10": -0.027102692571737162
+    }
+   },
+   "null": -0.012333646753960092,
+   "CM_ci": [
+    0.38034568751717923,
+    0.5608849410499842
+   ],
+   "CM_equal_site": 0.5353877530177829
+  },
+  "country_purged": {
+   "train_frac": 0.7938725490196079,
+   "CM": 0.43570171186060525,
+   "CM_raw": 0.33304694436665216,
+   "T3_hgb": -0.17646712321283653,
+   "T3_ridge": -0.08579614876766173,
+   "T4_hgb": 0.3251333640597016,
+   "T3_gridge": -0.028567127154693228,
+   "T4_gridge": 0.43887084504770724,
+   "per_unit": {
+    "Canada": {
+     "n": 151,
+     "nse": 0.15265197789162732,
+     "bias_log10": 0.18250504085563837
+    },
+    "Sweden": {
+     "n": 36,
+     "nse": 0.5851245011938468,
+     "bias_log10": -0.16054140105422088
+    },
+    "USA": {
+     "n": 129,
+     "nse": 0.45027126737080037,
+     "bias_log10": 0.018194018430693154
+    },
+    "Russia": {
+     "n": 138,
+     "nse": 0.5281796551130811,
+     "bias_log10": -0.0995789815680438
+    },
+    "Greenland": {
+     "n": 24,
+     "nse": 0.6960247565656068,
+     "bias_log10": 0.011481987013193029
+    },
+    "Iceland": {
+     "n": 1,
+     "nse": null,
+     "bias_log10": -0.36071790364851397
+    },
+    "Finland": {
+     "n": 26,
+     "nse": 0.33455626521995363,
+     "bias_log10": -0.16935154696262636
+    },
+    "Norway": {
+     "n": 5,
+     "nse": null,
+     "bias_log10": -0.06268183325516538
+    }
+   },
+   "null": -0.009319354492926646,
+   "CM_ci": [
+    0.28446718755710376,
+    0.5604895194762262
+   ],
+   "CM_equal_site": 0.5024175884162364
+  }
+ },
+ "class_level_transfer": {
+  "leave_block": {
+   "per_class": {
+    "Bog": {
+     "units": 15,
+     "records": 66,
+     "median_log10_ratio": -0.185517776465715,
+     "median_abs_log10_ratio": 0.2218661074975064,
+     "share_within_factor2": 0.6666666666666666,
+     "median_abs_diff": 20.48835365296804
+    },
+    "Boreal": {
+     "units": 6,
+     "records": 19,
+     "median_log10_ratio": null,
+     "median_abs_log10_ratio": null,
+     "share_within_factor2": null,
+     "median_abs_diff": 0.6865575757407407
+    },
+    "Fen": {
+     "units": 9,
+     "records": 91,
+     "median_log10_ratio": -0.10601107243922427,
+     "median_abs_log10_ratio": 0.23832157840733,
+     "share_within_factor2": 0.6666666666666666,
+     "median_abs_diff": 35.13655528020202
+    },
+    "Marshes": {
+     "units": 3,
+     "records": 13,
+     "median_log10_ratio": -0.022959212966527042,
+     "median_abs_log10_ratio": 0.19266099097085781,
+     "share_within_factor2": 1.0,
+     "median_abs_diff": 70.61130497719998
+    },
+    "PermBog": {
+     "units": 8,
+     "records": 54,
+     "median_log10_ratio": -0.1301346032042726,
+     "median_abs_log10_ratio": 0.35339960303636403,
+     "share_within_factor2": 0.42857142857142855,
+     "median_abs_diff": 4.961340390203404
+    },
+    "PermWet": {
+     "units": 13,
+     "records": 89,
+     "median_log10_ratio": -0.057223551238206834,
+     "median_abs_log10_ratio": 0.09763984436179406,
+     "share_within_factor2": 0.8461538461538461,
+     "median_abs_diff": 17.150165413533827
+    },
+    "UpTundra": {
+     "units": 10,
+     "records": 47,
+     "median_log10_ratio": -0.0903238802872394,
+     "median_abs_log10_ratio": 0.553585292421511,
+     "share_within_factor2": 0.4,
+     "median_abs_diff": 4.947882575757576
+    }
+   },
+   "all_units": 64,
+   "wetland_median_abs_log10_ratio": 0.1948578914700108,
+   "wetland_share_within_factor2": 0.7021276595744681,
+   "wetland_median_log10_ratio": -0.09763984436179406,
+   "wetland_units": 47
+  },
+  "geo_purged": {
+   "per_class": {
+    "Bog": {
+     "units": 5,
+     "records": 77,
+     "median_log10_ratio": -0.022404917339518004,
+     "median_abs_log10_ratio": 0.15202255325386443,
+     "share_within_factor2": 1.0,
+     "median_abs_diff": 15.771319417862856
+    },
+    "Boreal": {
+     "units": 5,
+     "records": 27,
+     "median_log10_ratio": null,
+     "median_abs_log10_ratio": null,
+     "share_within_factor2": null,
+     "median_abs_diff": 0.40877979796296304
+    },
+    "Fen": {
+     "units": 6,
+     "records": 100,
+     "median_log10_ratio": -0.02365545788014894,
+     "median_abs_log10_ratio": 0.2191489531370202,
+     "share_within_factor2": 0.6666666666666666,
+     "median_abs_diff": 36.16494026676686
+    },
+    "Marshes": {
+     "units": 4,
+     "records": 24,
+     "median_log10_ratio": -0.0686495919992523,
+     "median_abs_log10_ratio": 0.08150475523600074,
+     "share_within_factor2": 1.0,
+     "median_abs_diff": 32.81513259659232
+    },
+    "PermBog": {
+     "units": 6,
+     "records": 75,
+     "median_log10_ratio": -0.11707295313002958,
+     "median_abs_log10_ratio": 0.2876755180713198,
+     "share_within_factor2": 0.6,
+     "median_abs_diff": 4.682077294685991
+    },
+    "PermWet": {
+     "units": 6,
+     "records": 99,
+     "median_log10_ratio": 0.004936323433794177,
+     "median_abs_log10_ratio": 0.09985164791812604,
+     "share_within_factor2": 0.8333333333333334,
+     "median_abs_diff": 20.30921285377358
+    },
+    "UpTundra": {
+     "units": 5,
+     "records": 57,
+     "median_log10_ratio": -1.1161249888647113,
+     "median_abs_log10_ratio": 1.1161249888647113,
+     "share_within_factor2": 0.0,
+     "median_abs_diff": 5.604829545454546
+    }
+   },
+   "all_units": 37,
+   "wetland_median_abs_log10_ratio": 0.14804069408903014,
+   "wetland_share_within_factor2": 0.8076923076923077,
+   "wetland_median_log10_ratio": -0.03285312563120909,
+   "wetland_units": 26
+  },
+  "country_purged": {
+   "per_class": {
+    "Bog": {
+     "units": 5,
+     "records": 78,
+     "median_log10_ratio": -0.09414909624199287,
+     "median_abs_log10_ratio": 0.1302135392126353,
+     "share_within_factor2": 0.8,
+     "median_abs_diff": 12.769984803921574
+    },
+    "Boreal": {
+     "units": 4,
+     "records": 29,
+     "median_log10_ratio": null,
+     "median_abs_log10_ratio": null,
+     "share_within_factor2": null,
+     "median_abs_diff": 0.8385181228043833
+    },
+    "Fen": {
+     "units": 5,
+     "records": 103,
+     "median_log10_ratio": 0.29544877114269547,
+     "median_abs_log10_ratio": 0.4006789048363014,
+     "share_within_factor2": 0.4,
+     "median_abs_diff": 75.27543119863637
+    },
+    "Marshes": {
+     "units": 3,
+     "records": 25,
+     "median_log10_ratio": -0.015895931937793154,
+     "median_abs_log10_ratio": 0.040240046977889854,
+     "share_within_factor2": 1.0,
+     "median_abs_diff": 17.53933555631579
+    },
+    "PermBog": {
+     "units": 4,
+     "records": 73,
+     "median_log10_ratio": -0.2817783341642647,
+     "median_abs_log10_ratio": 0.509444498073703,
+     "share_within_factor2": 0.5,
+     "median_abs_diff": 6.093023113479263
+    },
+    "PermWet": {
+     "units": 4,
+     "records": 98,
+     "median_log10_ratio": 0.01485543585277782,
+     "median_abs_log10_ratio": 0.13343087386085817,
+     "share_within_factor2": 1.0,
+     "median_abs_diff": 26.526971188475393
+    },
+    "UpTundra": {
+     "units": 4,
+     "records": 58,
+     "median_log10_ratio": -1.208159597965458,
+     "median_abs_log10_ratio": 1.208159597965458,
+     "share_within_factor2": 0.0,
+     "median_abs_diff": 6.2308405057675245
+    }
+   },
+   "all_units": 29,
+   "wetland_median_abs_log10_ratio": 0.1964185081754447,
+   "wetland_share_within_factor2": 0.7142857142857143,
+   "wetland_median_log10_ratio": -0.015895931937793154,
+   "wetland_units": 21
+  }
+ },
+ "subset_skill": {
+  "leave_block": {
+   "classified_only": 0.5214494048588687,
+   "wetland_only": 0.3774167878113831,
+   "n_wetland": 390,
+   "n_classified": 479
+  },
+  "geo_purged": {
+   "classified_only": 0.517393792169105,
+   "wetland_only": 0.38013412202093855,
+   "n_wetland": 390,
+   "n_classified": 479
+  },
+  "country_purged": {
+   "classified_only": 0.469342536862997,
+   "wetland_only": 0.30812361482158324,
+   "n_wetland": 390,
+   "n_classified": 479
+  }
+ },
+ "variance_decomposition": {
+  "between_class": 0.5589928168810153,
+  "between_site_within_class": 0.2651465159498293,
+  "within_site_class": 0.1758606671691555
+ },
+ "budget_transfer": {
+  "radius_km": 250.0,
+  "clusters": 10,
+  "median_abs_log10_ratio_class_rates": 0.14086673458773777,
+  "median_abs_log10_ratio_single_rate": 0.5068819362427058,
+  "share_within_factor2_class_rates": 0.625,
+  "share_within_factor2_single_rate": 0.25,
+  "median_log10_ratio_class_rates": 0.0110294645263668,
+  "ratios_class": [
+   0.498,
+   0.493,
+   2.382,
+   0.946,
+   1.112,
+   1.177,
+   NaN,
+   1.5,
+   NaN,
+   0.784
+  ],
+  "ratios_single": [
+   2.193,
+   5.502,
+   3.67,
+   3.006,
+   5.486,
+   3.434,
+   NaN,
+   1.695,
+   NaN,
+   0.856
+  ]
+ },
+ "sampling_window": {
+  "n_months|leave_block": {
+   "delta": -0.0010102374144819182,
+   "ci": [
+    -0.005917656047322054,
+    0.0033174268792701355
+   ]
+  },
+  "n_months|geo_purged": {
+   "delta": -0.0029531290157733814,
+   "ci": [
+    -0.012240602535942188,
+    0.00475596399295923
+   ]
+  },
+  "n_months|country_purged": {
+   "delta": 0.004458035878083577,
+   "ci": [
+    0.0007665796007115561,
+    0.009511854782674177
+   ]
+  },
+  "shoulder|leave_block": {
+   "delta": -0.0007486354255815675,
+   "ci": [
+    -0.0026473748235767923,
+    0.0008328724164513078
+   ]
+  },
+  "shoulder|geo_purged": {
+   "delta": -0.001294476527109345,
+   "ci": [
+    -0.0036005847512377786,
+    0.00038072860322145764
+   ]
+  },
+  "shoulder|country_purged": {
+   "delta": -0.0013988706239770332,
+   "ci": [
+    -0.007152166434565471,
+    0.004942983984207386
+   ]
+  },
+  "n_months+shoulder|leave_block": {
+   "delta": -0.0005811011501398733,
+   "ci": [
+    -0.003782016931176471,
+    0.00241000588577758
+   ]
+  },
+  "n_months+shoulder|geo_purged": {
+   "delta": -0.0022320942667005683,
+   "ci": [
+    -0.008390062294674903,
+    0.0033523178084566745
+   ]
+  },
+  "n_months+shoulder|country_purged": {
+   "delta": 0.0014409956314722638,
+   "ci": [
+    -0.0018125240832414346,
+    0.006248865195273238
+   ]
+  }
+ },
+ "oracle": {
+  "7class": {
+   "proportion_oracle_nse": 0.22139489365760745,
+   "proportion_oracle_ci": [
+    0.11627586718090965,
+    0.31880076078114683
+   ],
+   "proportion_oracle_coordinate_mean_nse": 0.5430815466751705
+  },
+  "2group": {
+   "proportion_oracle_nse": 0.12824242341430536,
+   "proportion_oracle_ci": [
+    0.03724448174445861,
+    0.20672934076091767
+   ],
+   "proportion_oracle_coordinate_mean_nse": 0.3215435671399328
+  },
+  "coordinate_constant_ceiling_in_sample": 0.4574163332690304
+ },
+ "asinh": {
+  "asinh_10": {
+   "CM": 0.5103353556725815,
+   "T3_hgb": -0.293078171443212,
+   "T3_ridge": -0.06650314001595325,
+   "null": -0.017255837574936983
+  },
+  "asinh_30": {
+   "CM": 0.4327002257974768,
+   "T3_hgb": -0.37976105191373244,
+   "T3_ridge": -0.055094406000625096,
+   "null": -0.016938768022204176
+  }
+ },
+ "environment_obu": {
+  "crosstab_compiler_vs_obu": {
+   "Cont": {
+    "C": 180,
+    "D": 4,
+    "N": 0,
+    "S": 0
+   },
+   "Discon": {
+    "C": 34,
+    "D": 30,
+    "N": 0,
+    "S": 0
+   },
+   "Isol": {
+    "C": 2,
+    "D": 35,
+    "N": 21,
+    "S": 79
+   },
+   "Spora": {
+    "C": 11,
+    "D": 42,
+    "N": 7,
+    "S": 34
+   },
+   "none": {
+    "C": 8,
+    "D": 0,
+    "N": 22,
+    "S": 1
+   }
+  },
+  "obu:continuous->not_continuous": {
+   "n_train": 122,
+   "n_test": 326,
+   "CM": 0.3571368857200595,
+   "T3_ridge": -0.10298612279837971,
+   "null": -0.052536258405923464,
+   "class_shift": {
+    "Bog": [
+     0.13,
+     2,
+     77
+    ],
+    "Boreal": [
+     0.31,
+     8,
+     21
+    ],
+    "Fen": [
+     0.173,
+     1,
+     103
+    ],
+    "Marshes": [
+     -0.137,
+     8,
+     20
+    ],
+    "PermBog": [
+     -0.045,
+     14,
+     53
+    ],
+    "PermWet": [
+     0.041,
+     45,
+     25
+    ],
+    "UpTundra": [
+     -0.048,
+     26,
+     16
+    ]
+   }
+  },
+  "obu:not_continuous->continuous": {
+   "n_train": 245,
+   "n_test": 184,
+   "CM": 0.5450963835582845,
+   "T3_ridge": -0.07139015326448583,
+   "null": -0.0016583954056215156,
+   "class_shift": {
+    "Bog": [
+     -0.133,
+     62,
+     2
+    ],
+    "Boreal": [
+     -0.278,
+     18,
+     9
+    ],
+    "Fen": [
+     -0.068,
+     82,
+     1
+    ],
+    "Marshes": [
+     0.136,
+     17,
+     9
+    ],
+    "PermBog": [
+     0.099,
+     32,
+     23
+    ],
+    "PermWet": [
+     0.139,
+     13,
+     77
+    ],
+    "UpTundra": [
+     0.015,
+     14,
+     43
+    ]
+   }
+  },
+  "compiler_flag_without_southern_finland:continuous->not_continuous": {
+   "n_train": 167,
+   "n_test": 275,
+   "CM": 0.3566836474234778
+  }
+ },
+ "temperature_power": {
+  "variable": "tc_tmean_samp",
+  "within_class_5_95_range": {
+   "Bog": [
+    9.5833,
+    17.394999999999996,
+    79
+   ],
+   "Fen": [
+    9.223305,
+    16.975,
+    104
+   ],
+   "Marshes": [
+    4.5437,
+    17.119999999999997,
+    29
+   ],
+   "PermBog": [
+    3.164575,
+    15.603125,
+    76
+   ],
+   "PermWet": [
+    1.2333,
+    12.7,
+    102
+   ],
+   "UpTundra": [
+    1.37,
+    15.475,
+    59
+   ],
+   "Boreal": [
+    8.837815,
+    16.276249999999997,
+    30
+   ]
+  },
+  "slope": -0.0004926026681157585,
+  "se": 0.0060260644211118,
+  "min_detectable_slope_log10_per_C": 0.01687298037911304,
+  "note": "slope on log10(F+10); at F=50 mg m-2 d-1 a slope s corresponds to d ln F / dT = s*ln(10)*(F+10)/F"
+ },
+ "ec_site_level": {
+  "n_sites": 15,
+  "M2_classmean_log": 0.4576762310493439,
+  "M1_ridge": -0.04642857142857142,
+  "M1_hgb": 0.3214285714285714
+ }
+}

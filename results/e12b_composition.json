@@ -1,0 +1,78 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "clusters": [
+  {
+   "cluster": 0,
+   "classes": "Bog;Fen;Marshes;PermBog;PermWet;Boreal",
+   "total_variation_distance": 0.6660941485294987,
+   "wetland_share_area": 0.2767629943276441,
+   "wetland_share_records": 0.9428571428571428
+  },
+  {
+   "cluster": 1,
+   "classes": "Bog;Fen;Marshes;PermBog;PermWet;UpTundra;Boreal",
+   "total_variation_distance": 0.5801366868519056,
+   "wetland_share_area": 0.1303896289375682,
+   "wetland_share_records": 0.7105263157894737
+  },
+  {
+   "cluster": 2,
+   "classes": "Bog;Fen;Marshes;PermBog;Boreal",
+   "total_variation_distance": 0.37817915006813485,
+   "wetland_share_area": 0.5503922785032938,
+   "wetland_share_records": 0.9285714285714285
+  },
+  {
+   "cluster": 3,
+   "classes": "Bog;Fen;PermBog;PermWet;UpTundra;Boreal",
+   "total_variation_distance": 0.5888200569209786,
+   "wetland_share_area": 0.3166534097621258,
+   "wetland_share_records": 0.9019607843137254
+  },
+  {
+   "cluster": 4,
+   "classes": "Marshes;PermBog;PermWet;UpTundra;Boreal",
+   "total_variation_distance": 0.5270528632898401,
+   "wetland_share_area": 0.14567440943743262,
+   "wetland_share_records": 0.6727272727272727
+  },
+  {
+   "cluster": 5,
+   "classes": "Bog;Fen;PermBog;PermWet;Boreal",
+   "total_variation_distance": 0.5439557262914461,
+   "wetland_share_area": 0.41126815430556884,
+   "wetland_share_records": 0.9552238805970149
+  },
+  {
+   "cluster": 6,
+   "classes": "PermWet;UpTundra",
+   "total_variation_distance": 0.5794469695713338,
+   "wetland_share_area": 0.01146212133775715,
+   "wetland_share_records": 0.5909090909090909
+  },
+  {
+   "cluster": 7,
+   "classes": "Fen;Marshes",
+   "total_variation_distance": 0.07899437593897563,
+   "wetland_share_area": 1.0,
+   "wetland_share_records": 1.0
+  },
+  {
+   "cluster": 8,
+   "classes": "PermWet;UpTundra",
+   "total_variation_distance": 0.2059663507830395,
+   "wetland_share_area": 0.008319363502674825,
+   "wetland_share_records": 0.21428571428571427
+  },
+  {
+   "cluster": 9,
+   "classes": "Fen;Marshes",
+   "total_variation_distance": 0.1743737758218712,
+   "wetland_share_area": 1.0,
+   "wetland_share_records": 1.0
+  }
+ ],
+ "median_tvd": 0.5355042947906431,
+ "median_wetland_share_area": 0.3639607820338473,
+ "median_wetland_share_records": 0.9357142857142857
+}
