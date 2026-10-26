@@ -1,0 +1,67 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "pairs_used": 27,
+ "confusion_counts": {
+  "Bog": {
+   "Bog": 3,
+   "Fen": 0,
+   "Marshes": 0,
+   "PermBog": 0,
+   "PermWet": 0
+  },
+  "Fen": {
+   "Bog": 0,
+   "Fen": 11,
+   "Marshes": 1,
+   "PermBog": 1,
+   "PermWet": 0
+  },
+  "Marshes": {
+   "Bog": 0,
+   "Fen": 0,
+   "Marshes": 0,
+   "PermBog": 0,
+   "PermWet": 0
+  },
+  "PermBog": {
+   "Bog": 1,
+   "Fen": 1,
+   "Marshes": 0,
+   "PermBog": 2,
+   "PermWet": 2
+  },
+  "PermWet": {
+   "Bog": 0,
+   "Fen": 0,
+   "Marshes": 0,
+   "PermBog": 2,
+   "PermWet": 3
+  }
+ },
+ "budget_0C_reference": 26.12406165419914,
+ "budget_relabelled": {
+  "median": 28.578944166757942,
+  "ci95": [
+   26.304996499634996,
+   30.777243750779164
+  ],
+  "ratio_to_reference_ci95": [
+   1.006925984474806,
+   1.1781186309454326
+  ]
+ },
+ "rates_relabelled_median": {
+  "Bog": 42.22072393724696,
+  "Fen": 73.16932140323193,
+  "Marshes": 182.3718146355172,
+  "PermBog": 51.921456052573234,
+  "PermWet": 59.326367310850074
+ },
+ "rates_reference": {
+  "Bog": 42.02060949367089,
+  "Fen": 81.5072978148077,
+  "Marshes": 182.3718146355172,
+  "PermBog": 7.225789473684212,
+  "PermWet": 84.00176470588235
+ }
+}

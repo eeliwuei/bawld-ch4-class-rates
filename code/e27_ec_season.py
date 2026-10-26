@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""E27: the two season terms on BAWLD-CH4 eddy-covariance wetland records that report annual and growing-season flux
+(independent of the chamber records used to estimate our annualisation factor)."""
+import sys, csv
+sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+from core import *
+import rasterio
+from sklearn.neighbors import BallTree
+rng = np.random.default_rng(0)
+WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]
+NGS = {"Bog": 1 / 0.83, "Fen": 1 / 0.83, "Marshes": 1 / 0.83, "PermWet": 1 / 0.83, "PermBog": 1 / 0.70}
+DAYS = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
+rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+h = rows[0]; ix = {c: i for i, c in enumerate(h)}
+num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
+E = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), av=num(r, "CH4Av"), an=num(r, "CH4An"), cls=r[ix["Class"]].strip(),
+                       site=r[ix["SiteID"]].strip(), meth=r[ix["Meth"]].strip()) for r in rows[1:] if len(r) >= len(h)])
+E = E[(E["meth"] == "E") & E["cls"].isin(WETC) & (E["av"] > 5) & (E["an"] > 0) & E["lat"].notna()].reset_index(drop=True)
+T = np.zeros((len(E), 12))
+for m in range(12):
+    with rasterio.open(ROOT + f"/ext/worldclim_tavg/wc2.1_10m_tavg_{m + 1:02d}.tif") as r:
+        T[:, m] = [v[0] for v in r.sample(list(zip(E["lon"], E["lat"])))]
+T[T < -1e30] = np.nan
+E["D0"] = np.nansum(np.where(T > 0, DAYS, 0), axis=1)
+B = pd.read_csv(ROOT + "/ext/kuhn2025/bawld_full.csv", usecols=["Lat.x", "Long.x", "gs_days1"])
+j = BallTree(np.radians(B[["Lat.x", "Long.x"]].values), metric="haversine").query(np.radians(E[["lat", "lon"]].values), k=1)[1][:, 0]
+E["gsd"] = B["gs_days1"].values[j]
+E = E[E["D0"] > 0].copy()
+k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["median_k_wetland"]["0.0"]
+E["D_eff"] = 1000 * E["an"] / E["av"]
+E["p_ours"] = E["av"] * E["D0"] * k0 / 1000; E["p_kuhn"] = E["av"] * E["gsd"] * E["cls"].map(NGS) / 1000
+def summ(pred):
+    lr = np.log10(pred / E["an"].values); us = E["site"].unique(); idx = {u: np.where(E["site"].values == u)[0] for u in us}
+    bs = [(lambda ii: (np.median(lr[ii]), pred[ii].sum() / E["an"].values[ii].sum()))(np.concatenate([idx[u] for u in rng.choice(us, len(us))])) for _ in range(4000)]
+    return {"median_log10_bias": float(np.median(lr)), "bias_ci95": ci([b[0] for b in bs]), "sum_ratio": float(pred.sum() / E["an"].sum()), "sum_ratio_ci95": ci([b[1] for b in bs])}
+out = {"n_records": int(len(E)), "n_sites": int(E["site"].nunique()), "classes": E["cls"].value_counts().to_dict(),
+       "median_D_eff": float(E["D_eff"].median()), "range_D_eff": [float(E["D_eff"].min()), float(E["D_eff"].max())],
+       "ours": summ(E["p_ours"].values), "kuhn_season_term": summ(E["p_kuhn"].values)}
+print(json.dumps(out), flush=True)
+E.to_csv(RES + "/e27_ec_season_records.csv", index=False)
+save_json(out, "e27_ec_season.json")
+print("E27_DONE")

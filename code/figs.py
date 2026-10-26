@@ -330,8 +330,54 @@ def fig_domain():
     save(fig, "fig7_domain_budget")
 
 
+# ------------------------------------------------------------------ estimator bias, attribution and independent checks
+def fig_estimators():
+    e25 = J("e25_estimator_bias.json"); e23 = J("e23_kuhn_retransformation.json"); e24 = J("e24_independent_checks.json")
+    e27 = J("e27_ec_season.json"); e28 = J("e28_independent_point_vs_class.json"); e19 = J("e19_budget.json")
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 3.0), gridspec_kw=dict(width_ratios=[1.25, 1, 1.15]))
+    ax = axs[0]
+    sets = [("BAWLD-CH4 chamber, growing-season mean", "BAWLD-CH$_4$ chamber"), ("Treat 2018 chamber, growing-season mean", "Treat et al. chamber"),
+            ("Treat 2018 measured annual flux", "Treat et al. annual"), ("BAWLD-CH4 eddy covariance, growing-season mean", "BAWLD-CH$_4$ tower"),
+            ("Treat 2018 eddy covariance, growing-season mean", "Treat et al. tower")]
+    ests = [("median", "median", "o", C_M1), ("backlog10p10", "log mean, back-transformed", "s", C_T4), ("geomean_positive", "geometric mean", "D", C_NULL)]
+    for j, (e, lab, mk, col) in enumerate(ests):
+        for i, (key, _) in enumerate(sets):
+            v = e25[key]["budget_factor"][e]
+            if not np.isfinite(v["factor"]):
+                continue
+            yv = i + (j - 1) * 0.22
+            ax.plot(v["ci95"], [yv, yv], color=col, lw=0.8); ax.plot([v["factor"]], [yv], mk, color=col, ms=3.5, label=lab if i == 0 else None)
+    ax.axvline(1, color="k", lw=0.5); ax.set_yticks(range(len(sets))); ax.set_yticklabels([l for _, l in sets], fontsize=6.5); ax.invert_yaxis()
+    ax.set_xlabel("budget with estimator / with arithmetic means"); ax.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=1)
+    ax.set_title("(a) rate estimators", loc="left", fontsize=8)
+    ax = axs[1]
+    sc = e23["A_scaling"]
+    bars = [("their model", sc["uncorrected"]["annual_total"], C_M1), ("their model,\nsmeared", sc["smeared_by_class"]["annual_total"], C_T4),
+            ("their class\nmeans", sc["kuhn_SI"]["classmean_annual"], "#BBBBBB"), ("their class\nmedians", sc["kuhn_SI"]["median_annual"], "#DDDDDD"),
+            ("smeared, our\nseason term", sc["smeared_by_class_our_season"]["annual_total"], "#88AACC"), ("this study\n(0 °C)", e19["point_estimates"]["record"]["total_Tg"], C_M2)]
+    yb = np.arange(len(bars))
+    ax.barh(yb, [b[1] for b in bars], color=[b[2] for b in bars])
+    for i, b in enumerate(bars):
+        ax.text(b[1] + 0.4, i, f"{b[1]:.1f}", va="center", fontsize=6)
+    ax.set_yticks(yb); ax.set_yticklabels([b[0].replace("\n", " ") for b in bars], fontsize=6.2); ax.invert_yaxis(); ax.set_xlim(0, 39)
+    ax.set_xlabel("wetland emission (Tg CH$_4$ yr$^{-1}$)"); ax.set_title("(b) attribution to Kuhn et al. (2025)", loc="left", fontsize=8)
+    ax = axs[2]
+    L = e24["loso_bawld"]; Ts = e24["treat_season"]
+    rows = [("held-out sites", L["ours_leave_site_out"], L["kuhn_season_term"]), ("Treat et al., all", Ts["all_including_implausible"]["ours"], Ts["all_including_implausible"]["kuhn_season_term"]),
+            ("Treat et al., screened", Ts["plausible"]["ours"], Ts["plausible"]["kuhn_season_term"]), ("Treat et al., rebuilt", Ts["plausible_gs_rebuilt"]["ours"], Ts["plausible_gs_rebuilt"]["kuhn_season_term"]),
+            ("tower records", e27["ours"], e27["kuhn_season_term"])]
+    for i, (lab, o, k_) in enumerate(rows):
+        ax.plot(o["sum_ratio_ci95"], [i - 0.12] * 2, color=C_M2, lw=0.9); ax.plot([o["sum_ratio"]], [i - 0.12], "o", color=C_M2, ms=3.5, label="our annualisation" if i == 0 else None)
+        ax.plot(k_["sum_ratio_ci95"], [i + 0.12] * 2, color=C_M1, lw=0.9); ax.plot([k_["sum_ratio"]], [i + 0.12], "s", color=C_M1, ms=3.5, label="their season term" if i == 0 else None)
+    ax.axvline(1, color="k", lw=0.5); ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows], fontsize=6.5); ax.invert_yaxis()
+    ax.set_xlabel("predicted / measured annual flux"); ax.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=1)
+    ax.set_title("(c) season term on held-out records", loc="left", fontsize=8)
+    fig.tight_layout()
+    save(fig, "fig_estimators")
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["map", "modes", "ladder", "maps", "budget", "robust"]
     for w in which:
-        {"domain": fig_domain, "wetch4": fig_wetch4, "map": fig_map, "modes": fig_modes, "ladder": fig_ladder, "maps": fig_maps, "budget": fig_budget, "robust": fig_robust}[w]()
+        {"estimators": fig_estimators, "domain": fig_domain, "wetch4": fig_wetch4, "map": fig_map, "modes": fig_modes, "ladder": fig_ladder, "maps": fig_maps, "budget": fig_budget, "robust": fig_robust}[w]()
         print("done", w, flush=True)

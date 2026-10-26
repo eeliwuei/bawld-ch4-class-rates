@@ -7,6 +7,9 @@ import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 TEX = ["sec_abstract.tex", "sec_intro.tex", "sec_methods.tex", "sec_results.tex", "sec_discussion.tex", "sec_conclusions.tex", "supplement.tex"]
+MSDIR = "manuscript"
+if len(sys.argv) > 1 and sys.argv[1] == "cee":  # Communications Earth & Environment version
+    TEX = ["main.tex", "intro.tex", "results.tex", "discussion.tex", "methods.tex", "si.tex"]; MSDIR = "manuscript_cee"
 pool = []
 
 
@@ -63,7 +66,7 @@ def matches(x, dec):
 num_re = re.compile(r"(?<![\w\\{])([-+−]?\d+(?:\.\d+)?)")
 bad = []
 for t in TEX:
-    s = open(os.path.join(ROOT, "manuscript", t)).read()
+    s = open(os.path.join(ROOT, MSDIR, t)).read()
     s = re.sub(r"%.*", "", s)
     s = re.sub(r"\\(cite[pt]?|label|ref|input|includegraphics|citep|citet)\{[^}]*\}", "", s)
     s = re.sub(r"(doi|DOI):?\s*\S+", "", s)
