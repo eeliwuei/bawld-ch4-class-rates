@@ -1,0 +1,97 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "reference_Tg": 26.12406165419914,
+ "class_medians": {
+  "Bog": 19.8,
+  "Fen": 55.15,
+  "Marshes": 110.0,
+  "PermBog": 2.16,
+  "PermWet": 66.1
+ },
+ "budgets_Tg": {
+  "estimator_class_medians": 16.225520309994465,
+  "estimator_backtransformed_log_means": 16.852017430775383,
+  "season_published_term": 33.873231305506586,
+  "season_threshold_1_to_3C": [
+   26.774057053623167,
+   29.981162037212687
+  ],
+  "areas_peat_map_four_classes": 19.732739166241636,
+  "areas_peat_map_histels_as_permafrost_bog": 21.101909057580944,
+  "areas_peat_map_extent_bawld_composition": 24.391899434350925,
+  "class_definitions_relabelled_median": 26.36626950090121,
+  "class_definitions_ci95_study_resampled": [
+   22.10052598116535,
+   29.527660553990565
+  ],
+  "stratification_single_wetland_rate": 30.6853788881835,
+  "stratification_two_rates": 32.405439105921005,
+  "mc_rates_only_ci95": [
+   20.46236104285011,
+   32.164668145342674
+  ],
+  "mc_areas_only_ci95": [
+   22.881976455114984,
+   32.18354097177383
+  ],
+  "mc_season_k_only_ci95": [
+   21.81518141924196,
+   34.817467519936834
+  ],
+  "mc_transfer_regional_only_ci95": [
+   19.435757580824102,
+   33.80009884155848
+  ],
+  "hierarchical_rates_and_regions_ci95": [
+   17.603759993509417,
+   38.46964750419722
+  ],
+  "mc_all_ci95": [
+   17.379246534562537,
+   43.61285477590893
+  ]
+ },
+ "ratios_to_reference": {
+  "estimator_class_medians": 0.621094855951942,
+  "estimator_backtransformed_log_means": 0.6450764683472034,
+  "season_published_term": 1.2966295882272143,
+  "season_threshold_1_to_3C": [
+   1.0248811003444998,
+   1.1476455091122313
+  ],
+  "areas_peat_map_four_classes": 0.755347289691832,
+  "areas_peat_map_histels_as_permafrost_bog": 0.8077575890343628,
+  "areas_peat_map_extent_bawld_composition": 0.9336947583887749,
+  "class_definitions_relabelled_median": 1.0092714467569457,
+  "class_definitions_ci95_study_resampled": [
+   0.845983533254024,
+   1.1302859771518086
+  ],
+  "stratification_single_wetland_rate": 1.1746021462650769,
+  "stratification_two_rates": 1.2404441367069048,
+  "mc_rates_only_ci95": [
+   0.7832764029463628,
+   1.2312276923512993
+  ],
+  "mc_areas_only_ci95": [
+   0.8758965875215262,
+   1.231950123138708
+  ],
+  "mc_season_k_only_ci95": [
+   0.8350608610562448,
+   1.3327738994345977
+  ],
+  "mc_transfer_regional_only_ci95": [
+   0.7439791651885047,
+   1.2938301589150287
+  ],
+  "hierarchical_rates_and_regions_ci95": [
+   0.6738523368428744,
+   1.4725752837906685
+  ],
+  "mc_all_ci95": [
+   0.6652582115526061,
+   1.6694515329663016
+  ]
+ }
+}

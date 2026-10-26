@@ -366,6 +366,9 @@ def fig_estimators():
     rows = [("held-out sites", L["ours_leave_site_out"], L["kuhn_season_term"]), ("Treat et al., all", Ts["all_including_implausible"]["ours"], Ts["all_including_implausible"]["kuhn_season_term"]),
             ("Treat et al., screened", Ts["plausible"]["ours"], Ts["plausible"]["kuhn_season_term"]), ("Treat et al., rebuilt", Ts["plausible_gs_rebuilt"]["ours"], Ts["plausible_gs_rebuilt"]["kuhn_season_term"]),
             ("tower records", e27["ours"], e27["kuhn_season_term"])]
+    e31 = J("e31_tower_season.json"); f31 = lambda v: {"sum_ratio": v["sum_ratio"], "sum_ratio_ci95": v["ci95"]}
+    rows += [("FLUXNET-CH4, Jul-Sep mean", f31(e31["JAS"]["bawld_domain"]["ours"]), f31(e31["JAS"]["bawld_domain"]["kuhn"])),
+             ("FLUXNET-CH4, Apr-Sep mean", f31(e31["AMJ_JAS"]["bawld_domain"]["ours"]), f31(e31["AMJ_JAS"]["bawld_domain"]["kuhn"]))]
     for i, (lab, o, k_) in enumerate(rows):
         ax.plot(o["sum_ratio_ci95"], [i - 0.12] * 2, color=C_M2, lw=0.9); ax.plot([o["sum_ratio"]], [i - 0.12], "o", color=C_M2, ms=3.5, label="our annualisation" if i == 0 else None)
         ax.plot(k_["sum_ratio_ci95"], [i + 0.12] * 2, color=C_M1, lw=0.9); ax.plot([k_["sum_ratio"]], [i + 0.12], "s", color=C_M1, ms=3.5, label="their season term" if i == 0 else None)
