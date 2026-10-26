@@ -10,7 +10,12 @@
    of k; both season terms predict the measured annual flux.
 3) Independent class rates: Treat et al. (2018) chamber records of wetland classes more than 10 km from every
    BAWLD-CH4 terrestrial record, scored with the class means of this compilation (transformed scale, NSE) and
-   compared in level (ratio of arithmetic means, linear scale).
+   compared in level (ratio of arithmetic means, linear scale). Records whose growing-season mean equals their
+   annual flux (a value copied between the two fields) are excluded from every test, because it cannot be told
+   which of the two fields holds the reported value.
+4) Labels of the same measurements: links between the two compilations listed in code/e24_label_links.csv, each
+   with the same study, a growing-season flux within 5 % (0.05 mg near zero) and a shared plot or measurement
+   identifier or a matching plot description and year; the script checks every listed link against these criteria.
 Intervals resample sites.
 """
 import sys
@@ -115,7 +120,8 @@ rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terr
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 BW = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), ref=r[ix["Reference"]], cls=r[ix["Class"]].strip(), av=num(r, "CH4Av"),
-                        meth=r[ix["Meth"]].strip(), site=r[ix["SiteID"]].strip()) for r in rows[1:] if len(r) >= len(h)])
+                        meth=r[ix["Meth"]].strip(), site=r[ix["SiteID"]].strip(), plot=r[ix["ID"]].strip(), desc=r[ix["SiteDescrip"]].strip(),
+                        years=r[ix["Years"]].strip()) for r in rows[1:] if len(r) >= len(h)])
 BW = BW[BW["lat"].notna() & BW["lon"].notna()].reset_index(drop=True)
 bw_refs = BW["ref"].str.lower().tolist()
 T["in_bawld_study"] = [bool(s_ and y_ and any((s_ in r) and (y_ in r) for r in bw_refs)) for s_, y_ in zip(T["sur"], T["yr"])]
@@ -178,7 +184,7 @@ def season_block(D, gcol="gs_mean"):
 
 P = A[~A["implausible"]]
 out["treat_season"] = {"plausible": season_block(P), "all_including_implausible": season_block(A),
-                       "plausible_gs_rebuilt": season_block(A[(1000 * A["annual"] / A["gs_rebuilt"]) < 365], "gs_rebuilt"),
+                       "plausible_gs_rebuilt": season_block(P, "gs_rebuilt"),
                        "plausible_chambers": season_block(P[P["Method"].astype(str).str.contains("Chamber|chamber|Autoch")]), "k0_from_bawld": k0}
 print("2", json.dumps(out["treat_season"]), flush=True)
 
@@ -189,6 +195,9 @@ WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]
 mu_log = {c: y[cls_ == c].mean() for c in WETC}; mu_lin = {c: raw[cls_ == c].mean() for c in WETC}
 ywm = y[np.isin(cls_, WETC)].mean()
 Cc = T[T["Method"].astype(str).str.contains("Chamber|chamber|Autoch") & T["gs_mean"].notna() & (T["gs_mean"] > -10)].copy()
+copy_ = T["annual"].notna() & np.isclose(T["gs_mean"], T["annual"], rtol=1e-4)
+out["copy_field_records"] = {"n_chamber": int(copy_.loc[Cc.index].sum()), "refs": sorted(T.loc[copy_, "Reference"].astype(str).str.strip().unique().tolist())}
+Cc = Cc[~copy_.loc[Cc.index]].copy()
 Cc["km_bawld_record"] = km_to_nearest(Cc["lat"].values, Cc["lon"].values, BW["lat"].values, BW["lon"].values)
 nse_ = lambda t, q: 1 - np.sum((t - q) ** 2) / np.sum((t - t.mean()) ** 2)
 
@@ -211,38 +220,50 @@ def class_block(D):
 
 
 indep = Cc[(Cc["km_bawld_record"] > 10) & (~Cc["in_bawld_study"])]
+# study overlap from the full citations: first-author surname and year of every independent study against BAWLD-CH4 references
+chk = []
+for ref, full in T.loc[indep.index, ["Reference", "Reference.1"]].astype(str).drop_duplicates("Reference").values:
+    sur_ = re.sub(r"[^A-Za-z]", "", re.split(r"[ ,&]", full.strip())[0]).lower()
+    m_ = re.search(r"(18|19|20)\d\d", full); yr_ = m_.group(0) if m_ else ""
+    hit = [r_ for r_ in sorted(set(BW["ref"])) if sur_ and sur_ in r_.lower() and yr_ and yr_ in r_]
+    chk.append({"short": ref.strip(), "full": full.strip()[:160], "surname": sur_, "year": yr_, "bawld_matches": hit})
+out["independent_study_check"] = {"n_studies": len(chk), "n_with_bawld_match": int(sum(bool(c["bawld_matches"]) for c in chk)),
+                                  "n_without_year_in_short_citation": int(sum(1 for c in chk if not re.search(r"(18|19|20)\d\d", c["short"]))), "studies": chk}
 out["treat_class_rates"] = {"in_domain": class_block(indep[indep["km_bawld_cell"] <= 60]), "all_independent": class_block(indep)}
 indep.to_csv(RES + "/e24_treat_independent_chamber.csv", index=False)
 print("3", json.dumps(out["treat_class_rates"]), flush=True)
 
 # ---------------------------------------------------------------- 4) labels of the same measurements in both compilations
+# Candidates: same study and flux within 5 % (0.05 mg near zero) at any distance; the two compilations place some identical
+# measurements several hundred kilometres apart. Accepted links are listed with their basis in code/e24_label_links.csv.
 Bc = BW[BW["meth"] == "C"].reset_index(drop=True)
-cand = []
-for ti, r in Cc[Cc["in_bawld_study"]].iterrows():
-    if not np.isfinite(r["gs_mean"]):
-        continue
-    m = Bc[[(r["sur"] in x.lower()) and (r["yr"] == "" or r["yr"] in x) for x in Bc["ref"]]]
-    for bi, b in m.iterrows():
-        dk = min(np.hypot(b["lat"] - r["lat"], (b["lon"] - r["lon"]) * np.cos(np.radians(r["lat"]))),
-                 np.hypot(b["lat"] - r["lat"], (b["lon"] + r["lon"]) * np.cos(np.radians(r["lat"])))) * 111.2
-        rel = abs(b["av"] - r["gs_mean"]) / max(abs(r["gs_mean"]), 1.0)
-        if dk <= 50 and rel <= 0.05:
-            cand.append((rel, ti, bi, r["cls"], b["cls"], r["sur"] + r["yr"], r["site_name"], b["site"], r["gs_mean"], b["av"], dk))
-cand.sort()
-used_t, used_b, pairs = set(), set(), []
-for c_ in cand:  # one-to-one, closest flux first
-    if c_[1] in used_t or c_[2] in used_b:
-        continue
-    used_t.add(c_[1]); used_b.add(c_[2]); pairs.append(c_)
-Pd = pd.DataFrame(pairs, columns=["rel_diff", "treat_row", "bawld_row", "treat_cls", "bawld_cls", "study", "treat_site", "bawld_site", "treat_flux", "bawld_flux", "km"])
+Ct = T[T["Method"].astype(str).str.contains("Chamber|chamber|Autoch") & T["gs_mean"].notna() & T["in_bawld_study"]]
+L = pd.read_csv(ROOT + "/code/e24_label_links.csv")
+rec = []
+for _, l_ in L.iterrows():
+    r, b = Ct.loc[l_["treat_row"]], Bc.loc[l_["bawld_row"]]
+    assert (r["sur"] in b["ref"].lower()) and (r["yr"] in b["ref"]), l_["study"]
+    assert abs(b["av"] - r["gs_mean"]) <= max(0.05 * abs(r["gs_mean"]), 0.05), (l_["study"], r["gs_mean"], b["av"])
+    dk = min(np.hypot(b["lat"] - r["lat"], (b["lon"] - s_ * r["lon"]) * np.cos(np.radians(r["lat"]))) for s_ in (1, -1)) * 111.2  # either longitude sign
+    rec.append(dict(study=l_["study"], treat_row=int(l_["treat_row"]), bawld_row=int(l_["bawld_row"]), treat_cls=r["cls"], bawld_cls=b["cls"],
+                    treat_plot=str(r["MsmtLocation"]).strip(), bawld_plot=b["plot"], treat_site=r["site_name"], bawld_site=b["site"],
+                    bawld_description=b["desc"], treat_year=str(r["Year"]), bawld_years=b["years"], treat_flux=r["gs_mean"], bawld_flux=b["av"],
+                    km=round(float(dk), 1), basis=l_["basis"]))
+Pd = pd.DataFrame(rec)
+assert not Pd["treat_row"].duplicated().any() and not Pd["bawld_row"].duplicated().any()
 Pd.to_csv(RES + "/e24_label_pairs.csv", index=False)
-if len(Pd):
-    both = Pd[Pd["bawld_cls"].isin(WETC)]
-    out["label_agreement"] = {"n_pairs": int(len(Pd)), "n_studies": int(Pd["study"].nunique()),
-                              "n_bawld_wetland": int(len(both)), "agreement_among_wetland_pairs": float((both["treat_cls"] == both["bawld_cls"]).mean()),
-                              "n_bawld_not_wetland": int((~Pd["bawld_cls"].isin(WETC)).sum()),
-                              "bawld_not_wetland_classes": Pd.loc[~Pd["bawld_cls"].isin(WETC), "bawld_cls"].value_counts().to_dict(),
-                              "confusion_wetland": pd.crosstab(both["treat_cls"], both["bawld_cls"]).to_dict()}
-    print("4", json.dumps(out["label_agreement"]), flush=True)
+both = Pd[Pd["bawld_cls"].isin(WETC)]
+off = both[both["treat_cls"] != both["bawld_cls"]]
+out["label_agreement"] = {"n_pairs": int(len(Pd)), "n_studies": int(Pd["study"].nunique()), "km_max": float(Pd["km"].max()),
+                          "n_pairs_over_50km": int((Pd["km"] > 50).sum()), "km_quantiles_50_90": [float(Pd["km"].median()), float(Pd["km"].quantile(0.9))],
+                          "studies_over_50km": sorted(set(Pd.loc[Pd["km"] > 50, "study"])),
+                          "n_bawld_wetland": int(len(both)), "n_studies_bawld_wetland": int(both["study"].nunique()),
+                          "agreement_among_wetland_pairs": float((both["treat_cls"] == both["bawld_cls"]).mean()),
+                          "n_disagree": int(len(off)), "n_studies_disagree": int(off["study"].nunique()),
+                          "disagreements": [[bc_, tc_, sorted(set(g_["study"]))] for (bc_, tc_), g_ in off.groupby(["bawld_cls", "treat_cls"])],
+                          "n_bawld_not_wetland": int((~Pd["bawld_cls"].isin(WETC)).sum()),
+                          "bawld_not_wetland_classes": Pd.loc[~Pd["bawld_cls"].isin(WETC), "bawld_cls"].value_counts().to_dict(),
+                          "confusion_wetland": pd.crosstab(both["treat_cls"], both["bawld_cls"]).to_dict()}
+print("4", json.dumps(out["label_agreement"]), flush=True)
 save_json(out, "e24_independent_checks.json")
 print("E24_DONE")

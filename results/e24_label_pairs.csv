@@ -1,32 +1,67 @@
-rel_diff,treat_row,bawld_row,treat_cls,bawld_cls,study,treat_site,bawld_site,treat_flux,bawld_flux,km
-0.0,118,82,PermBog,PermWet,christensen1993,Toolik Field Station,Toolik,42.8,42.8,0.37066629600042234
-0.0,120,80,PermBog,UpTundra,christensen1993,Toolik Field Station,Toolik,9.2,9.2,0.37066629600042234
-0.0,122,83,PermBog,PermWet,christensen1993,Toolik Field Station,Toolik,61.6,61.6,0.37066629600042234
-0.0,123,81,PermBog,UpTundra,christensen1993,Toolik Field Station,Toolik,22.7,22.7,0.37066629600042234
-0.0,124,300,Fen,Fen,quist2002,Stordalen,Stordalen,322.0,322.0,0.37066629600042234
-0.0,127,296,Bog,Bog,quist2002,Stordalen,Stordalen,28.0,28.0,0.37066629600042234
-0.0,128,295,Bog,Bog,quist2002,Stordalen,Stordalen,14.0,14.0,0.37066629600042234
-0.0,129,297,Bog,Bog,quist2002,Stordalen,Stordalen,32.0,32.0,0.37066629600042234
-0.0,153,117,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,-0.05,-0.05,26.40676529869755
-0.0,154,118,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,0.16,0.16,26.40676529869755
-0.0,155,119,PermWet,PermWet,emmerton2014,LakeHazen Wetland,Hazen,0.43,0.43,26.40676529869755
-0.0,518,380,PermBog,Boreal,savage1997,Boreas NSA,Thompson,-0.2,-0.2,43.60784035293602
-0.0,761,250,Fen,PermBog,moosavi1997,OBS,Thompson,0.15,0.15,0.0
-0.0,762,252,Fen,-,moosavi1997,OBS,Thompson,2.83,2.83,0.0
-0.0012207302186216559,254,237,Fen,Fen,moore1994,interior fen,NorthPoint,6.3077,6.3,0.37066629600042234
-0.0020854210112937243,253,240,Fen,Fen,moore1994,coastal fen,NorthPoint,11.0769,11.1,0.37066629599963224
-0.0031250000000000444,392,447,Fen,Fen,van2008,Spasskaya Pad,Yakutsk,32.0,31.9,0.5677761947431057
-0.003289465384924025,710,209,Fen,Marshes,malhotra2015,Stordalen,Stordalen,198.1781,198.83,1.5426193678143232
-0.0035963942644516595,256,241,Fen,Fen,moore1994,interior fen,NorthPoint,12.8462,12.8,0.37066629600042234
-0.003989361702127653,143,420,Fen,Fen,svensson1999,Stordalen,Stordalen,45.12,45.3,0.37066629600042234
-0.004550020681912214,279,232,PermWet,PermBog,moore1994,interior fen,NorthPoint,3.3846,3.4,0.37066629600042234
-0.006748269112792468,255,238,Fen,Fen,moore1994,interior fen,NorthPoint,6.8462,6.8,0.37066629600042234
-0.009533242540547146,252,231,Fen,Fen,moore1994,coastal fen,NorthPoint,3.2308,3.2,0.37066629599963224
-0.010880316518298709,276,234,PermBog,Fen,moore1994,Leduc,NorthPoint,3.5385,3.5,42.1576291663722
-0.014509771030780737,258,235,Fen,Fen,moore1994,tamarack fen,NorthPoint,4.7692,4.7,0.0
-0.015400000000000025,278,227,PermWet,PermBog,moore1994,interior fen,NorthPoint,0.3846,0.4,0.37066629600042234
-0.02,767,255,PermBog,PermBog,moosavi1996,Lemeta Bog,Fairbanks,-0.02,0.0,0.37066629600042234
-0.023017902813299195,802,429,Fen,Fen,trudeau2013,Abeille Peatland,James,39.1,40.0,0.5560000004155634
-0.02499999999999991,269,243,Fen,Fen,moore1994,coastal fen,NorthPoint,16.0,16.4,18.569261987375373
-0.030092592592592497,136,419,PermBog,Bog,svensson1999,Stordalen,Stordalen,25.92,26.7,0.37066629600042234
-0.04761904761904755,215,205,PermBog,PermBog,lund2009,Storflaket,Storflaket,7.56,7.2,5.3225946077947315
+study,treat_row,bawld_row,treat_cls,bawld_cls,treat_plot,bawld_plot,treat_site,bawld_site,bawld_description,treat_year,bawld_years,treat_flux,bawld_flux,km,basis
+christensen1993,118,82,PermBog,PermWet,T,T,Toolik Field Station,Toolik,Eriophorum tussocks,1991,1991 - 1992,42.8,42.8,0.4,plot code T and year 1991 in both
+christensen1993,120,80,PermBog,UpTundra,M,M,Toolik Field Station,Toolik,Mosses - not sphagnum,1991,1991 - 1992,9.2,9.2,0.4,plot code M and year 1991 in both
+christensen1993,122,83,PermBog,PermWet,D,D,Toolik Field Station,Toolik,"Depressed , Carex Eriohorum",1991,1991 - 1992,61.6,61.6,0.4,plot code D and year 1991 in both
+christensen1993,123,81,PermBog,UpTundra,E,E,Toolik Field Station,Toolik,"Elevated, mosses, sedges shrubs",1991,1991 - 1992,22.7,22.7,0.4,plot code E and year 1991 in both
+quist2002,124,300,Fen,Fen,Site A,A,Stordalen,Stordalen,Minerotrophic,1998,1998,322.0,322.0,0.4,site A and year 1998 in both
+quist2002,127,296,Bog,Bog,Site B,B,Stordalen,Stordalen,Ombrotrophic -wet,1998,1998,28.0,28.0,0.4,site B and year 1998 in both
+quist2002,128,295,Bog,Bog,Site B,B,Stordalen,Stordalen,Ombrotrophic -wet,1999,1999,14.0,14.0,0.4,site B and year 1999 in both
+quist2002,129,297,Bog,Bog,Site B,B,Stordalen,Stordalen,Ombrotrophic -wet,2000,2000,32.0,32.0,0.4,site B and year 2000 in both
+svensson1999,136,419,PermBog,Bog,wet ombortophic,IV,Stordalen,Stordalen,Wet ombrotrophic,1974,"1974, 1994-1995",25.92,26.7,0.4,wet ombrotrophic plot (site IV) and year 1974 in both
+svensson1999,143,420,Fen,Fen,wet intermediate ombro-minerotrophic,V,Stordalen,Stordalen,Wet intermediate ombro-minerotrophic,1994,"1974, 1994-1995",45.12,45.3,0.4,wet intermediate ombro-minerotrophic plot (site V) and year 1994 in both
+emmerton2014,153,117,PermWet,PermWet,nan,Wetland,LakeHazen Wetland,Hazen,Meadow Wetland,2010,2010,-0.05,-0.05,26.4,Lake Hazen meadow wetland and year 2010 in both
+emmerton2014,154,118,PermWet,PermWet,nan,Wetland,LakeHazen Wetland,Hazen,Meadow Wetland,2012,2012,0.16,0.16,26.4,Lake Hazen meadow wetland and year 2012 in both
+emmerton2014,155,119,PermWet,PermWet,nan,Wetland,LakeHazen Wetland,Hazen,Meadow Wetland,2011,2011,0.43,0.43,26.4,Lake Hazen meadow wetland and year 2011 in both
+savage1997,518,381,PermBog,PermBog,Palsa,Spruce 4,Boreas NSA,Thompson,Palsa,1994,1994,-0.2,-0.2,43.6,palsa plot and year 1994 in both
+moosavi1997,761,250,Fen,PermBog,fen margin moss,OBS fen margin moss,OBS,Thompson,Fen margin low water table,1994,1994,0.15,0.15,0.0,OBS fen margin moss plot and year 1994 in both
+moosavi1997,762,252,Fen,-,fen,OBS fen,OBS,Thompson,Fen,1994,1994,2.83,2.83,0.0,OBS fen plot and year 1994 in both
+moosavi1996,770,255,PermBog,PermBog,Dry,-,Lemeta Bog,Fairbanks,"Dry bog, palsa",1993,1993,-0.02,0.0,0.4,Lemeta dry palsa plot and year 1993 in both
+malhotra2015,710,209,Fen,Marshes,Thawed/wet sedge fen,Sedge openwater,Stordalen,Stordalen,Eriophorum openwater,"2012, 2013",2012-2015,198.1781,198.83,1.5,wet sedge (Eriophorum) plot at Stordalen; years 2012-2013 within 2012-2015
+van2008,392,447,Fen,Fen,Mesotrophic fen/149,MF,Spasskaya Pad,Yakutsk,Mesotrophic fen,2005,2004 - 2006,32.0,31.9,0.6,mesotrophic fen at Spasskaya Pad; year 2005 within 2004-2006
+turetsky2008,391,434,Fen,Fen,control,-,APEX,Bonanza,-,2005,2005,99.0,95.0,67.0,APEX control rich fen at Bonanza Creek and year 2005 in both
+bubier1995,408,35,Bog,Bog,BC1,BC1,Boreas NSA,Thompson,"Open low shrub bog, carpet",1994,1994,96.9,96.9,70.0,plot code BC1 (BOREAS NSA) and year 1994 in both
+bubier1995,409,29,Bog,Bog,BC3,BC3,Boreas NSA,Thompson,"Open low shrub bog, hollow",1994,1994,55.4,55.4,70.0,plot code BC3 (BOREAS NSA) and year 1994 in both
+bubier1995,410,33,Bog,Bog,RBC,RBC,Boreas NSA,Thompson,"Open graminoid bog, carpet",1994,1994,86.8,86.8,70.0,plot code RBC (BOREAS NSA) and year 1994 in both
+bubier1995,411,34,Fen,Fen,FC4,FC4,Boreas NSA,Thompson,"Open graninoid fen, carpet",1994,1994,92.3,92.3,70.0,plot code FC4 (BOREAS NSA) and year 1994 in both
+bubier1995,412,26,Fen,Fen,TF2 hollow,TF2,Boreas NSA,Thompson,"Treed tall shrub fen, hollow",1994,1994,16.3,16.3,70.0,plot code TF2 hollow (BOREAS NSA) and year 1994 in both
+bubier1995,413,28,Fen,Fen,TF4,TF4,Boreas NSA,Thompson,"Open low shrub fen, carpet",1994,1994,55.3,55.3,70.0,plot code TF4 (BOREAS NSA) and year 1994 in both
+bubier1995,414,30,Fen,Fen,ZF1,ZF1,Boreas NSA,Thompson,"Open low shrub fen, hollow",1994,1994,60.5,60.5,70.0,plot code ZF1 (BOREAS NSA) and year 1994 in both
+bubier1995,415,32,Fen,Fen,ZF2,ZF2,Boreas NSA,Thompson,"Open low shrub fen, hollow",1994,1994,76.8,76.8,70.0,plot code ZF2 (BOREAS NSA) and year 1994 in both
+bubier1995,416,37,Fen,Fen,ZF3,ZF3,Boreas NSA,Thompson,"Open graminoid fen,carpet",1994,1994,210.2,210.2,70.0,plot code ZF3 (BOREAS NSA) and year 1994 in both
+bubier1995,417,25,Fen,Fen,TF2 hummock,TF2,Boreas NSA,Thompson,"Treed tall shrub fen, hummock",1994,1994,5.7,5.7,70.0,plot code TF2 hummock (BOREAS NSA) and year 1994 in both
+bubier1995,418,36,Fen,Fen,FC1,FC1,Boreas NSA,Thompson,"Open graninoid poor fen, carpet",1994,1994,108.3,108.3,70.0,plot code FC1 (BOREAS NSA) and year 1994 in both
+bubier1995,419,31,Fen,Fen,FC2,FC2,Boreas NSA,Thompson,"Open graninoid poor fen, carpet",1994,1994,60.6,60.6,70.0,plot code FC2 (BOREAS NSA) and year 1994 in both
+bubier1995,420,27,Fen,Bog,FC3,FC3,Boreas NSA,Thompson,"Trees low shrub poor fen, hummock",1994,1994,19.1,19.1,70.0,plot code FC3 (BOREAS NSA) and year 1994 in both
+liblik1997,207,199,Fen,Fen,OgF,OgF,Fort Simpson,FortSimp,Open graminoid fen,nan,1995,63.5,63.0,60.6,plot code OgF (Fort Simpson)
+liblik1997,208,198,Fen,Fen,OlsF,OlsF,Fort Simpson,FortSimp,open low shrub fen,nan,1995,19.0,19.0,60.6,plot code OlsF (Fort Simpson)
+liblik1997,209,197,Fen,Bog,TlsF,TlsF,Fort Simpson,FortSimp,Treed low shrub fen,nan,1995,3.7,3.8,60.6,plot code TlsF (Fort Simpson)
+liblik1997,212,202,Fen,Fen,OgPF,OgPF,Fort Simpson,FortSimp,"Floating mat, Open graminoid poor fen",nan,1995,162.5,165.0,60.6,plot code OgPF (Fort Simpson)
+nakano2000,292,277,PermWet,PermWet,CW12,CW,Chersky,Chersky,Wet,1995,1995,280.6,281.1,86.7,plot code CW (Chersky) and year 1995 in both
+nakano2000,293,274,Marshes,PermBog,CG12,CG,Chersky,Chersky,Dry,1995,1995,-0.6,-0.6,86.7,plot code CG (Chersky) and year 1995 in both
+nakano2000,294,276,PermWet,PermWet,TW,TW,Tiksi,Tiksi,Waterlogged,1993,1993,46.3,46.3,90.5,plot code TW (Tiksi) and year 1993 in both
+nakano2000,295,275,PermBog,PermBog,TD,TD,Tiksi,Tiksi,Dry peat mound,1993,1993,0.3,0.3,90.5,plot code TD (Tiksi) and year 1993 in both
+reeburgh1998,476,329,PermWet,-,wet tundra,-,Kuparuk River Basin,Kuparuk,-,1996,1996,39.5237,39.51694915,116.9,Kuparuk wet tundra and year 1996 in both
+reeburgh1998,477,330,PermWet,-,wet tundra,-,Kuparuk River Basin,Kuparuk,-,1994,1994,48.1287,48.12871287,116.9,Kuparuk wet tundra and year 1994 in both
+reeburgh1998,478,331,PermWet,-,wet tundra,-,Kuparuk River Basin,Kuparuk,-,1995,1995,48.2944,48.29032258,116.9,Kuparuk wet tundra and year 1995 in both
+sebacher1986,377,398,PermWet,Fen,Alpine fen in the Alaskan range,-,Sebacher,AlaskanRange,Alpine Fen,1984,1984,289.3333,289.0,797.7,alpine fen in the Alaska Range and year 1984 in both
+tsuyuzaki2001,387,431,Marshes,-,Carex grassland Tsuyuzaki et al. 2001/118,-,Tsuyuzaki,Chersky,-,1995,1995,73.3333,73.2,86.7,Carex grassland at Chersky and year 1995 in both
+tsuyuzaki2001,388,430,Marshes,UpTundra,Eriophorum grassland/119,-,Tsuyuzaki,Chersky,-,1995,1995,-1.8667,-1.9,86.7,Eriophorum grassland at Chersky and year 1995 in both
+tsuyuzaki2001,389,432,Marshes,PermWet,Horsetail grassland/117,-,Tsuyuzaki,Chersky,-,1995,1995,165.4667,165.5,86.7,horsetail grassland at Chersky and year 1995 in both
+moore1994,252,231,Fen,Fen,6,6,coastal fen,NorthPoint,open low shrub fen,nan,1990,3.2308,3.2,0.4,measurement location 6 in both
+moore1994,253,240,Fen,Fen,7,7,coastal fen,NorthPoint,open graminoid fen,nan,1990,11.0769,11.1,0.4,measurement location 7 in both
+moore1994,254,237,Fen,Fen,17,17,interior fen,NorthPoint,open low shrub fen,nan,1990,6.3077,6.3,0.4,measurement location 17 in both
+moore1994,255,238,Fen,Fen,18,18,interior fen,NorthPoint,open graminoid fen,nan,1990,6.8462,6.8,0.4,measurement location 18 in both
+moore1994,256,241,Fen,Fen,19,19,interior fen,NorthPoint,open graminoid fen,nan,1990,12.8462,12.8,0.4,measurement location 19 in both
+moore1994,258,235,Fen,Fen,10,"10,12",tamarack fen,NorthPoint,"Treed low shrub fen, hummock",nan,1990,4.7692,4.7,0.0,measurement location 10 (BAWLD-CH4 record combines locations 10 and 12)
+moore1994,260,243,Fen,Fen,11,"11,13",tamarack fen,NorthPoint,"Treed low shrub fen, hollow",nan,1990,17.0,16.4,0.0,measurement location 11 (BAWLD-CH4 record combines locations 11 and 13)
+moore1994,278,227,PermWet,PermBog,16,16,interior fen,NorthPoint,"Treed low shrub bog, hummock",nan,1990,0.3846,0.4,0.4,measurement location 16 in both
+moore1994,279,232,PermWet,PermBog,22,22,interior fen,NorthPoint,Incipient palsa,nan,1990,3.3846,3.4,0.4,measurement location 22 in both
+moore1994,277,229,PermBog,PermBog,23,23,Leduc,NorthPoint,Conifer feather moss forest,nan,1990,2.5385,2.5,110.1,measurement location 23 in both
+moore1994,276,233,PermBog,Bog,24,24,Leduc,NorthPoint,"Open lichen rich low shrub bog, hummock",nan,1990,3.5385,3.5,110.1,measurement location 24 in both
+moore1994,247,230,Bog,Bog,25,25,Leduc,NorthPoint,"Open lichen rich low shrub bog, hollow",nan,1990,2.8462,2.8,110.1,measurement location 25 in both
+moore1994,274,236,PermBog,Bog,31,31,Kineosheo,NorthPoint,Trees low shrub lichen rich bog,nan,1990,6.2308,6.2,110.1,measurement location 31 in both
+moore1994,275,239,PermBog,Bog,32,32,Kineosheo,NorthPoint,"Open lichen rich low shrub bog, hummock",nan,1990,8.0769,8.1,110.1,measurement location 32 in both
+moore1994,243,242,Bog,Bog,33,33,Kineosheo,NorthPoint,"Open lichen rich low shrub bog, hollow",nan,1990,15.3846,15.4,110.1,measurement location 33 in both
+moore1994,244,244,Bog,Bog,37,37,Kineosheo,NorthPoint,Open sphagnum bog,nan,1990,31.6923,31.7,110.1,measurement location 37 in both
+moore1994,246,246,Bog,Bog,38,38,Kineosheo,NorthPoint,Open sphagnum bog,nan,1990,104.7692,104.8,110.1,measurement location 38 in both
+moore1994,245,245,Bog,Bog,39,39,Kineosheo,NorthPoint,open graminioid bog at lake margin,nan,1990,54.8462,54.8,110.1,measurement location 39 in both

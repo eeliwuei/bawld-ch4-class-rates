@@ -1,17 +1,50 @@
 {
  "data_fingerprint": "6440e036590c72d7",
- "pairs_used": 27,
+ "pairs_used": 58,
+ "n_studies": 16,
+ "n_studies_with_transitions": 10,
+ "transitions_by_study": {
+  "Bog->Fen": [
+   "bubier1995",
+   "liblik1997"
+  ],
+  "Bog->PermBog": [
+   "moore1994",
+   "svensson1999"
+  ],
+  "Fen->PermWet": [
+   "sebacher1986"
+  ],
+  "Marshes->Fen": [
+   "malhotra2015"
+  ],
+  "PermBog->Fen": [
+   "moosavi1997"
+  ],
+  "PermBog->Marshes": [
+   "nakano2000"
+  ],
+  "PermBog->PermWet": [
+   "moore1994"
+  ],
+  "PermWet->Marshes": [
+   "tsuyuzaki2001"
+  ],
+  "PermWet->PermBog": [
+   "christensen1993"
+  ]
+ },
  "confusion_counts": {
   "Bog": {
-   "Bog": 3,
+   "Bog": 11,
    "Fen": 0,
    "Marshes": 0,
    "PermBog": 0,
    "PermWet": 0
   },
   "Fen": {
-   "Bog": 0,
-   "Fen": 11,
+   "Bog": 2,
+   "Fen": 23,
    "Marshes": 1,
    "PermBog": 1,
    "PermWet": 0
@@ -20,42 +53,55 @@
    "Bog": 0,
    "Fen": 0,
    "Marshes": 0,
-   "PermBog": 0,
-   "PermWet": 0
+   "PermBog": 1,
+   "PermWet": 1
   },
   "PermBog": {
-   "Bog": 1,
-   "Fen": 1,
+   "Bog": 4,
+   "Fen": 0,
    "Marshes": 0,
-   "PermBog": 2,
+   "PermBog": 4,
    "PermWet": 2
   },
   "PermWet": {
    "Bog": 0,
-   "Fen": 0,
+   "Fen": 1,
    "Marshes": 0,
    "PermBog": 2,
-   "PermWet": 3
+   "PermWet": 5
   }
  },
  "budget_0C_reference": 26.12406165419914,
  "budget_relabelled": {
-  "median": 28.578944166757942,
+  "median": 26.36626950090121,
   "ci95": [
-   26.304996499634996,
-   30.777243750779164
+   23.996772356019566,
+   28.509216021807482
   ],
   "ratio_to_reference_ci95": [
-   1.006925984474806,
-   1.1781186309454326
-  ]
+   0.9185697336678259,
+   1.0913010541461863
+  ],
+  "ratio_median": 1.0092714467569457
+ },
+ "budget_relabelled_study_bootstrap": {
+  "median": 25.980234694938893,
+  "ci95": [
+   22.10052598116535,
+   29.527660553990565
+  ],
+  "ratio_to_reference_ci95": [
+   0.8459835332540241,
+   1.1302859771518086
+  ],
+  "ratio_median": 0.9944944641011775
  },
  "rates_relabelled_median": {
-  "Bog": 42.22072393724696,
-  "Fen": 73.16932140323193,
-  "Marshes": 182.3718146355172,
-  "PermBog": 51.921456052573234,
-  "PermWet": 59.326367310850074
+  "Bog": 42.141171634199125,
+  "Fen": 73.26066519447598,
+  "Marshes": 130.34637179580938,
+  "PermBog": 38.11188629186603,
+  "PermWet": 68.07681747681988
  },
  "rates_reference": {
   "Bog": 42.02060949367089,

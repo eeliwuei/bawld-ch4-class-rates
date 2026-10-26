@@ -6,7 +6,7 @@ import pandas as pd
 
 R = os.path.join(os.path.dirname(__file__), "..", "results")
 D = os.path.join(os.path.dirname(__file__), "..", "data_mirror")
-OUT = os.path.join(os.path.dirname(__file__), "..", "manuscript", "supp_tables.tex")
+OUT = os.path.join(os.path.dirname(__file__), "..", "manuscript_cee", "supp_tables.tex")
 J = lambda n: json.load(open(os.path.join(R, n)))
 f3 = lambda v: "--" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"${v:+.3f}$"
 tex = []
@@ -406,9 +406,9 @@ for k_, lab in [("all_independent", "all locations"), ("in_domain", "inside the 
 La = e24["label_agreement"]
 conf = "; ".join(f"BAWLD {b}: " + ", ".join(f"{t} {n}" for t, n in d.items() if n) for b, d in La["confusion_wetland"].items())
 nw = ", ".join(f"{k} {v}" for k, v in La["bawld_not_wetland_classes"].items())
-rows.append(f"same measurement in both compilations ({La['n_pairs']} one-to-one pairs, {La['n_studies']} studies) & same class {La['agreement_among_wetland_pairs']:.2f} of {La['n_bawld_wetland']} wetland pairs & \\tiny {conf}; not wetland in BAWLD-CH$_4$: {nw} \\\\")
+rows.append(f"linked records of the same measurement ({La['n_pairs']} links, {La['n_studies']} studies; {La['n_pairs_over_50km']} more than 50\\,km apart) & same class {La['agreement_among_wetland_pairs']:.2f} of {La['n_bawld_wetland']} wetland links & \\tiny {conf}; not wetland in BAWLD-CH$_4$: {nw} \\\\")
 tex.append(r"""\begin{table*}[h]
-\caption{Held-out and independent checks. Season term: our annualisation (re-estimated without the held-out site for the BAWLD-CH$_4$ records; estimated on all BAWLD-CH$_4$ annual records for the other rows) and the season term of \citet{kuhn2025}, predicting measured annual flux. The records of \citet{treat2018} are independent of our annualisation but not of the season term of \citet{kuhn2025}, whose non-growing-season share is taken from them. """ + f"Of {sc_['n_candidate']} records, {sc_['n_copy_annual']} give a growing-season mean equal to the annual flux and {sc_['n_season_too_long']} a seasonal total that implies a season of {int(min(sc_['implied_season_days_flagged']))}--{int(max(sc_['implied_season_days_flagged']))} days (longest in the table {int(sc_['max_gsl_in_table'])} days)." + r""" Class rates: the class means of this compilation scored on chamber records of \citet{treat2018} from studies that BAWLD-CH$_4$ does not contain and more than 10\,km from its records; labels compared on measurements that both compilations contain (counts by class in the other compilation).}
+\caption{Held-out and independent checks. Season term: our annualisation (re-estimated without the held-out site for the BAWLD-CH$_4$ records; estimated on all BAWLD-CH$_4$ annual records for the other rows) and the season term of \citet{kuhn2025}, predicting measured annual flux. The records of \citet{treat2018} are independent of our annualisation but not of the season term of \citet{kuhn2025}, whose non-growing-season share is taken from them. """ + f"Of {sc_['n_candidate']} records, {sc_['n_copy_annual']} give a growing-season mean equal to the annual flux and {sc_['n_season_too_long']} a seasonal total that implies a season of {int(min(sc_['implied_season_days_flagged']))}--{int(max(sc_['implied_season_days_flagged']))} days (longest in the table {int(sc_['max_gsl_in_table'])} days)." + r""" Class rates: the class means of this compilation scored on chamber records of \citet{treat2018} from studies that BAWLD-CH$_4$ does not contain and more than 10\,km from its records; records whose growing-season mean equals their annual flux are excluded. Labels: records of the same study linked by plot or measurement identifier, or by plot description and year, and by flux within 5\,\%; each link and its basis are listed in \texttt{results/e24\_label\_pairs.csv} (counts by class in the other compilation).}
 \label{tab:s-indep}
 \resizebox{\textwidth}{!}{\begin{tabular}{lll}
 \toprule

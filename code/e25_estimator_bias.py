@@ -44,6 +44,7 @@ T = T[(T["RemoveQC"].astype(str).str.upper() != "TRUE") & T["lat"].notna()].copy
 pf = T["Permafrost"].astype(str).str.upper() == "TRUE"; w = T["WetlandClass"].astype(str).str.strip()
 T["cls"] = [("PermBog" if p else "Bog") if a == "Bog" else (("PermWet" if p else "Fen") if a == "Fen" else ("Marshes" if a == "Marsh" else None)) for a, p in zip(w, pf)]
 T = T[T["cls"].notna()].copy()
+T = T[~(T["annual"].notna() & np.isclose(T["gs_mean"], T["annual"], rtol=1e-4))].copy()  # value copied between the two fields
 T["loc"] = T["lat"].round(1).astype(str) + "|" + T["lon"].round(1).astype(str)
 ch = T["Method"].astype(str).str.contains("Chamber|chamber|Autoch")
 ec = T["Method"].astype(str).str.contains("EC") & ~ch

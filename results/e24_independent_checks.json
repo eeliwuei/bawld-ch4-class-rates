@@ -270,12 +270,194 @@
   },
   "k0_from_bawld": 0.8762797154259934
  },
+ "copy_field_records": {
+  "n_chamber": 7,
+  "refs": [
+   "Rask et al. 2002",
+   "Whiting & Chanton 2001"
+  ]
+ },
+ "independent_study_check": {
+  "n_studies": 24,
+  "n_with_bawld_match": 0,
+  "n_without_year_in_short_citation": 3,
+  "studies": [
+   {
+    "short": "Bubier et al 1993",
+    "full": "Bubier, J. L., T. R. Moore and N. T. Roulet (1993). \"Methane Emissions from Wetlands in the Midboreal Region of Northern Ontario, Canada.\" Ecology 74(8): 2240-2",
+    "surname": "bubier",
+    "year": "1993",
+    "bawld_matches": []
+   },
+   {
+    "short": "Huttunen et al. 2003",
+    "full": "Huttunen, J. T., H. Nykanen, J. Turunen and P. J. Martikainen (2003). \"Methane emissions from natural peatlands in the northern boreal zone in Finland, Fennosca",
+    "surname": "huttunen",
+    "year": "2003",
+    "bawld_matches": []
+   },
+   {
+    "short": "Panikov & Dedysh 2000",
+    "full": "Panikov, N. S., and S. N. Dedysh (2000), Cold season CH4 and CO2 emission from boreal peat bogs (West Siberia): Winter fluxes and thaw activation dynamics, Glob",
+    "surname": "panikov",
+    "year": "2000",
+    "bawld_matches": []
+   },
+   {
+    "short": "Rouse et al. 1995",
+    "full": "Rouse, W. R., S. Holland, and T. R. Moore (1995), Variability in Methane Emissions from Wetlands at Northern Treeline near Churchill, Manitoba, Canada, Arctic a",
+    "surname": "rouse",
+    "year": "1995",
+    "bawld_matches": []
+   },
+   {
+    "short": "Rouse et al. 1999",
+    "full": "Rouse, W. R., S. Holland, and T. R. Moore (1995), Variability in Methane Emissions from Wetlands at Northern Treeline near Churchill, Manitoba, Canada, Arctic a",
+    "surname": "rouse",
+    "year": "1995",
+    "bawld_matches": []
+   },
+   {
+    "short": "Treat et al 2007",
+    "full": "Treat, C. C., J. L. Bubier, R. K. Varner, and P. M. Crill (2007), Timescale dependence of environmental and plant-mediated controls on CH4 flux in a temperate f",
+    "surname": "treat",
+    "year": "2007",
+    "bawld_matches": []
+   },
+   {
+    "short": "Wilson, K. S., and E. R. Humphreys (2010), Carbon dioxide and methane fluxes from arctic mudboils, Canadian Journal of Soil Science, 90(3), 441-449.",
+    "full": "Wilson, K. S., and E. R. Humphreys (2010), Carbon dioxide and methane fluxes from arctic mudboils, Canadian Journal of Soil Science, 90(3), 441-449.",
+    "surname": "wilson",
+    "year": "2010",
+    "bawld_matches": []
+   },
+   {
+    "short": "Melloh & Crill",
+    "full": "Melloh, R. A., and P. M. Crill (1996), Winter methane dynamics in a temperate peatland, Global Biogeochemical Cycles, 10(2), 247-254.",
+    "surname": "melloh",
+    "year": "1996",
+    "bawld_matches": []
+   },
+   {
+    "short": "Shannon & White 1994",
+    "full": "Shannon, R. D., and J. R. White (1994), 3-Year Study of Controls on Methane Emissions from 2 Michigan Peatlands, Biogeochemistry, 27(1), 35-60.",
+    "surname": "shannon",
+    "year": "1994",
+    "bawld_matches": []
+   },
+   {
+    "short": "Leppala et al. 2011",
+    "full": "Lepp\u008al\u008a, M., Oksanen, J. & Tuittila, ES. Oecologia (2011) 165: 489. doi:10.1007/s00442-010-1754-6",
+    "surname": "leppl",
+    "year": "2011",
+    "bawld_matches": []
+   },
+   {
+    "short": "Henneberger yet al.",
+    "full": "Henneberger, R., Cheema, S., Franchini, A.G. et al. Wetlands (2015) 35: 1149. doi:10.1007/s13157-015-0702-y",
+    "surname": "henneberger",
+    "year": "2015",
+    "bawld_matches": []
+   },
+   {
+    "short": "Kang and Freeman 2002",
+    "full": "Kang, H. & Freeman, C. Water, Air, & Soil Pollution (2002) 141: 263. doi:10.1023/A:1021324326859",
+    "surname": "kang",
+    "year": "2002",
+    "bawld_matches": []
+   },
+   {
+    "short": "Fiedler et al. 2000",
+    "full": "Fiedler, S. and M. Sommer (2000). \"Methane emissions, groundwater levels and redox potentials of common wetland soils in a temperate-humid climate.\" Global Biog",
+    "surname": "fiedler",
+    "year": "2000",
+    "bawld_matches": []
+   },
+   {
+    "short": "Liebner et al. 2012",
+    "full": "Liebner, S., Schwarzenbach, S.P. & Zeyer, J. Biogeochemistry (2012) 109: 287. doi:10.1007/s10533-011-9629-4",
+    "surname": "liebner",
+    "year": "2012",
+    "bawld_matches": []
+   },
+   {
+    "short": "Sun et al. 2011",
+    "full": "Sun, X., et al. (2011). \"Seasonal and spatial variations of methane emissions from montane wetlands in Northeast China.\" Atmospheric Environment 45(10): 1809-18",
+    "surname": "sun",
+    "year": "2011",
+    "bawld_matches": []
+   },
+   {
+    "short": "Zhu et al. 2014",
+    "full": "Zhu, X., et al. (2014). \"Methane emissions from temperate herbaceous peatland in the Sanjiang Plain of Northeast China.\" Atmospheric Environment 92: 478-483.",
+    "surname": "zhu",
+    "year": "2014",
+    "bawld_matches": []
+   },
+   {
+    "short": "Miao et al. 2012",
+    "full": "Miao, Y., Song, C., Sun, L., Wang, X., Meng, H., and Mao, R.: Growing season methane emission from a boreal peatland in the continuous permafrost zone of Northe",
+    "surname": "miao",
+    "year": "2012",
+    "bawld_matches": []
+   },
+   {
+    "short": "Laine et al. 2007",
+    "full": "Laine, A., Wilson, D., Kiely, G. et al. Plant Soil (2007) 299: 181. doi:10.1007/s11104-007-9374-6",
+    "surname": "laine",
+    "year": "2007",
+    "bawld_matches": []
+   },
+   {
+    "short": "Ding et al. 2004",
+    "full": "Ding, W., Cai, Z., Wang, D. (2004), Preliminary budget of methane emissions from natural wetlands in China, Atmospheric Environment 38, 851-759",
+    "surname": "ding",
+    "year": "2004",
+    "bawld_matches": []
+   },
+   {
+    "short": "Wickland et al. 1999",
+    "full": "Wickland, K. P., R. G. Striegl, S. K. Schmidt, and M. A. Mast (1999), Methane flux in subalpine wetland and unsaturated soils in the southern Rocky Mountains, G",
+    "surname": "wickland",
+    "year": "1999",
+    "bawld_matches": []
+   },
+   {
+    "short": "Basiliko et al.",
+    "full": "Basiliko, N., et al. (2003). \"Methane Biogeochemistry and Methanogen Communities in Two Northern Peatland Ecosystems, New York State.\" Geomicrobiology Journal 2",
+    "surname": "basiliko",
+    "year": "2003",
+    "bawld_matches": []
+   },
+   {
+    "short": "Dinsmore et al. 2009",
+    "full": "Dinsmore KJ, Skiba U, Billett MF, Rees RM, Drewer J (2009b) Spatial and temporal variability in CH4 and N2O fluxes from a Scottish ombrotrophic peatland; implic",
+    "surname": "dinsmore",
+    "year": "2009",
+    "bawld_matches": []
+   },
+   {
+    "short": "Ward et al. 2013",
+    "full": "Ward, S. E., et al. (2013). \"Warming effects on greenhouse gas fluxes in peatlands are modulated by vegetation composition.\" Ecology Letters 16(10): 1285-1293.",
+    "surname": "ward",
+    "year": "2013",
+    "bawld_matches": []
+   },
+   {
+    "short": "Levy et al. 2012",
+    "full": "Levy, P. E., et al. (2012). \"Methane emissions from soils: synthesis and analysis of a large UK data set.\" Global Change Biology 18(5): 1657-1669.",
+    "surname": "levy",
+    "year": "2012",
+    "bawld_matches": []
+   }
+  ]
+ },
  "treat_class_rates": {
   "in_domain": {
-   "n_records": 77,
-   "n_locations": 8,
+   "n_records": 70,
+   "n_locations": 6,
    "classes": {
-    "Fen": 49,
+    "Fen": 42,
     "Bog": 16,
     "Marshes": 6,
     "PermWet": 5,
@@ -283,21 +465,21 @@
    },
    "locations_by_class": {
     "Bog": 2,
-    "Fen": 6,
+    "Fen": 4,
     "Marshes": 2,
     "PermBog": 1,
     "PermWet": 2
    },
-   "nse_class_means": 0.09070091692699112,
-   "nse_gain_over_wetland_mean": 0.09635790502158226,
+   "nse_class_means": 0.10034468539247021,
+   "nse_gain_over_wetland_mean": 0.10732690881814666,
    "nse_gain_ci95": [
-    -0.1126578877736045,
-    0.33825685420831886
+    -0.056945857904220576,
+    0.3671375039522222
    ],
-   "nse_ceiling_own_class_means": 0.15759154061010883,
+   "nse_ceiling_own_class_means": 0.1700937011086746,
    "contrast_vs_fen": {
     "Bog": [
-     0.47252617966250643,
+     0.4293067953438759,
      0.5155441367857109
     ],
     "Fen": [
@@ -305,31 +487,31 @@
      1.0
     ],
     "Marshes": [
-     0.6563114223219382,
+     0.5962822074024635,
      2.2374906238443
     ],
     "PermBog": [
-     0.0020957502077893564,
+     0.0019040634027725613,
      0.08865205530554933
     ],
     "PermWet": [
-     0.6446678533175021,
+     0.5857036119493397,
      1.0306042153028103
     ]
    },
    "level_ratio": {
     "Bog": 1.0731341249772206,
-    "Fen": 1.1708303792010382,
+    "Fen": 1.288700789544962,
     "Marshes": 0.34343355153413163,
     "PermBog": 0.027678636462961613,
     "PermWet": 0.7323827090467288
    }
   },
   "all_independent": {
-   "n_records": 136,
-   "n_locations": 25,
+   "n_records": 129,
+   "n_locations": 23,
    "classes": {
-    "Fen": 76,
+    "Fen": 69,
     "Bog": 42,
     "Marshes": 9,
     "PermWet": 8,
@@ -337,21 +519,21 @@
    },
    "locations_by_class": {
     "Bog": 9,
-    "Fen": 16,
+    "Fen": 14,
     "Marshes": 4,
     "PermBog": 1,
     "PermWet": 3
    },
-   "nse_class_means": 0.15623488193726387,
-   "nse_gain_over_wetland_mean": 0.1612569311807479,
+   "nse_class_means": 0.1614909738329554,
+   "nse_gain_over_wetland_mean": 0.16713555037841987,
    "nse_gain_ci95": [
-    0.02409466628565392,
-    0.3233908853983592
+    0.03339188816229882,
+    0.3316425120374335
    ],
-   "nse_ceiling_own_class_means": 0.18471450546574109,
+   "nse_ceiling_own_class_means": 0.19247045413175168,
    "contrast_vs_fen": {
     "Bog": [
-     0.4200164529278231,
+     0.3946992456329957,
      0.5155441367857109
     ],
     "Fen": [
@@ -359,21 +541,21 @@
      1.0
     ],
     "Marshes": [
-     2.308552083961834,
+     2.169400173951749,
      2.2374906238443
     ],
     "PermBog": [
-     0.0019463242693012112,
+     0.0018290062579581655,
      0.08865205530554933
     ],
     "PermWet": [
-     0.43841830011930966,
+     0.41199189013323756,
      1.0306042153028103
     ]
    },
    "level_ratio": {
     "Bog": 1.027114246716659,
-    "Fen": 1.260719012345072,
+    "Fen": 1.3415853553371448,
     "Marshes": 1.3007587483155636,
     "PermBog": 0.027678636462961613,
     "PermWet": 0.5363089711000469
@@ -381,46 +563,136 @@
   }
  },
  "label_agreement": {
-  "n_pairs": 31,
-  "n_studies": 12,
-  "n_bawld_wetland": 27,
-  "agreement_among_wetland_pairs": 0.7037037037037037,
-  "n_bawld_not_wetland": 4,
+  "n_pairs": 66,
+  "n_studies": 17,
+  "km_max": 797.7,
+  "n_pairs_over_50km": 38,
+  "km_quantiles_50_90": [
+   68.5,
+   110.1
+  ],
+  "studies_over_50km": [
+   "bubier1995",
+   "liblik1997",
+   "moore1994",
+   "nakano2000",
+   "reeburgh1998",
+   "sebacher1986",
+   "tsuyuzaki2001",
+   "turetsky2008"
+  ],
+  "n_bawld_wetland": 58,
+  "n_studies_bawld_wetland": 16,
+  "agreement_among_wetland_pairs": 0.7413793103448276,
+  "n_disagree": 15,
+  "n_studies_disagree": 10,
+  "disagreements": [
+   [
+    "Bog",
+    "Fen",
+    [
+     "bubier1995",
+     "liblik1997"
+    ]
+   ],
+   [
+    "Bog",
+    "PermBog",
+    [
+     "moore1994",
+     "svensson1999"
+    ]
+   ],
+   [
+    "Fen",
+    "PermWet",
+    [
+     "sebacher1986"
+    ]
+   ],
+   [
+    "Marshes",
+    "Fen",
+    [
+     "malhotra2015"
+    ]
+   ],
+   [
+    "PermBog",
+    "Fen",
+    [
+     "moosavi1997"
+    ]
+   ],
+   [
+    "PermBog",
+    "Marshes",
+    [
+     "nakano2000"
+    ]
+   ],
+   [
+    "PermBog",
+    "PermWet",
+    [
+     "moore1994"
+    ]
+   ],
+   [
+    "PermWet",
+    "Marshes",
+    [
+     "tsuyuzaki2001"
+    ]
+   ],
+   [
+    "PermWet",
+    "PermBog",
+    [
+     "christensen1993"
+    ]
+   ]
+  ],
+  "n_bawld_not_wetland": 8,
   "bawld_not_wetland_classes": {
-   "UpTundra": 2,
-   "Boreal": 1,
-   "-": 1
+   "-": 5,
+   "UpTundra": 3
   },
   "confusion_wetland": {
    "Bog": {
-    "Bog": 3,
-    "Fen": 0,
-    "PermBog": 1,
+    "Bog": 11,
+    "Fen": 2,
+    "Marshes": 0,
+    "PermBog": 4,
     "PermWet": 0
    },
    "Fen": {
     "Bog": 0,
-    "Fen": 11,
-    "PermBog": 1,
-    "PermWet": 0
+    "Fen": 23,
+    "Marshes": 0,
+    "PermBog": 0,
+    "PermWet": 1
    },
    "Marshes": {
     "Bog": 0,
     "Fen": 1,
+    "Marshes": 0,
     "PermBog": 0,
     "PermWet": 0
    },
    "PermBog": {
     "Bog": 0,
     "Fen": 1,
-    "PermBog": 2,
+    "Marshes": 1,
+    "PermBog": 4,
     "PermWet": 2
    },
    "PermWet": {
     "Bog": 0,
     "Fen": 0,
+    "Marshes": 1,
     "PermBog": 2,
-    "PermWet": 3
+    "PermWet": 5
    }
   }
  }

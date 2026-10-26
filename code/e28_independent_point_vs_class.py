@@ -6,6 +6,8 @@ with BAWLD-CH4 and lie more than 10 km from its records (results/e24_treat_indep
 Point models use predictors available for any coordinate: latitude, longitude, WorldClim 2.1 mean annual and
 May-September temperature, months above 0 degC, and the BAWLD fractions of the nearest 0.5 degree cell; tuned ridge
 (block-aware penalty) and the fixed gradient-boosting baseline. Class rates are the class means of the training records.
+The BAWLD fractions are taken from the nearest cell without a distance limit, so outside the BAWLD domain they do not
+describe the test location; the point models are therefore also fitted without them (location and climate only).
 Scores: NSE on log10(flux + 10) and its gain over the training wetland mean; intervals resample test locations.
 """
 import sys, struct
@@ -58,7 +60,9 @@ dom = I["km_bawld_cell"].values <= 60
 preds = {"wetland_mean": np.full(len(yte), ytr.mean()),
          "class_means": np.array([ytr[ctr == c].mean() for c in I["cls"]]),
          "point_ridge": GroupedRidge(btr).fit(Xtr, ytr).predict(Xte),
-         "point_hgb_fixed": hgb().fit(np.nan_to_num(Xtr), ytr).predict(np.nan_to_num(Xte))}
+         "point_hgb_fixed": hgb().fit(np.nan_to_num(Xtr), ytr).predict(np.nan_to_num(Xte)),
+         "point_ridge_no_map": GroupedRidge(btr).fit(Xtr[:, :5], ytr).predict(Xte[:, :5]),
+         "point_hgb_fixed_no_map": hgb().fit(np.nan_to_num(Xtr[:, :5]), ytr).predict(np.nan_to_num(Xte[:, :5]))}
 nse_ = lambda t, p: 1 - np.sum((t - p) ** 2) / np.sum((t - t.mean()) ** 2)
 
 
@@ -83,7 +87,10 @@ def score(mask):
     return res
 
 
-out = {"all_independent": score(np.ones(len(yte), bool)), "in_domain": score(dom), "n_features": int(Xtr.shape[1])}
+kmc = I["km_bawld_cell"].values
+out = {"all_independent": score(np.ones(len(yte), bool)), "in_domain": score(dom), "n_features": int(Xtr.shape[1]), "n_features_no_map": 5,
+       "outside_domain": {"n_records": int((~dom).sum()), "n_locations": int(pd.unique(loc[~dom]).size),
+                          "km_to_nearest_cell_min_median_max": [float(np.min(kmc[~dom])), float(np.median(kmc[~dom])), float(np.max(kmc[~dom]))]}}
 print(json.dumps(out), flush=True)
 save_json(out, "e28_independent_point_vs_class.json")
 print("E28_DONE")
