@@ -1,0 +1,305 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "rates_mean": {
+  "Bog": 42.02060949367089,
+  "Fen": 81.5072978148077,
+  "Marshes": 182.3718146355172,
+  "PermBog": 7.225789473684212,
+  "PermWet": 84.00176470588235
+ },
+ "rates_median": {
+  "Bog": 19.8,
+  "Fen": 55.15,
+  "Marshes": 110.0,
+  "PermBog": 2.16,
+  "PermWet": 66.1
+ },
+ "one_rate": 67.18592242864104,
+ "smearing_point_model": 1.690474353852294,
+ "bawld_towers_all_records": {
+  "n_records": 35,
+  "n_sites": 15,
+  "scores": {
+   "map_means": {
+    "n_sites": 14,
+    "sum_ratio": 1.2972229417865617,
+    "ci95": [
+     0.9397005503401523,
+     1.9541135185036393
+    ],
+    "median_log10_ratio": 0.14304420742044477,
+    "spearman": 0.2967032967032967
+   },
+   "map_medians": {
+    "n_sites": 14,
+    "sum_ratio": 0.8488216803208448,
+    "ci95": [
+     0.5916966665366894,
+     1.3211492487686831
+    ],
+    "median_log10_ratio": -0.05045265476276871,
+    "spearman": 0.23076923076923075
+   },
+   "one_rate": {
+    "n_sites": 15,
+    "sum_ratio": 1.5952992706144062,
+    "ci95": [
+     1.1436154745464078,
+     2.4258229493033494
+    ],
+    "median_log10_ratio": 0.3313872045180942,
+    "spearman": NaN
+   },
+   "point_model": {
+    "n_sites": 15,
+    "sum_ratio": 1.587356020709562,
+    "ci95": [
+     1.1423582881454426,
+     2.454707621775447
+    ],
+    "median_log10_ratio": 0.3158949672396489,
+    "spearman": -0.09285714285714285
+   }
+  }
+ },
+ "bawld_towers_wetland_classes": {
+  "n_records": 27,
+  "n_site_classes": 19,
+  "scores": {
+   "map_means": {
+    "n_sites": 13,
+    "sum_ratio": 1.0315952087629243,
+    "ci95": [
+     0.7461399880187782,
+     1.7009113300232572
+    ],
+    "median_log10_ratio": 0.08998511931095671,
+    "spearman": 0.08549264111016623
+   },
+   "map_medians": {
+    "n_sites": 13,
+    "sum_ratio": 0.6812888808605209,
+    "ci95": [
+     0.4771700460496065,
+     1.1728307578268784
+    ],
+    "median_log10_ratio": -0.12226514985986664,
+    "spearman": 0.07720244560857435
+   },
+   "one_rate": {
+    "n_sites": 14,
+    "sum_ratio": 1.211647969606442,
+    "ci95": [
+     0.8775748999816282,
+     1.9354591021829164
+    ],
+    "median_log10_ratio": 0.12830827984826307,
+    "spearman": NaN
+   },
+   "point_model": {
+    "n_sites": 14,
+    "sum_ratio": 1.2068378289574122,
+    "ci95": [
+     0.8737926868165934,
+     1.883711154808362
+    ],
+    "median_log10_ratio": 0.13309519698983743,
+    "spearman": 0.07428577887427128
+   },
+   "own_class": {
+    "n_sites": 14,
+    "sum_ratio": 1.2392093516012095,
+    "ci95": [
+     0.8630121566314515,
+     1.9071968795537466
+    ],
+    "median_log10_ratio": 0.045971947427071946,
+    "spearman": 0.33155851699077965
+   }
+  }
+ },
+ "fluxnet_towers_JAS": {
+  "n_sites": 24,
+  "sites": [
+   "CA-SCB",
+   "DE-Hte",
+   "DE-SfN",
+   "DE-Zrk",
+   "FI-Lom",
+   "FI-Si2",
+   "FI-Sii",
+   "FR-LGt",
+   "RU-Ch2",
+   "RU-Cok",
+   "SE-Deg",
+   "US-A03",
+   "US-A10",
+   "US-Atq",
+   "US-Beo",
+   "US-Bes",
+   "US-BZB",
+   "US-BZF",
+   "US-ICs",
+   "US-Ivo",
+   "US-Los",
+   "US-NGB",
+   "US-NGC",
+   "US-Uaf"
+  ],
+  "scores": {
+   "map_means": {
+    "n_sites": 24,
+    "sum_ratio": 0.7975498308041415,
+    "ci95": [
+     0.5481889085481954,
+     1.2589766229529087
+    ],
+    "median_log10_ratio": 0.08307185552468573,
+    "spearman": 0.2613453965150352
+   },
+   "map_medians": {
+    "n_sites": 24,
+    "sum_ratio": 0.520747917655255,
+    "ci95": [
+     0.3487892421314293,
+     0.8348289589718936
+    ],
+    "median_log10_ratio": -0.06967797449562674,
+    "spearman": 0.11038461655810337
+   },
+   "one_rate": {
+    "n_sites": 24,
+    "sum_ratio": 0.9433316854687578,
+    "ci95": [
+     0.6385378419737086,
+     1.5301134103229035
+    ],
+    "median_log10_ratio": 0.1424133380805731,
+    "spearman": NaN
+   },
+   "point_model": {
+    "n_sites": 24,
+    "sum_ratio": 0.9421953693359667,
+    "ci95": [
+     0.6361089371146004,
+     1.5303676932953416
+    ],
+    "median_log10_ratio": 0.1569219535573754,
+    "spearman": -0.4234782608695652
+   },
+   "own_class": {
+    "n_sites": 24,
+    "sum_ratio": 1.044961580177681,
+    "ci95": [
+     0.698513622372993,
+     1.7323289983549546
+    ],
+    "median_log10_ratio": 0.23344899199556063,
+    "spearman": -0.37291490374569736
+   }
+  },
+  "km_to_nearest_cell": {
+   "CA-SCB": 7.0,
+   "DE-Hte": 510.0,
+   "DE-SfN": 1179.0,
+   "DE-Zrk": 565.0,
+   "FI-Lom": 28.0,
+   "FI-Si2": 10.0,
+   "FI-Sii": 10.0,
+   "FR-LGt": 1251.0,
+   "RU-Ch2": 15.0,
+   "RU-Cok": 13.0,
+   "SE-Deg": 12.0,
+   "US-A03": 28.0,
+   "US-A10": 10.0,
+   "US-Atq": 25.0,
+   "US-Beo": 6.0,
+   "US-Bes": 6.0,
+   "US-BZB": 7.0,
+   "US-BZF": 6.0,
+   "US-ICs": 16.0,
+   "US-Ivo": 26.0,
+   "US-Los": 297.0,
+   "US-NGB": 6.0,
+   "US-NGC": 13.0,
+   "US-Uaf": 14.0
+  }
+ },
+ "fluxnet_towers_JAS_in_domain": {
+  "n_sites": 19,
+  "sites": [
+   "CA-SCB",
+   "FI-Lom",
+   "FI-Si2",
+   "FI-Sii",
+   "RU-Ch2",
+   "RU-Cok",
+   "SE-Deg",
+   "US-A03",
+   "US-A10",
+   "US-Atq",
+   "US-Beo",
+   "US-Bes",
+   "US-BZB",
+   "US-BZF",
+   "US-ICs",
+   "US-Ivo",
+   "US-NGB",
+   "US-NGC",
+   "US-Uaf"
+  ],
+  "scores": {
+   "map_means": {
+    "n_sites": 19,
+    "sum_ratio": 0.9974460953729896,
+    "ci95": [
+     0.7802850344814373,
+     1.3559404397351082
+    ],
+    "median_log10_ratio": 0.052307511589505216,
+    "spearman": 0.382721406512767
+   },
+   "map_medians": {
+    "n_sites": 19,
+    "sum_ratio": 0.6698979751485937,
+    "ci95": [
+     0.5015938168738923,
+     0.9601857763444568
+    ],
+    "median_log10_ratio": -0.06597065041240553,
+    "spearman": 0.10934897328936198
+   },
+   "one_rate": {
+    "n_sites": 19,
+    "sum_ratio": 1.2353174127591955,
+    "ci95": [
+     0.9451940887977396,
+     1.7537160479760026
+    ],
+    "median_log10_ratio": 0.1530829020816752,
+    "spearman": NaN
+   },
+   "point_model": {
+    "n_sites": 19,
+    "sum_ratio": 1.2442332995958658,
+    "ci95": [
+     0.9432921866115237,
+     1.7807146856647866
+    ],
+    "median_log10_ratio": 0.1684066695838596,
+    "spearman": -0.5210526315789473
+   },
+   "own_class": {
+    "n_sites": 19,
+    "sum_ratio": 1.3723441687862292,
+    "ci95": [
+     0.9964069284712544,
+     2.030749736507531
+    ],
+    "median_log10_ratio": 0.25009302769709113,
+    "spearman": -0.5439737194087665
+   }
+  }
+ },
+ "bawld_towers_km_to_nearest_cell_max": 36.10181296003029
+}

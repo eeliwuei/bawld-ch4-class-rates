@@ -1,0 +1,261 @@
+{
+ "screen_effective_season_days": [
+  30,
+  365
+ ],
+ "n_records_before_screen": 76,
+ "n_records_after_screen": 69,
+ "excluded_by_screen": [
+  [
+   "BAWLD chamber",
+   "PermWet",
+   "11.0"
+  ],
+  [
+   "BAWLD chamber",
+   "PermWet",
+   "28.6"
+  ],
+  [
+   "BAWLD chamber",
+   "PermBog",
+   "524.6"
+  ],
+  [
+   "BAWLD tower",
+   "Fen",
+   "1292.4"
+  ],
+  [
+   "BAWLD tower",
+   "Fen",
+   "861.6"
+  ],
+  [
+   "BAWLD tower",
+   "PermBog",
+   "7.7"
+  ],
+  [
+   "BAWLD tower",
+   "Bog",
+   "4.5"
+  ]
+ ],
+ "locations_outside_domain": [
+  [
+   "46.1|-90.0",
+   "FLUXNET-CH4 tower",
+   "297.0"
+  ],
+  [
+   "47.3|2.3",
+   "FLUXNET-CH4 tower",
+   "1251.0"
+  ],
+  [
+   "47.8|11.3",
+   "FLUXNET-CH4 tower",
+   "1179.0"
+  ],
+  [
+   "53.9|12.9",
+   "FLUXNET-CH4 tower",
+   "565.0"
+  ],
+  [
+   "54.2|12.2",
+   "FLUXNET-CH4 tower",
+   "510.0"
+  ]
+ ],
+ "in_domain": {
+  "groups": {
+   "manual|non-permafrost": {
+    "n_locations": 10,
+    "ratio_of_sums": 0.72948135304481,
+    "ci95": [
+     0.4756958238985299,
+     0.9687177325251819
+    ],
+    "median_of_locations": 0.8747393541900284,
+    "median_ci95": [
+     0.42483660130718953,
+     1.0486398182651864
+    ]
+   },
+   "manual|permafrost": {
+    "n_locations": 5,
+    "ratio_of_sums": 1.1025234994109856,
+    "ci95": [
+     0.785531640326281,
+     1.4156547245213378
+    ],
+    "median_of_locations": 0.8960573476702509,
+    "median_ci95": [
+     0.751280737704918,
+     1.6960836938103205
+    ]
+   },
+   "continuous|non-permafrost": {
+    "n_locations": 6,
+    "ratio_of_sums": 0.7851457673650218,
+    "ci95": [
+     0.6518173204751104,
+     0.8943880884447675
+    ],
+    "median_of_locations": 0.7812945981463149,
+    "median_ci95": [
+     0.6191673623412675,
+     0.9205353508015452
+    ]
+   },
+   "continuous|permafrost": {
+    "n_locations": 6,
+    "ratio_of_sums": 1.3019787211419787,
+    "ci95": [
+     1.0667411883294498,
+     1.484830200187862
+    ],
+    "median_of_locations": 1.2009061819119489,
+    "median_ci95": [
+     0.996077868852459,
+     1.5264352482900663
+    ]
+   }
+  },
+  "ratios": {
+   "continuous_perm_over_nonperm": {
+    "ratio": 1.6582636947932194,
+    "ci95": [
+     1.3020303470094245,
+     2.0796018721670975
+    ]
+   },
+   "manual_perm_over_nonperm": {
+    "ratio": 1.5113799616797892,
+    "ci95": [
+     0.9493225252163201,
+     2.4303365152523693
+    ]
+   },
+   "perm_continuous_over_manual": {
+    "ratio": 1.1809079097520827,
+    "ci95": [
+     0.8559410046982501,
+     1.673097324473932
+    ]
+   },
+   "nonperm_continuous_over_manual": {
+    "ratio": 1.0763068364775494,
+    "ci95": [
+     0.7484999556483432,
+     1.668918176846403
+    ]
+   }
+  }
+ },
+ "all_locations": {
+  "groups": {
+   "manual|non-permafrost": {
+    "n_locations": 10,
+    "ratio_of_sums": 0.72948135304481,
+    "ci95": [
+     0.47914744300294076,
+     0.964731698238033
+    ],
+    "median_of_locations": 0.8747393541900284,
+    "median_ci95": [
+     0.42483660130718953,
+     1.0486398182651864
+    ]
+   },
+   "manual|permafrost": {
+    "n_locations": 5,
+    "ratio_of_sums": 1.1025234994109856,
+    "ci95": [
+     0.785531640326281,
+     1.415654724521338
+    ],
+    "median_of_locations": 0.8960573476702509,
+    "median_ci95": [
+     0.751280737704918,
+     1.6960836938103205
+    ]
+   },
+   "continuous|non-permafrost": {
+    "n_locations": 11,
+    "ratio_of_sums": 0.6303294753803522,
+    "ci95": [
+     0.5425308379435994,
+     0.8158992871642052
+    ],
+    "median_of_locations": 0.726,
+    "median_ci95": [
+     0.5374001452432825,
+     0.81
+    ]
+   },
+   "continuous|permafrost": {
+    "n_locations": 6,
+    "ratio_of_sums": 1.3019787211419787,
+    "ci95": [
+     1.0667411883294495,
+     1.4801487753071572
+    ],
+    "median_of_locations": 1.2009061819119489,
+    "median_ci95": [
+     0.996077868852459,
+     1.5264352482900663
+    ]
+   }
+  },
+  "ratios": {
+   "continuous_perm_over_nonperm": {
+    "ratio": 2.0655526545959813,
+    "ci95": [
+     1.487936394197344,
+     2.5310734000114232
+    ]
+   },
+   "manual_perm_over_nonperm": {
+    "ratio": 1.5113799616797892,
+    "ci95": [
+     0.9461169070509591,
+     2.4768881188335885
+    ]
+   },
+   "perm_continuous_over_manual": {
+    "ratio": 1.1809079097520827,
+    "ci95": [
+     0.8470487926658983,
+     1.6779356396522667
+    ]
+   },
+   "nonperm_continuous_over_manual": {
+    "ratio": 0.8640789414964427,
+    "ci95": [
+     0.6094629931669276,
+     1.394429824250263
+    ]
+   }
+  }
+ },
+ "budget_0C_reference": 28.419194368920902,
+ "k0": 0.9532653797818268,
+ "budget_share_permafrost_classes_reference": 0.16396447102932374,
+ "budget_with_continuous_permafrost_k": {
+  "value": 30.123769928054937,
+  "lo": 28.973885190467296,
+  "hi": 31.017581908168466
+ },
+ "budget_with_continuous_k_all_classes": {
+  "value": 25.933509113158205,
+  "lo": 21.460508419719172,
+  "hi": 29.55010763059704
+ },
+ "budget_k0_scaled_by_continuous_over_manual": {
+  "permafrost_classes": 29.262177861569548,
+  "all_classes": 31.075186800400306
+ }
+}

@@ -7,6 +7,8 @@ cell emission (mg yr-1) = sum_c A_c,cell * rate_c,region(cell) * D_cell * k_ann
   rate_c   : arithmetic mean growing-season chamber flux of the matching field class (mg m-2 d-1)
   D_cell   : growing-season length, days in months with WorldClim 2.1 mean temperature above a threshold
   k_ann    : annual / (growing-season mean x season days), from wetland-class chamber records reporting both,
+             estimated as a ratio of sums (summed annual flux / summed growing-season mean x days), the flux-weighted
+             estimator that an areal sum needs; the median of record ratios is reported as an alternative,
              computed with the same temperature threshold as D_cell
 Uncertainty (Monte Carlo):
   rates    : block bootstrap of the chamber records
@@ -131,20 +133,34 @@ wet_both = [a for a in ann if a[5] in WETC]
 ann_all = [a for a in ann if a[2] > 5 and a[3] > 0]
 ann_lo = [a for a in ann if a[5] in WETC and a[2] > 0 and a[3] > 0]
 d_lo = season(0.0, wc([a[1] for a in ann_lo], [a[0] for a in ann_lo]))
-k_lo = float(np.nanmedian([a[3] * 1000 / (a[2] * d) if d > 0 else np.nan for a, d in zip(ann_lo, d_lo)]))
+k_lo = float(1000 * sum(a[3] for a, d in zip(ann_lo, d_lo) if d > 0) / sum(a[2] * d for a, d in zip(ann_lo, d_lo) if d > 0))
 Tann = wc([a[1] for a in ann_all], [a[0] for a in ann_all])
 wsel = np.array([a[5] in WETC for a in ann_all])
 THR = [0.0, 1.0, 2.0, 3.0]
 KR = {t: np.array([a[3] * 1000 / (a[2] * d) if d > 0 else np.nan for a, d in zip(ann_all, season(t, Tann))]) for t in THR}
 ksite = np.array([a[4] for a in ann_all])
+AN_ = np.array([a[3] for a in ann_all]); AV_ = np.array([a[2] for a in ann_all]); DD_ = {t: season(t, Tann) for t in THR}
+
+
+def kest(t, sel):
+    """ratio of sums over the selected records (indices or boolean mask) with a season at threshold t"""
+    sel = np.asarray(sel)
+    if sel.dtype == bool:
+        sel = np.where(sel)[0]
+    sel = sel[DD_[t][sel] > 0]
+    return float(1000 * AN_[sel].sum() / (AV_[sel] * DD_[t][sel]).sum())
 out["annualisation"] = {"n_records_both": n_ann_all, "n_wetland_both": len(wet_both), "n_wetland_both_sites": len(set(a[4] for a in wet_both)),
                         "excluded_wetland_low_flux": {cl: int(n) for cl, n in pd.Series([a[5] for a in wet_both if not (a[2] > 5 and a[3] > 0)]).value_counts().items()},
                         "k_0C_wetland_flux_above_0": k_lo, "n_wetland_flux_above_0": len(ann_lo), "n_records_positive": int(len(ann_all)), "n_wetland_records": int(wsel.sum()),
                         "n_wetland_sites": int(len(set(ksite[wsel]))), "classes": pd.Series([a[5] for a in ann_all]).value_counts().to_dict(),
                         "median_k_wetland": {str(t): float(np.nanmedian(KR[t][wsel])) for t in THR}, "n_zero_season": {str(t): int(np.isnan(KR[t][wsel]).sum()) for t in THR},
                         "iqr_k_wetland_0C": [float(np.nanpercentile(KR[0.0][wsel], 25)), float(np.nanpercentile(KR[0.0][wsel], 75))],
-                        "median_k_all_classes": {str(t): float(np.nanmedian(KR[t])) for t in THR}}
-k0 = float(np.nanmedian(KR[0.0][wsel]))
+                        "median_k_all_classes": {str(t): float(np.nanmedian(KR[t])) for t in THR},
+                        "ratio_of_sums_k_wetland": {str(t): kest(t, wsel) for t in THR},
+                        "mean_k_wetland": {str(t): float(np.nanmean(KR[t][wsel])) for t in THR},
+                        "estimator": "ratio_of_sums"}
+out["annualisation"]["k_wetland"] = out["annualisation"]["ratio_of_sums_k_wetland"]
+k0 = kest(0.0, wsel)
 usite = pd.unique(ksite[wsel]); ksi = {s_: np.where(wsel & (ksite == s_))[0] for s_ in usite}
 print("k_ann", out["annualisation"], flush=True)
 
@@ -189,10 +205,11 @@ mx = df.loc[np.isin(cls, WETC)].groupby("SiteID")["CH4Av"].mean().idxmax()
 point["record_drop_max_site"] = {"site": str(mx), "total_Tg": float(emission(class_means(np.where(site != mx)[0]), D0, k0, A).sum())}
 point["country_jackknife"] = {str(ct): float(emission(class_means(np.where(df["Country"].values != ct)[0]), D0, k0, A).sum())
                               for ct in pd.unique(df["Country"].values)}
-k_all0 = float(np.nanmedian(KR[0.0]))
+k_all0 = kest(0.0, np.ones(len(ann_all), bool))
 point["record_k_all_classes"] = float(emission(r_point, D0, k_all0, A).sum())
 point["record_k_flux_above_0"] = float(emission(r_point, D0, k_lo, A).sum())
-point["record_by_threshold"] = {str(t): float(emission(r_point, season(t), float(np.nanmedian(KR[t][wsel])), A).sum()) for t in THR}
+point["record_by_threshold"] = {str(t): float(emission(r_point, season(t), kest(t, wsel), A).sum()) for t in THR}
+point["record_median_of_ratios_k"] = float(emission(r_point, D0, float(np.nanmedian(KR[0.0][wsel])), A).sum())
 out["point_estimates"] = point
 out["record_share_vs_area_share"] = {c: [float((cls == c).sum() / np.isin(cls, WETC).sum()), float(A[c].sum() / Awet.sum())] for c in WETC}
 print("point", json.dumps({k_: (v["total_Tg"] if isinstance(v, dict) and "total_Tg" in v else v) for k_, v in point.items()}, default=float), flush=True)
@@ -280,6 +297,7 @@ SC = {  # name: (rates, transfer design, transfer mode, areas, season, k)
     "transfer_geo_domain_only": (0, "geo", "domain", 0, 0, 0),
     "all_no_transfer": (1, None, None, 1, 1, 1),
     "all_geo_regional": (1, "geo", "regional", 1, 1, 1),
+    "rates_and_transfer_geo_regional": (1, "geo", "regional", 0, 0, 0),
     "transfer_geo_regional_uncentred_only": (0, "geo_raw", "regional", 0, 0, 0),
     "all_geo_regional_uncentred": (1, "geo_raw", "regional", 1, 1, 1),
     "all_country_regional": (1, "country", "regional", 1, 1, 1),
@@ -297,7 +315,7 @@ for i in range(NMC):
     Ab = area_draw(zdraw(RHO, rng))
     thr = float(rng.choice(THR)); Db = season(thr)
     ks = np.concatenate([ksi[s_] for s_ in rng.choice(usite, len(usite), replace=True)])
-    kb = float(np.nanmedian(KR[thr][ks]))
+    kb = kest(thr, ks)
     tf = {s: transfer(d, m) for s, (_, d, m, *_r) in SC.items()}
     for s, (fr, d, m, fa, fs, fk) in SC.items():
         rr_ = rb if fr else r_point

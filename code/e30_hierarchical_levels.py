@@ -26,7 +26,7 @@ df["cluster"] = geo_clusters(df["lat"].values, df["lon"].values, k=10, seed=0)
 cls = df["Class"].astype(str).str.strip()
 W = df[cls.isin(WETC)].copy(); W["cls"] = cls[cls.isin(WETC)].values
 cells = pd.read_csv(RES + "/e19_cells.csv")
-e19 = json.load(open(RES + "/e19_budget.json")); k0 = e19["annualisation"]["median_k_wetland"]["0.0"]
+e19 = json.load(open(RES + "/e19_budget.json")); k0 = e19["annualisation"]["k_wetland"]["0.0"]
 A = {c: cells["A_" + c].values for c in WETC}; D0 = cells["D0"].values; reg = cells["region"].values.astype(int)
 NREG = 10
 AD = {c: np.bincount(reg, weights=A[c] * D0, minlength=NREG) for c in WETC}  # per region sum of A_c * D

@@ -68,13 +68,14 @@ tex.append(r"""\begin{table*}[h]
 \caption{Point mode with terrain, soil, permafrost and remote-sensing predictor groups (leave-one-block-out NSE); r = radius in m, r0 = native pixel. Missing values are imputed inside each training fold for ridge and handled natively by HGBR. T3: legacy gridded predictors (coordinates, WorldClim mean annual temperature and precipitation, WAD2M, HAND and ESA-CCI soil moisture); HGBR: the fixed gradient-boosting baseline; ridge: tuned ridge regression with a block-aware penalty. RICH: terrain at 500\\,m, soil, permafrost, MODIS, PALSAR and Sentinel-1 combined.}
 \label{tab:s-terrain}
 \scriptsize
-\begin{tabular}{lrrcccc}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrcccc}
 \toprule
 Group & columns & missing & alone, ridge & alone, HGBR & +T3, ridge & +T3, HGBR \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}""")
 
 # S5: water-table recoverability
@@ -108,7 +109,7 @@ for tag, lab in [("e4_base.json", "WorldClim / compiler"), ("e4_tc.json", "Terra
             form, var = k.split("[")
             var = ", ".join(VARS.get(x, x) for x in var.rstrip("]").split(","))
             rows.append(f"{lab} & {d.replace('leave_', '').replace('geocluster10', 'geo-cluster')} & {FORMS.get(form, form)} [{var}] & {f3(v['nse'])} & {f3(v['d_vs_cm'])} & [{v['d_ci'][0]:+.3f}, {v['d_ci'][1]:+.3f}] \\\\")
-tex.append(r"""\begin{longtable}{p{2.3cm}p{1.6cm}p{6.6cm}ccc}
+tex.append(r"""\begin{longtable}{p{2.2cm}p{1.5cm}p{5.4cm}ccc}
 \caption{Within-class covariates added to the class-mean model. We report NSE, the change in NSE relative to the class-mean model under the same validation design, and paired 95\,\% bootstrap intervals of the change, obtained by resampling the held-out units of each design (blocks, geographic clusters or countries). Forms: resid.\ ridge, ridge regression of class-mean residuals on the covariates; ridge, ridge regression on class indicators and covariates; ridge $\times$ class, the same with class--covariate interactions; mixed, linear mixed model with a random intercept per block; HGB mono, gradient boosting with a monotone constraint on temperature. Covariates: WC MAAT and MAP, WorldClim mean annual temperature and precipitation; grid T, the compiler's gridded temperature of the sampled months; TC, TerraClimate in the sampled months (T temperature, P precipitation, SM soil moisture, AET actual evapotranspiration, DEF climatic water deficit), TC T May--Sep, the May--September mean of the observation years, and TC T anomaly, the anomaly from 1981--2010.\label{tab:s-within}}\\
 \toprule
 Covariates & design & form [variables] & NSE & $\Delta$ & 95\,\% CI \\
@@ -216,22 +217,22 @@ tex.append(r"""\begin{table*}[h]
 \caption{Regional rate transfer under mapped class areas. Top: for each geographic cluster ($k=10$, BAWLD cells within 250\,km of its chamber sites), the in-cluster records per represented class, the share of the represented area and of the chamber records belonging to wetland classes, and the ratio of $\sum_c A_c\mu_c$ computed with out-of-cluster rates to the same estimate with in-cluster rates, for class rates, one wetland and one upland rate, and a single rate. Bottom: median absolute $\log_{10}$ ratio with 95\,\% cluster-bootstrap interval and, in parentheses, the number of clusters within a factor of two, for 8, 10 and 12 clusters and radii of 100, 250 and 500\,km, and 95\,\% intervals of the paired difference between class rates and the two comparators (clusters resampled jointly); with wetland classes only, the single rate is a single wetland rate.}
 \label{tab:s-budget}
 \scriptsize
-\begin{tabular}{rrp{4.6cm}ccccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{rrp{4.6cm}ccccc}
 \toprule
 Cluster & records & in-cluster records per class & wetland share, area & wetland share, records & class rates & wetland + upland & single rate \\\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \vspace{2mm}
-\begin{tabular}{lrrrccccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrccccc}
 \toprule
 Classes & $k$ & radius (km) & clusters & class rates & wetland + upland & single rate & class $-$ two & class $-$ single \\\\
 \midrule
 """ + "\n".join(srows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}""")
 
 # S11: per held-out unit NSE and bias
@@ -267,7 +268,7 @@ tex.append(r"""\begin{table*}[h]
 \caption{Block CV+ prediction intervals: coverage; the multiplicative factor corresponding to the mean interval half-width on the $\log_{10}$(flux + 10) scale; the share of blocks whose coverage is more than 10 percentage points below nominal coverage; and coverage by class.}
 \label{tab:s-cvplus}
 \scriptsize
-\begin{tabular}{llcccp{7.5cm}}
+\begin{tabular}{llcccp{6.0cm}}
 \toprule
 Model & nominal & coverage & factor & blocks below & coverage by class \\\\
 \midrule
@@ -337,13 +338,13 @@ tex.append(r"""\begin{table*}[h]
 \end{tabular}
 
 \vspace{2mm}
-\begin{tabular}{lrcccc}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrcccc}
 \toprule
 Design & unit--class pairs & arithmetic mean & back-transformed, sites & back-transformed, records & median \\\\
 \midrule
 """ + "\n".join(erows) + r"""
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}""")
 
 # S15: retransformation of the Kuhn et al. (2025) model, random-intercept spread, season term at annual-flux records (e23)
@@ -402,7 +403,8 @@ rows.append(r"\multicolumn{3}{l}{\emph{Class rates on chamber records of \citet{
 for k_, lab in [("all_independent", "all locations"), ("in_domain", "inside the BAWLD domain")]:
     v = e24["treat_class_rates"][k_]
     con = ", ".join(f"{c} {r[0]:.2f} ({r[1]:.2f})" for c, r in v["contrast_vs_fen"].items() if c != "Fen")
-    rows.append(f"{lab} ({v['n_records']} records, {v['n_locations']} locations) & {v['nse_gain_over_wetland_mean']:+.2f} [{v['nse_gain_ci95'][0]:+.2f}, {v['nse_gain_ci95'][1]:+.2f}]; own {v['nse_ceiling_own_class_means']:.2f} & \\tiny {con} \\\\")
+    own_gain = v['nse_ceiling_own_class_means'] - (v['nse_class_means'] - v['nse_gain_over_wetland_mean'])  # as a gain over the wetland mean
+    rows.append(f"{lab} ({v['n_records']} records, {v['n_locations']} locations) & {v['nse_gain_over_wetland_mean']:+.2f} [{v['nse_gain_ci95'][0]:+.2f}, {v['nse_gain_ci95'][1]:+.2f}]; own {own_gain:+.2f} & \\tiny {con} \\\\")
 La = e24["label_agreement"]
 conf = "; ".join(f"BAWLD {b}: " + ", ".join(f"{t} {n}" for t, n in d.items() if n) for b, d in La["confusion_wetland"].items())
 nw = ", ".join(f"{k} {v}" for k, v in La["bawld_not_wetland_classes"].items())
@@ -418,6 +420,87 @@ tex.append(r"""\begin{table*}[h]
 \bottomrule
 \end{tabular}}
 \end{table*}""")
+
+# S19: annualisation by permafrost and measurement type (e33)
+e33 = J("e33_annualisation_permafrost.json")
+lab33 = {"manual|non-permafrost": "manual chambers, non-permafrost", "manual|permafrost": "manual chambers, permafrost",
+         "continuous|non-permafrost": "towers and automatic chambers, non-permafrost", "continuous|permafrost": "towers and automatic chambers, permafrost"}
+rows = []
+for sc, sl in [("in_domain", "BAWLD domain (main)"), ("all_locations", "all locations")]:
+    rows.append(r"\multicolumn{4}{l}{\emph{" + sl + r"}}\\")
+    for k, v in e33[sc]["groups"].items():
+        rows.append(f"\\quad {lab33[k]} & {v['n_locations']} & {v['ratio_of_sums']:.2f} [{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}] & {v['median_of_locations']:.2f} \\\\")
+    rr = e33[sc]["ratios"]
+    rows += [f"\\quad {a} & & {rr[k]['ratio']:.2f} [{rr[k]['ci95'][0]:.2f}, {rr[k]['ci95'][1]:.2f}] & \\\\" for k, a in
+             [("continuous_perm_over_nonperm", "continuous, permafrost / non-permafrost"), ("manual_perm_over_nonperm", "manual, permafrost / non-permafrost"),
+              ("perm_continuous_over_manual", "permafrost, continuous / manual"), ("nonperm_continuous_over_manual", "non-permafrost, continuous / manual")]]
+bp = e33["budget_with_continuous_permafrost_k"]; ba = e33["budget_with_continuous_k_all_classes"]; bsc = e33["budget_k0_scaled_by_continuous_over_manual"]
+tex.append(r"""\begin{table}[h]
+\caption{Annualisation factor $k$ (annual flux divided by growing-season mean flux times days in months above 0\,$^\circ$C) by permafrost and measurement type, pooled over BAWLD-CH$_4$ chamber and tower records, records of \citet{treat2018} without inconsistent entries and FLUXNET-CH$_4$ towers (July--September mean). Factors are ratios of sums over 0.1$^\circ$ locations (one source per location), whereas the budget factor is a ratio of sums over records; medians of the location values are given for comparison. Records with an effective season outside 30--365 days are set aside """ + f"({e33['n_records_before_screen'] - e33['n_records_after_screen']} of {e33['n_records_before_screen']})" + r"""; the main estimates use locations within 60\,km of a BAWLD cell centre; 95\,\% intervals resample locations. Permafrost for FLUXNET-CH$_4$ towers is their wet-tundra site class. """ + f"Scaling the budget factor by the continuous-to-manual ratio gives a 0\\,$^\\circ$C budget of {bsc['permafrost_classes']:.1f} for the permafrost classes alone and {bsc['all_classes']:.1f} for all classes, against {e33['budget_0C_reference']:.1f}\\,Tg\\,yr$^{{-1}}$; replacing it by the pooled continuous factors gives {bp['value']:.1f} and {ba['value']:.1f}, but pooled over locations even manual chambers give a lower non-permafrost factor than the budget factor." + r"""}
+\label{tab:s-kperm}
+\small
+\begin{tabular}{lccc}
+\toprule
+Group & locations & ratio of sums [95\,\% interval] & median \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}""")
+
+# S20: budget chain at tower support (e35)
+e35 = J("e35_tower_landscape.json")
+lab35 = {"own_class": "class mean of the recorded class", "map_means": "class means $\\times$ BAWLD wetland composition", "map_medians": "class medians $\\times$ BAWLD wetland composition",
+         "one_rate": "one wetland rate", "point_model": "point model (ridge), smeared"}
+rows = []
+for key, lab in [("bawld_towers_wetland_classes", "BAWLD-CH$_4$ towers with a wetland class"), ("bawld_towers_all_records", "BAWLD-CH$_4$ towers, all records"),
+                 ("fluxnet_towers_JAS_in_domain", "FLUXNET-CH$_4$ towers in the BAWLD domain, July--September mean"), ("fluxnet_towers_JAS", "FLUXNET-CH$_4$ towers, all, July--September mean")]:
+    rows.append(r"\multicolumn{5}{l}{\emph{" + lab + r"}}\\")
+    for m in ["own_class", "map_means", "map_medians", "one_rate", "point_model"]:
+        v = e35[key]["scores"].get(m)
+        if v is None:
+            continue
+        ml = "--" if v["median_log10_ratio"] is None else f"{v['median_log10_ratio']:+.2f}"
+        sp = "--" if v["spearman"] != v["spearman"] else f"{v['spearman']:+.2f}"
+        rows.append(f"\\quad {lab35[m]} & {v['n_sites']} & {v['sum_ratio']:.2f} [{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}] & {ml} & {sp} \\\\")
+tex.append(r"""\begin{table*}[h]
+\caption{The budget chain at landscape support: growing-season mean flux of eddy-covariance towers predicted from the static-chamber wetland records. Map predictions weight class rates by the BAWLD wetland class areas of the nearest 0.5$^\circ$ cell; the BAWLD-CH$_4$ towers and the FLUXNET-CH$_4$ towers of the domain set lie within 36 and 60\,km of a cell centre, the five other FLUXNET-CH$_4$ towers 297--1251\,km. Sum ratio: summed prediction over summed observation, 95\,\% interval from resampling sites; median $\log_{10}$ ratio over sites; Spearman correlation across sites.}
+\label{tab:s-tower}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Prediction & sites & sum ratio [95\,\% interval] & median $\log_{10}$ ratio & Spearman \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table*}""")
+
+# S21: specification curve (e36)
+e36 = J("e36_multiverse.json")
+nm36 = {"k_estimator": "$k$ estimator", "threshold": "season threshold ($^\\circ$C)", "weighting": "rate weighting", "areas": "class areas"}
+lv36 = {"ratio_of_sums": "ratio of sums (adopted)", "median_of_ratios": "median of record ratios", "mean_of_ratios": "mean of record ratios",
+        "record": "records (adopted)", "site": "sites", "block": "blocks", "BAWLD": "BAWLD (adopted)", "map_four_classes": "peatland map, four classes",
+        "map_permafrost_peat_as_bog": "peatland map, permafrost peat as permafrost bog", "map_extent_bawld_composition": "peatland map extent, BAWLD composition"}
+rows = []
+for col in ["k_estimator", "threshold", "weighting", "areas"]:
+    rows.append(r"\multicolumn{3}{l}{\emph{" + nm36[col] + f" (share of variance of log budget {e36['variance_share_log_budget'][col]:.2f})" + r"}}\\")
+    for lv, q in e36["by_choice"][col].items():
+        rows.append(f"\\quad {lv36.get(lv, lv)} & {q['median']:.1f} & {q['min']:.1f}--{q['max']:.1f} \\\\")
+b_ = e36["budget"]; sr = e36["season_ratio"]
+tex.append(r"""\begin{table}[h]
+\caption{Specification curve: the point budget over all """ + f"{e36['n_specifications']}" + r""" combinations of the analysis choices listed (marsh areas from BAWLD throughout). """ + f"Over all combinations the budget ranges from {b_['min']:.1f} to {b_['max']:.1f}\\,Tg\\,yr$^{{-1}}$ (5th--95th percentile {b_['p05']:.1f}--{b_['p95']:.1f}, median {b_['median']:.1f}; the adopted 0\\,$^\\circ$C estimate lies above {100 * e36['adopted_0C_share_of_specifications_below']:.0f}\\,\\% of them), and our season term is {sr['min']:.2f}--{sr['max']:.2f} of the published one on the same rates and areas, below it in every combination." + r""" Variance shares are between-level variances of the log budget divided by its total variance; they depend on the levels included, here one alternative map in three variants and two estimators of $k$ that the held-out test does not favour.}
+\label{tab:s-multiverse}
+\small
+\begin{tabular}{lcc}
+\toprule
+Choice & median (Tg\,yr$^{-1}$) & range \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}""")
 
 txt = "\n\n".join(tex) + "\n"
 # undo double escaping introduced in some captions and row ends

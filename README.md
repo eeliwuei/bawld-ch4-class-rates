@@ -3,7 +3,7 @@
 Code, derived data and result files for the analysis of the static-chamber subset of BAWLD-CH4: validation of point prediction from gridded predictors against class-conditional rates, level transfer of class rates, a boreal–Arctic wetland CH4 budget from BAWLD class areas, retransformation of log-scale rate models, and held-out and independent checks.
 
 ## Layout
-- `code/`: one script per experiment (`e0`–`e32`, `s1`), plus `e23_lme4_check.R`, the lme4 refit used as a cross-check; `core.py` holds data loading, fold construction, learners and bootstrap helpers; `features.py` the feature-set registry; `figs.py` and `make_supp_tables.py` build every figure and supplementary table from the result files; `audit_numbers.py` checks that numbers in the manuscript text match the result files.
+- `code/`: one script per experiment (`e0`–`e36`, `s1`), plus `e23_lme4_check.R`, the lme4 refit used as a cross-check; `core.py` holds data loading, fold construction, learners and bootstrap helpers; `features.py` the feature-set registry; `figs.py` and `make_supp_tables.py` build every figure and supplementary table from the result files; `audit_numbers.py` checks that numbers in the manuscript text match the result files; `check_r4_independent.py` recomputes the main budget numbers from the tables with separate code.
 - `results/`: JSON/CSV result files written by the scripts; each JSON carries a fingerprint of the canonical record table.
 - `data_mirror/`: the canonical record table with study–site blocks and the extraction tables used by the scripts.
 

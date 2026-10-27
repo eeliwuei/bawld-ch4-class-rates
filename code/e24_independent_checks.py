@@ -69,13 +69,17 @@ def paired(obs, p1, p2, site):
 S = pd.read_csv(RES + "/e23_season_records.csv")
 S = S[S["D0"] > 0].reset_index(drop=True)
 ratio = S["D_eff"].values / S["D0"].values  # = 1000 CH4An / (CH4Av D0)
-k_lso = np.array([np.median(ratio[S["site"].values != s]) for s in S["site"].values])
+# ratio-of-sums k without the held-out site (median of record ratios as the earlier alternative)
+k_lso = np.array([1000 * S["an"].values[S["site"].values != s].sum() / (S["av"].values * S["D0"].values)[S["site"].values != s].sum() for s in S["site"].values])
+k_lso_median = np.array([np.median(ratio[S["site"].values != s]) for s in S["site"].values])
 obs = S["an"].values
 p_ours = S["av"].values * S["D0"].values * k_lso / 1000
 p_kuhn = S["av"].values * S["kuhn_days"].values / 1000
 site = S["site"].values
 o1, lr1 = err_summary(obs, p_ours, site); o2, lr2 = err_summary(obs, p_kuhn, site)
+o3, _ = err_summary(obs, S["av"].values * S["D0"].values * k_lso_median / 1000, site)
 out["loso_bawld"] = {"ours_leave_site_out": o1, "kuhn_season_term": o2, "ours_minus_kuhn": paired(obs, p_ours, p_kuhn, site),
+                     "ours_median_of_ratios_leave_site_out": o3, "k_median_range_over_folds": [float(k_lso_median.min()), float(k_lso_median.max())],
                      "k_range_over_folds": [float(k_lso.min()), float(k_lso.max())]}
 print("1", json.dumps(out["loso_bawld"]), flush=True)
 
@@ -168,7 +172,7 @@ out["treat_season_screen"] = {"n_candidate": int(n_before), "n_implausible_D_eff
                               "implausible_refs": sorted(A.loc[A["implausible"], "Reference"].astype(str).str.strip().unique().tolist())}
 A["D0"] = d0(A["lat"].values, A["lon"].values)
 A = A[A["D0"] > 0].copy()
-k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["median_k_wetland"]["0.0"]
+k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["k_wetland"]["0.0"]
 A["p_ours"] = A["gs_mean"] * A["D0"] * k0 / 1000
 A["p_kuhn"] = A["gs_mean"] * A["gsd_cell"] * A["cls"].map(NGS) / 1000
 A["gs_rebuilt"] = np.where(A["seasonal"].notna() & A["gsl"].notna() & (A["gsl"] > 0), A["seasonal"] * 1000 / A["gsl"], A["gs_mean"])

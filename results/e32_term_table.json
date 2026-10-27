@@ -1,6 +1,6 @@
 {
  "data_fingerprint": "6440e036590c72d7",
- "reference_Tg": 26.12406165419914,
+ "reference_Tg": 28.4191943689209,
  "class_medians": {
   "Bog": 19.8,
   "Fen": 55.15,
@@ -9,89 +9,145 @@
   "PermWet": 66.1
  },
  "budgets_Tg": {
-  "estimator_class_medians": 16.225520309994465,
-  "estimator_backtransformed_log_means": 16.852017430775383,
+  "estimator_class_medians": 17.65101543283517,
+  "estimator_backtransformed_log_means": 18.332553536776224,
   "season_published_term": 33.873231305506586,
   "season_threshold_1_to_3C": [
-   26.774057053623167,
-   29.981162037212687
+   27.263533388222676,
+   28.585333481855255
   ],
-  "areas_peat_map_four_classes": 19.732739166241636,
-  "areas_peat_map_histels_as_permafrost_bog": 21.101909057580944,
-  "areas_peat_map_extent_bawld_composition": 24.391899434350925,
-  "class_definitions_relabelled_median": 26.36626950090121,
+  "areas_peat_map_four_classes": 21.466361441789775,
+  "areas_peat_map_histels_as_permafrost_bog": 22.95581992573849,
+  "areas_peat_map_extent_bawld_composition": 26.53485281989324,
+  "class_definitions_relabelled_median": 28.682681416387638,
   "class_definitions_ci95_study_resampled": [
-   22.10052598116535,
-   29.527660553990565
+   24.042170464452568,
+   32.12181687714293
   ],
-  "stratification_single_wetland_rate": 30.6853788881835,
-  "stratification_two_rates": 32.405439105921005,
+  "season_k_scaled_continuous_over_manual_permafrost_classes": 29.262177861569548,
+  "season_k_scaled_continuous_over_manual_all_classes": 31.075186800400306,
+  "season_k_median_of_record_ratios": 26.12406165419914,
+  "season_k_mean_of_record_ratios": 30.35734105033381,
+  "stratification_single_wetland_rate": 33.381246700858874,
+  "stratification_two_rates": 35.25242302486181,
   "mc_rates_only_ci95": [
-   20.46236104285011,
-   32.164668145342674
+   22.18549844057025,
+   34.78837457685068
   ],
   "mc_areas_only_ci95": [
-   22.881976455114984,
-   32.18354097177383
+   24.861144323355067,
+   34.9286222565945
   ],
   "mc_season_k_only_ci95": [
-   21.81518141924196,
-   34.817467519936834
+   23.584134135035942,
+   32.6329275094875
   ],
   "mc_transfer_regional_only_ci95": [
-   19.435757580824102,
-   33.80009884155848
+   21.137541680067965,
+   37.094795309842766
   ],
   "hierarchical_rates_and_regions_ci95": [
-   17.603759993509417,
-   38.46964750419722
+   19.150340536689207,
+   41.849403212915874
   ],
   "mc_all_ci95": [
-   17.379246534562537,
-   43.61285477590893
-  ]
+   18.321227151483424,
+   43.02700775155246
+  ],
+  "mc_rates_and_transfer_ci95": [
+   19.42832926812491,
+   39.87611089731333
+  ],
+  "medians": {
+   "rates_only": 28.210547754527536,
+   "areas_only": 29.276595756587703,
+   "season_k_only": 27.910964143105822,
+   "transfer_geo_regional_only": 28.221793658192396,
+   "rates_and_transfer_geo_regional": 27.8110217956514,
+   "all_geo_regional": 28.099860409409473
+  },
+  "hierarchical_median": 28.930383531852275
  },
  "ratios_to_reference": {
-  "estimator_class_medians": 0.621094855951942,
+  "estimator_class_medians": 0.6210948559519421,
   "estimator_backtransformed_log_means": 0.6450764683472034,
-  "season_published_term": 1.2966295882272143,
+  "season_published_term": 1.1919138475843003,
   "season_threshold_1_to_3C": [
-   1.0248811003444998,
-   1.1476455091122313
+   0.9593351955830933,
+   1.005846017687118
   ],
-  "areas_peat_map_four_classes": 0.755347289691832,
-  "areas_peat_map_histels_as_permafrost_bog": 0.8077575890343628,
-  "areas_peat_map_extent_bawld_composition": 0.9336947583887749,
+  "areas_peat_map_four_classes": 0.7553472896918321,
+  "areas_peat_map_histels_as_permafrost_bog": 0.8077575890343629,
+  "areas_peat_map_extent_bawld_composition": 0.9336947583887751,
   "class_definitions_relabelled_median": 1.0092714467569457,
   "class_definitions_ci95_study_resampled": [
-   0.845983533254024,
+   0.8459835332540241,
    1.1302859771518086
   ],
+  "season_k_scaled_continuous_over_manual_permafrost_classes": 1.029662469727521,
+  "season_k_scaled_continuous_over_manual_all_classes": 1.093457696126108,
+  "season_k_median_of_record_ratios": 0.9192400500546312,
+  "season_k_mean_of_record_ratios": 1.0681985089462094,
   "stratification_single_wetland_rate": 1.1746021462650769,
   "stratification_two_rates": 1.2404441367069048,
   "mc_rates_only_ci95": [
-   0.7832764029463628,
-   1.2312276923512993
+   0.7806519126675951,
+   1.224115438504305
   ],
   "mc_areas_only_ci95": [
-   0.8758965875215262,
-   1.231950123138708
+   0.8748011643336062,
+   1.2290504017521442
   ],
   "mc_season_k_only_ci95": [
-   0.8350608610562448,
-   1.3327738994345977
+   0.8298663863894553,
+   1.148270675300167
   ],
   "mc_transfer_regional_only_ci95": [
-   0.7439791651885047,
-   1.2938301589150287
+   0.7437769489758613,
+   1.3052725854329448
   ],
   "hierarchical_rates_and_regions_ci95": [
-   0.6738523368428744,
-   1.4725752837906685
+   0.6738523368428745,
+   1.472575283790669
   ],
   "mc_all_ci95": [
-   0.6652582115526061,
-   1.6694515329663016
+   0.6446779213248717,
+   1.514012226842243
+  ],
+  "mc_rates_and_transfer_ci95": [
+   0.6836340613994196,
+   1.4031400883383824
+  ],
+  "hierarchical_median": 1.0179874614422713
+ },
+ "intervals_relative_to_own_median": {
+  "mc_rates_only_ci95": [
+   0.7864256530435386,
+   1.2331690571753418
+  ],
+  "mc_areas_only_ci95": [
+   0.8491815281413281,
+   1.193056137639739
+  ],
+  "mc_season_k_only_ci95": [
+   0.8449774079503222,
+   1.1691795146226804
+  ],
+  "mc_transfer_regional_only_ci95": [
+   0.748979385792229,
+   1.3144024706266202
+  ],
+  "mc_rates_and_transfer_ci95": [
+   0.698583799289344,
+   1.433824013742223
+  ],
+  "mc_all_ci95": [
+   0.6520042051649626,
+   1.5312178468027018
+  ],
+  "hierarchical_rates_and_regions_ci95": [
+   0.6619456156052937,
+   1.4465554238795277
   ]
  }
 }

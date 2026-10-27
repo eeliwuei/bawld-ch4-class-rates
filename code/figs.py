@@ -365,7 +365,7 @@ def fig_estimators():
     L = e24["loso_bawld"]; Ts = e24["treat_season"]
     rows = [("held-out sites", L["ours_leave_site_out"], L["kuhn_season_term"]), ("Treat et al., all", Ts["all_including_implausible"]["ours"], Ts["all_including_implausible"]["kuhn_season_term"]),
             ("Treat et al., screened", Ts["plausible"]["ours"], Ts["plausible"]["kuhn_season_term"]), ("Treat et al., rebuilt", Ts["plausible_gs_rebuilt"]["ours"], Ts["plausible_gs_rebuilt"]["kuhn_season_term"]),
-            ("tower records", e27["ours"], e27["kuhn_season_term"])]
+            ("BAWLD-CH$_4$ towers, screened", e27["screened_30_365_days"]["ours"], e27["screened_30_365_days"]["kuhn_season_term"])]
     e31 = J("e31_tower_season.json"); f31 = lambda v: {"sum_ratio": v["sum_ratio"], "sum_ratio_ci95": v["ci95"]}
     rows += [("FLUXNET-CH4, Jul-Sep mean", f31(e31["JAS"]["bawld_domain"]["ours"]), f31(e31["JAS"]["bawld_domain"]["kuhn"])),
              ("FLUXNET-CH4, Apr-Sep mean", f31(e31["AMJ_JAS"]["bawld_domain"]["ours"]), f31(e31["AMJ_JAS"]["bawld_domain"]["kuhn"]))]

@@ -118,7 +118,7 @@ out["A_scaling"] = {"uncorrected": scale({k: 1.0 for k in CLS}), "smeared_unweig
                     "kuhn_SI": {"gs": 21.26, "annual": 25.78, "classmean_annual": 33.17, "median_annual": 21.35}}
 # closure: their rates (uncorrected / smeared by class) with our season term, WorldClim days above 0 degC x k0
 E19 = pd.read_csv(RES + "/e19_cells.csv", usecols=["Cell_ID", "D0"])
-k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["median_k_wetland"]["0.0"]
+k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["k_wetland"]["0.0"]
 our_season = pd.Series(B["Cell_ID"].values).map(E19.set_index("Cell_ID")["D0"]).values * k0
 out["A_scaling"]["k0"] = k0
 out["A_scaling"]["uncorrected_our_season"] = scale({k: 1.0 for k in CLS}, our_season)

@@ -43,7 +43,7 @@ S["gsd_kuhn"] = 30 * np.minimum((T > 1).sum(1), 6)
 B = pd.read_csv(ROOT + "/ext/kuhn2025/bawld_full.csv", usecols=["Lat.x", "Long.x"])
 bt = BallTree(np.radians(B[["Lat.x", "Long.x"]].values), metric="haversine")
 S["km_bawld_cell"] = bt.query(np.radians(S[["LAT", "LON"]].values), k=1)[0][:, 0] * 6371.0
-e19 = json.load(open(RES + "/e19_budget.json")); k0 = e19["annualisation"]["median_k_wetland"]["0.0"]
+e19 = json.load(open(RES + "/e19_budget.json")); k0 = e19["annualisation"]["k_wetland"]["0.0"]
 NGS = {"Bog": 1 / 0.83, "Fen": 1 / 0.83, "PermWet": 1 / 0.83, "PermBog": 1 / 0.70}
 obs = S["Ann_Flux_g_CH4-C_m-2"].values * C2CH4  # g CH4 m-2 yr-1
 windows = {"JAS": S["JAS_flux_g_CH4-C_m-2"].values * C2CH4 * 1000 / 92,
@@ -58,7 +58,8 @@ def ratio_ci(pred, ob, mask):
 
 
 dom = S["km_bawld_cell"].values <= 60
-out = {"sites_considered": listing, "k0": k0, "sites_used": S["SITE_ID"].tolist(), "in_bawld_domain": S.loc[dom, "SITE_ID"].tolist()}
+site_D0 = dict(zip(S["SITE_ID"], S["D0"].round(1).tolist())); site_km = dict(zip(S["SITE_ID"], S["km_bawld_cell"].round(0).tolist()))
+out = {"sites_considered": listing, "k0": k0, "D0_by_site": site_D0, "km_to_nearest_cell_by_site": site_km, "sites_used": S["SITE_ID"].tolist(), "in_bawld_domain": S.loc[dom, "SITE_ID"].tolist()}
 for w, g in windows.items():
     p_o = g * S["D0"].values * k0 / 1000; p_k = g * S["gsd_kuhn"].values * S["cls"].map(NGS).values / 1000
     k_imp = obs * 1000 / (g * S["D0"].values)

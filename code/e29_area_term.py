@@ -65,7 +65,7 @@ out["pixels_in_budget_cells"] = int(inn.sum()); out["cells_with_map_peat"] = int
 out["map_peat_in_budget_cells_Mkm2"] = float(peat_c.sum() / 1e12)
 
 e19 = json.load(open(RES + "/e19_budget.json"))
-r_ = e19["point_estimates"]["record"]["rates"]; k0 = e19["annualisation"]["median_k_wetland"]["0.0"]
+r_ = e19["point_estimates"]["record"]["rates"]; k0 = e19["annualisation"]["k_wetland"]["0.0"]
 D0 = cells["D0"].values; LAT = cells["lat"].values
 Ab = {c: cells["A_" + c].values for c in WETC}
 
@@ -97,5 +97,7 @@ w_ = cells["wet_m2"].values
 out["cell_peat_extent"] = {"spearman": float(pd.Series(peatB[both]).corr(pd.Series(mapB[both]), method="spearman")),
                            "bawld_peat_Mkm2": float(peatB.sum() / 1e12), "map_peat_Mkm2": float(mapB.sum() / 1e12)}
 print(json.dumps({k: v for k, v in out.items() if k not in ("rates",)}), flush=True)
+pd.DataFrame({"Cell_ID": cells["Cell_ID"], **{"H_" + c: Hc[c] for c in ["Bog", "Fen", "PermBog", "PermWet"]},
+              **{"C_" + c: vc_A[c] for c in ["Bog", "Fen", "PermBog"]}}).to_csv(RES + "/e29_cells.csv", index=False)
 save_json(out, "e29_area_term.json")
 print("E29_DONE")

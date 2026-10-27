@@ -26,16 +26,21 @@ B = pd.read_csv(ROOT + "/ext/kuhn2025/bawld_full.csv", usecols=["Lat.x", "Long.x
 j = BallTree(np.radians(B[["Lat.x", "Long.x"]].values), metric="haversine").query(np.radians(E[["lat", "lon"]].values), k=1)[1][:, 0]
 E["gsd"] = B["gs_days1"].values[j]
 E = E[E["D0"] > 0].copy()
-k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["median_k_wetland"]["0.0"]
+k0 = json.load(open(RES + "/e19_budget.json"))["annualisation"]["k_wetland"]["0.0"]
 E["D_eff"] = 1000 * E["an"] / E["av"]
 E["p_ours"] = E["av"] * E["D0"] * k0 / 1000; E["p_kuhn"] = E["av"] * E["gsd"] * E["cls"].map(NGS) / 1000
-def summ(pred):
-    lr = np.log10(pred / E["an"].values); us = E["site"].unique(); idx = {u: np.where(E["site"].values == u)[0] for u in us}
-    bs = [(lambda ii: (np.median(lr[ii]), pred[ii].sum() / E["an"].values[ii].sum()))(np.concatenate([idx[u] for u in rng.choice(us, len(us))])) for _ in range(4000)]
-    return {"median_log10_bias": float(np.median(lr)), "bias_ci95": ci([b[0] for b in bs]), "sum_ratio": float(pred.sum() / E["an"].sum()), "sum_ratio_ci95": ci([b[1] for b in bs])}
+def summ(pred, D=None):
+    D = E if D is None else D
+    lr = np.log10(pred / D["an"].values); us = D["site"].unique(); idx = {u: np.where(D["site"].values == u)[0] for u in us}
+    bs = [(lambda ii: (np.median(lr[ii]), pred[ii].sum() / D["an"].values[ii].sum()))(np.concatenate([idx[u] for u in rng.choice(us, len(us))])) for _ in range(4000)]
+    return {"median_log10_bias": float(np.median(lr)), "bias_ci95": ci([b[0] for b in bs]), "sum_ratio": float(pred.sum() / D["an"].sum()), "sum_ratio_ci95": ci([b[1] for b in bs])}
 out = {"n_records": int(len(E)), "n_sites": int(E["site"].nunique()), "classes": E["cls"].value_counts().to_dict(),
        "median_D_eff": float(E["D_eff"].median()), "range_D_eff": [float(E["D_eff"].min()), float(E["D_eff"].max())],
        "ours": summ(E["p_ours"].values), "kuhn_season_term": summ(E["p_kuhn"].values)}
+# the screen applied to the second compilation: an effective season (annual / growing-season mean) of 30-365 days
+Es = E[(E["D_eff"] >= 30) & (E["D_eff"] <= 365)].copy()
+out["screened_30_365_days"] = {"n_records": int(len(Es)), "n_sites": int(Es["site"].nunique()), "excluded_D_eff": sorted(E.loc[~E.index.isin(Es.index), "D_eff"].round(1).tolist()),
+                               "ours": summ(Es["p_ours"].values, Es), "kuhn_season_term": summ(Es["p_kuhn"].values, Es)}
 print(json.dumps(out), flush=True)
 E.to_csv(RES + "/e27_ec_season_records.csv", index=False)
 save_json(out, "e27_ec_season.json")

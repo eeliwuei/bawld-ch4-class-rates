@@ -3,56 +3,56 @@
  "A_residuals": {
   "n_records": 287,
   "n_TotalID": 112,
-  "mean_marginal_residual": -0.018479644701807157,
+  "mean_marginal_residual": -0.01847964470180749,
   "sd_marginal_residual": 0.30070943616748796,
-  "smearing_unweighted": 1.2134067230036338,
-  "smearing_Occw_weighted": 1.2537803416302329,
+  "smearing_unweighted": 1.2134067230036327,
+  "smearing_Occw_weighted": 1.2537803416302322,
   "smearing_by_class": {
-   "Bog": 1.2804937569677863,
-   "Fen": 1.2591369241294548,
-   "Marshes": 1.2635818161849042,
-   "PermBog": 1.1964347404682363,
-   "PermWet": 1.132690311527082
+   "Bog": 1.280493756967786,
+   "Fen": 1.2591369241294543,
+   "Marshes": 1.2635818161849037,
+   "PermBog": 1.1964347404682347,
+   "PermWet": 1.132690311527081
   }
  },
  "A_records_check": {
   "mean_CH4Av": 68.24090622090593,
-  "mean_backtransformed": 54.67496917815371,
-  "mean_smeared": 68.47704241082452
+  "mean_backtransformed": 54.67496917815376,
+  "mean_smeared": 68.47704241082451
  },
  "A_records_check_by_class": {
   "Bog": {
    "n": 55,
    "observed": 33.225966363636374,
-   "backtransformed": 22.729723097129686,
-   "smeared": 29.714466048104473,
-   "smeared_by_class": 31.91020609315892
+   "backtransformed": 22.729723097129693,
+   "smeared": 29.71446604810446,
+   "smeared_by_class": 31.910206093158923
   },
   "Fen": {
    "n": 69,
    "observed": 84.6469845710145,
-   "backtransformed": 64.27953128211725,
-   "smeared": 80.1312826392798,
-   "smeared_by_class": 83.52810054434273
+   "backtransformed": 64.27953128211728,
+   "smeared": 80.13128263927975,
+   "smeared_by_class": 83.52810054434272
   },
   "Marshes": {
    "n": 19,
    "observed": 209.64736842105265,
-   "backtransformed": 172.28936172074015,
-   "smeared": 211.19113704398737,
+   "backtransformed": 172.28936172074023,
+   "smeared": 211.19113704398725,
    "smeared_by_class": 220.3375227542798
   },
   "PermBog": {
    "n": 60,
    "observed": 8.338166666666668,
-   "backtransformed": 5.129086594074739,
-   "smeared": 8.357735386154436,
+   "backtransformed": 5.129086594074757,
+   "smeared": 8.357735386154442,
    "smeared_by_class": 8.100964792703282
   },
   "PermWet": {
    "n": 84,
    "observed": 88.49380952380953,
-   "backtransformed": 76.48869829742081,
+   "backtransformed": 76.48869829742088,
    "smeared": 94.94596797792332,
    "smeared_by_class": 87.96491061807738
   }
@@ -92,47 +92,47 @@
  },
  "A_scaling": {
   "uncorrected": {
-   "gs_total": 21.25951959385602,
-   "annual_total": 25.77738128022523,
+   "gs_total": 21.25951959385604,
+   "annual_total": 25.77738128022526,
    "annual_by_class": {
-    "Bog": 3.6614180329682693,
-    "Fen": 11.410249857667873,
-    "Marshes": 5.304449658345593,
-    "PermBog": 1.0438989902378633,
-    "PermWet": 4.357364741005633
+    "Bog": 3.661418032968276,
+    "Fen": 11.410249857667882,
+    "Marshes": 5.304449658345598,
+    "PermBog": 1.043898990237867,
+    "PermWet": 4.357364741005637
    }
   },
   "smeared_unweighted": {
-   "gs_total": 26.844649135039404,
+   "gs_total": 26.844649135039408,
    "annual_total": 32.59868888132446,
    "annual_by_class": {
-    "Bog": 4.825314112668874,
+    "Bog": 4.825314112668875,
     "Fen": 14.231660146616608,
-    "Marshes": 6.502701689256776,
-    "PermBog": 1.6327895112299489,
+    "Marshes": 6.502701689256775,
+    "PermBog": 1.632789511229951,
     "PermWet": 5.406223421552252
    }
   },
   "smeared_Occw_weighted": {
-   "gs_total": 27.901278874262996,
-   "annual_total": 33.88918651769374,
+   "gs_total": 27.901278874263006,
+   "annual_total": 33.88918651769375,
    "annual_by_class": {
-    "Bog": 5.0455072527042315,
-    "Fen": 14.765432191807703,
-    "Marshes": 6.729394503024092,
-    "PermBog": 1.7441995032523132,
-    "PermWet": 5.604653066905395
+    "Bog": 5.045507252704235,
+    "Fen": 14.765432191807708,
+    "Marshes": 6.729394503024093,
+    "PermBog": 1.7441995032523159,
+    "PermWet": 5.604653066905397
    }
   },
   "smeared_by_class": {
-   "gs_total": 27.521926000835904,
-   "annual_total": 33.407349696696656,
+   "gs_total": 27.521926000835915,
+   "annual_total": 33.40734969669667,
    "annual_by_class": {
-    "Bog": 5.191199192251342,
-    "Fen": 14.836250565119448,
-    "Marshes": 6.784428555493278,
-    "PermBog": 1.585955749402452,
-    "PermWet": 5.009515634430137
+    "Bog": 5.191199192251347,
+    "Fen": 14.836250565119457,
+    "Marshes": 6.78442855549328,
+    "PermBog": 1.5859557494024523,
+    "PermWet": 5.009515634430135
    }
   },
   "kuhn_SI": {
@@ -141,38 +141,38 @@
    "classmean_annual": 33.17,
    "median_annual": 21.35
   },
-  "k0": 0.8762797154259934,
+  "k0": 0.9532653797818268,
   "uncorrected_our_season": {
-   "gs_total": 21.25951959385602,
-   "annual_total": 19.81388522830489,
+   "gs_total": 21.25951959385604,
+   "annual_total": 21.55463660131797,
    "annual_by_class": {
-    "Bog": 2.8890039880166793,
-    "Fen": 8.916932411677061,
-    "Marshes": 4.091640715283982,
-    "PermBog": 0.6584922375413651,
-    "PermWet": 3.2578158757858025
+    "Bog": 3.14281779590107,
+    "Fen": 9.700330627616944,
+    "Marshes": 4.45111232375136,
+    "PermBog": 0.7163441556993005,
+    "PermWet": 3.5440316983492948
    }
   },
   "smeared_by_class_our_season": {
-   "gs_total": 27.521926000835904,
-   "annual_total": 25.669303075229905,
+   "gs_total": 27.521926000835915,
+   "annual_total": 27.924482917932455,
    "annual_by_class": {
-    "Bog": 4.096003452529311,
-    "Fen": 11.594266479623315,
-    "Marshes": 5.233235399453656,
-    "PermBog": 1.000389987015192,
-    "PermWet": 3.745407756608431
+    "Bog": 4.455858349824823,
+    "Fen": 12.61288221605909,
+    "Marshes": 5.693001952148019,
+    "PermBog": 1.0882793748550648,
+    "PermWet": 4.0744610250454585
    }
   },
   "smeared_unweighted_our_season": {
-   "gs_total": 26.844649135039404,
-   "annual_total": 25.016979857795526,
+   "gs_total": 26.844649135039408,
+   "annual_total": 27.214849762375728,
    "annual_by_class": {
-    "Bog": 3.8073196153351296,
-    "Fen": 11.121794153190084,
-    "Marshes": 5.015922913780234,
-    "PermBog": 1.0299299890490983,
-    "PermWet": 4.042013186440982
+    "Bog": 4.141812157889399,
+    "Fen": 12.098900774100422,
+    "Marshes": 5.4565974507770125,
+    "PermBog": 1.1204146174743905,
+    "PermWet": 4.3971247621345055
    }
   }
  },

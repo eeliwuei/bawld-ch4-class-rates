@@ -19,7 +19,7 @@ P = P[P["bawld_cls"].isin(WETC) & P["treat_cls"].isin(WETC)]
 C = pd.crosstab(P["bawld_cls"], P["treat_cls"]).reindex(index=WETC, columns=WETC, fill_value=0)
 e19 = json.load(open(RES + "/e19_budget.json"))
 cells = pd.read_csv(RES + "/e19_cells.csv")
-k0 = e19["annualisation"]["median_k_wetland"]["0.0"]
+k0 = e19["annualisation"]["k_wetland"]["0.0"]
 # per-class area-weighted season days: budget_c = A_c * rate_c * sum_cells(frac_c * area * D0) * k0
 w_c = {c: float((cells["A_" + c] * cells["D0"]).sum()) for c in WETC}
 df = load()
