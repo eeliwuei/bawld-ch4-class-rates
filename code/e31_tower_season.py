@@ -73,6 +73,10 @@ df = load(); wc_ = df["Class"].astype(str).str.strip().isin(["Bog", "Fen", "Mars
 ms_ = df.loc[wc_, "months"].astype(str).str.split(";")
 out["chamber_sampled_month_share"] = {str(m): float(ms_.apply(lambda x: str(m) in x).mean()) for m in range(4, 11)}
 out["annual_vs_quarter_sum"] = dict(zip(S["SITE_ID"], (S["Ann_Flux_g_CH4-C_m-2"] / S[Q].sum(axis=1)).round(3).tolist()))
+# distance of each site to the nearest site used to estimate k (no screen is applied; reported for the independence of the test)
+KC = pd.read_csv(RES + "/e23_season_records.csv")[["lat", "lon"]].drop_duplicates().values
+_bk = BallTree(np.radians(KC), metric="haversine")
+out["km_to_nearest_k_site_by_site"] = dict(zip(S["SITE_ID"], (_bk.query(np.radians(S[["LAT", "LON"]].values), k=1)[0][:, 0] * 6371.0).round(1).tolist()))
 print(json.dumps(out), flush=True)
 save_json(out, "e31_tower_season.json")
 print("E31_DONE")

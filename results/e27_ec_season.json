@@ -69,6 +69,65 @@
     1.2501381673482925,
     1.6180231128596017
    ]
+  },
+  "km_to_nearest_k_site_by_site": {
+   "Interior": 2.2,
+   "Zackenberg": 0.0,
+   "Scotty": 372.9,
+   "Stordalen": 359.8,
+   "Lena": 1279.1
+  },
+  "km_k_site_rule_by_site": {
+   "Interior": 2.2,
+   "Zackenberg": 0.0,
+   "Scotty": 372.9,
+   "Stordalen": 359.8,
+   "Lena": 946.0
+  }
+ },
+ "screened_far_from_k_sites": {
+  "rule": "screened 30-365 days and more than 10 km from every site used to estimate k (results/e23_season_records.csv)",
+  "n_records": 4,
+  "n_sites": 3,
+  "sites_dropped": [
+   "Interior",
+   "Zackenberg"
+  ],
+  "ours": {
+   "median_log10_bias": 0.07352009683773099,
+   "bias_ci95": [
+    0.04438435242227112,
+    0.11414843319296211
+   ],
+   "sum_ratio": 1.2467556201590106,
+   "sum_ratio_ci95": [
+    1.107603584127456,
+    1.2666477069797957
+   ]
+  },
+  "kuhn_season_term": {
+   "median_log10_bias": 0.1673388054496757,
+   "bias_ci95": [
+    0.1389138546016129,
+    0.20725634823750969
+   ],
+   "sum_ratio": 1.5451093222759347,
+   "sum_ratio_ci95": [
+    1.3769363166953532,
+    1.5695088044485637
+   ]
+  },
+  "sum_ratio_by_site": {
+   "ours": {
+    "Lena": 1.1076035841274559,
+    "Scotty": 1.2666477069797955,
+    "Stordalen": 1.2511608109636478
+   },
+   "kuhn_season_term": {
+    "Lena": 1.376936316695353,
+    "Scotty": 1.5695088044485637,
+    "Stordalen": 1.550318922749823
+   }
   }
  }
 }

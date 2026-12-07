@@ -11,7 +11,7 @@ J = lambda n: json.load(open(os.path.join(R, n)))
 f3 = lambda v: "--" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"${v:+.3f}$"
 tex = []
 
-# S2: field class vs mapped composition (record medians)
+# tab:s-corr: field class vs mapped composition (record medians)
 can = pd.read_csv(os.path.join(D, "canonical_records.csv"))
 lc = pd.read_csv(os.path.join(D, "landcover_coord.csv"))
 lr = pd.read_csv(os.path.join(D, "landcover_record.csv"))
@@ -37,7 +37,7 @@ Class & $n$ & """ + " & ".join(n for _, n in cols) + r""" \\
 \end{tabular}}
 \end{table*}""")
 
-# S3: land cover products x radius
+# tab:s-lc: land cover products x radius
 e3 = pd.read_csv(os.path.join(R, "e3_resolution.csv"))
 pn = {"BAWLD_0.5deg": "BAWLD 0.5$^\\circ$", "GLWDv2_500m": "GLWD v2", "CCI_300m_yearmatched": "CCI LC (year)", "WorldCover_10m": "WorldCover",
       "JRC_GSW_30m": "JRC GSW", "peatmap": "PEATMAP"}
@@ -60,12 +60,12 @@ Product & radius & map, ridge & map, HGBR & +T3, ridge & +T3, HGBR & acc.\ 7 & N
 \end{tabular}
 \end{table*}""")
 
-# S4: terrain / soil / permafrost / RS groups
+# tab:s-terrain: terrain / soil / permafrost / RS groups
 e9 = J("e9_terrain_wt.json")
 rows = [f"{g.replace('_', ' ')} & {r['n_cols']} & {r['nan_share']:.2f} & {f3(r['alone_ridge'])} & {f3(r['alone_hgb'])} & {f3(r['T3_plus_ridge'])} & {f3(r['T3_plus_hgb'])} \\\\"
         for g, r in e9["m1"].items()]
 tex.append(r"""\begin{table*}[h]
-\caption{Point mode with terrain, soil, permafrost and remote-sensing predictor groups (leave-one-block-out NSE); r = radius in m, r0 = native pixel. Missing values are imputed inside each training fold for ridge and handled natively by HGBR. T3: legacy gridded predictors (coordinates, WorldClim mean annual temperature and precipitation, WAD2M, HAND and ESA-CCI soil moisture); HGBR: the fixed gradient-boosting baseline; ridge: tuned ridge regression with a block-aware penalty. RICH: terrain at 500\\,m, soil, permafrost, MODIS, PALSAR and Sentinel-1 combined.}
+\caption{Point mode with terrain, soil, permafrost and remote-sensing predictor groups (leave-one-block-out NSE); r = radius in m, r0 = native pixel. Missing values are imputed inside each training fold for ridge and handled natively by HGBR. T3: legacy gridded predictors (coordinates, WorldClim mean annual temperature and precipitation, WAD2M, HAND and ESA-CCI soil moisture); HGBR: the fixed gradient-boosting baseline; ridge: tuned ridge regression with a block-aware penalty. RICH: terrain at 500\,m, soil, permafrost, MODIS, PALSAR and Sentinel-1 combined.}
 \label{tab:s-terrain}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -78,12 +78,12 @@ Group & columns & missing & alone, ridge & alone, HGBR & +T3, ridge & +T3, HGBR 
 \end{tabular}}
 \end{table*}""")
 
-# S5: water-table recoverability
+# tab:s-wt: water-table recoverability
 rows = []
 for k, r in e9["wt"].items():
     rows.append(f"{k.replace('_', ' ')} & " + " & ".join(f"{f3(r[l]['block_R2'])} & {f3(r[l]['random_R2'])}" for l in ["hgb", "ridge", "rf"]) + " \\\\")
 tex.append(r"""\begin{table*}[h]
-\caption{Recoverability of in-situ water table (WTAv; 362 records, 73 sites, 45 blocks) from deployable predictor sets: $R^2$ under leave-one-block-out and under record-random five-fold cross-validation. Ridge uses the block-aware penalty. T3: legacy gridded predictors (coordinates, WorldClim mean annual temperature and precipitation, WAD2M, HAND and ESA-CCI soil moisture); HGBR: the fixed gradient-boosting baseline; ridge: tuned ridge regression with a block-aware penalty. RF: random forest; RICH: terrain at 500\\,m, soil, permafrost, MODIS, PALSAR and Sentinel-1 combined.}
+\caption{Recoverability of in-situ water table (WTAv; 362 records, 73 sites, 45 blocks) from deployable predictor sets: $R^2$ under leave-one-block-out and under record-random five-fold cross-validation. Ridge uses the block-aware penalty. T3: legacy gridded predictors (coordinates, WorldClim mean annual temperature and precipitation, WAD2M, HAND and ESA-CCI soil moisture); HGBR: the fixed gradient-boosting baseline; ridge: tuned ridge regression with a block-aware penalty. RF: random forest; RICH: terrain at 500\,m, soil, permafrost, MODIS, PALSAR and Sentinel-1 combined.}
 \label{tab:s-wt}
 \scriptsize
 \begin{tabular}{lcccccc}
@@ -95,7 +95,7 @@ Predictor set & HGBR block & HGBR random & ridge block & ridge random & RF block
 \end{tabular}
 \end{table*}""")
 
-# S6: within-class covariates (all forms, three designs)
+# tab:s-within: within-class covariates (all forms, three designs)
 FORMS = {"resid_ridge": "resid.\\ ridge", "lin_ridge": "ridge", "lin_ridge_interact": "ridge $\\times$ class", "mixed_block": "mixed", "hgb_mono": "HGB mono"}
 VARS = {"wc_maat": "WC MAAT", "wc_map": "WC MAP", "AveGridTemp": "grid T", "tc_tmean_samp": "TC T", "tc_ppt_samp": "TC P", "tc_soil_samp": "TC SM",
         "tc_aet_samp": "TC AET", "tc_def_samp": "TC DEF", "tc_tmean_gs": "TC T May--Sep", "tcanom_tmean_samp": "TC T anomaly"}
@@ -124,7 +124,7 @@ Covariates & design & form [variables] & NSE & $\Delta$ & 95\,\% CI \\
 \bottomrule
 \end{longtable}""")
 
-# S7: nested learners
+# tab:s-learners: nested learners
 rows = []
 FAM = [("e2_legacyT3.json", "gridded tier"), ("e2_tcT3.json", "gridded tier + time-matched climate")] + [
     (f"e2_{t}.json", lab) for t, lab in [("fam_gsw250", "+ JRC GSW 250 m"), ("fam_wc1000", "+ WorldCover 1 km"), ("fam_cci300", "+ CCI LC 300 m"),
@@ -152,7 +152,7 @@ Predictors & learner & NSE & 95\,\% CI & equal-site NSE \\
 \end{tabular}
 \end{table*}""")
 
-# S8: temporal and environmental transfer (tuned comparators, independent permafrost map)
+# tab:s-env: temporal and environmental transfer (tuned comparators, independent permafrost map)
 e13 = J("e13_robust_tuned.json")
 ARROW = "$\\rightarrow$"
 rows = []
@@ -173,7 +173,7 @@ Held out & $n$ train & $n$ test & class mean & class mean, min 10 & T3 ridge & n
 \end{tabular}}
 \end{table*}""")
 
-# S9: class-level transfer
+# tab:s-level: class-level transfer
 e12 = J("e12_revision.json")
 rows = []
 for dn, lab in [("leave_block", "block"), ("geo_purged", "geo-cluster"), ("country_purged", "country")]:
@@ -195,7 +195,7 @@ Design & class & units & records & median log ratio & median |log ratio| & withi
 \end{tabular}
 \end{table*}""")
 
-# S10: regional rate transfer per cluster (e20: k = 10, 250 km) and its sensitivity
+# tab:s-budget: regional rate transfer per cluster (e20: k = 10, 250 km) and its sensitivity
 E = pd.read_csv(os.path.join(R, "e20_regional_test.csv"))
 E = E[(E["scope"] == "all_classes") & (E["k"] == 10) & (E["radius"] == 250)]
 C = {c["cluster"]: c for c in J("e12b_composition.json")["clusters"]}
@@ -235,7 +235,7 @@ Classes & $k$ & radius (km) & clusters & class rates & wetland + upland & single
 \end{tabular}}
 \end{table*}""")
 
-# S11: per held-out unit NSE and bias
+# tab:s-units: per held-out unit NSE and bias
 rows = []
 for dn, lab in [("geo_purged", "geo-cluster"), ("country_purged", "country")]:
     for u, v in sorted(e12["purged_designs"][dn]["per_unit"].items(), key=lambda kv: -kv[1]["n"]):
@@ -254,7 +254,7 @@ Design & unit & records & NSE & bias \\\\
 \end{tabular}
 \end{table}""")
 
-# S12: CV+ coverage by class
+# tab:s-cvplus: CV+ coverage by class
 e14 = J("e14_maps_conformal.json")
 PCT = "\\,\\%"
 rows = []
@@ -277,7 +277,7 @@ Model & nominal & coverage & factor & blocks below & coverage by class \\\\
 \end{tabular}
 \end{table*}""")
 
-# S13: point-mode feature sets against the climatology (e21)
+# tab:s-delta: point-mode feature sets against the climatology (e21)
 e21 = pd.read_csv(os.path.join(R, "e21_family_delta.csv"))
 best = e21.loc[e21.groupby("family")["delta"].idxmax()].sort_values("delta", ascending=False)
 rows = [f"{r['family']} & {r['extraction']} & {'alone' if r['mode'] == 'alone' else 'with legacy'} & {r['n_cols']} & ${r['delta']:+.4f}$ & $[{r['lo']:+.4f}, {r['hi']:+.4f}]$ \\\\" for _, r in best.iterrows()]
@@ -294,7 +294,7 @@ Family & extraction & set & columns & $\Delta$NSE & 95\,\% CI \\\\
 \end{tabular}
 \end{table}""")
 
-# S14: wetland budget sensitivity (e19) and rate estimators (e22)
+# tab:s-domain: wetland budget sensitivity (e19) and rate estimators (e22)
 e19 = J("e19_budget.json"); e22 = J("e22_rate_estimator.json")
 P = e19["point_estimates"]; M = e19["monte_carlo"]; AL_ = e19["monte_carlo_alternatives_main_errors"]
 fmt = lambda v: f"{v['median']:.1f} [{v['ci95'][0]:.1f}, {v['ci95'][1]:.1f}]"
@@ -317,7 +317,7 @@ for lab, key in [("block bootstrap of rates", "rates_only"), ("class areas", "ar
                  ("all sources, domain-wide transfer, countries", "all_country_domain")]:
     rows.append(f"{lab} & {fmt(M[key])} \\\\")
 for lab, key in [("main errors, two wetland groups", "group2"), ("main errors, single wetland rate", "single"), ("main errors, class areas independent", "areas_independent"),
-                 ("main errors, season term of Kuhn et al. (2025) in half of the draws", "season_structural")]:
+                 ("main errors, season term of \\citet{kuhn2025} in half of the draws", "season_structural")]:
     rows.append(f"{lab} & {fmt(AL_[key])} \\\\")
 at = e19["attribution"]
 rows.append(r"\multicolumn{2}{l}{\emph{With the season term of \citet{kuhn2025}}}\\")
@@ -347,7 +347,7 @@ Design & unit--class pairs & arithmetic mean & back-transformed, sites & back-tr
 \end{tabular}}
 \end{table*}""")
 
-# S15: retransformation of the Kuhn et al. (2025) model, random-intercept spread, season term at annual-flux records (e23)
+# tab:s-kuhn: retransformation of the Kuhn et al. (2025) model, random-intercept spread, season term at annual-flux records (e23)
 e23 = J("e23_kuhn_retransformation.json")
 a_ = e23["A_residuals"]; f_ = e23["A_refit"]; sc = e23["A_scaling"]; F = e23["F_random_intercept"]; Bs = e23["B_season"]
 rows = [r"\multicolumn{2}{l}{\emph{Model of \citet{kuhn2025}: reproduction and retransformation}}\\"]
@@ -379,7 +379,7 @@ rows.append(f"median effective days, observed; WorldClim days above 0\\,$^\\circ
 rows.append(f"observed / their term: records, sites (95\\,\\% site bootstrap) & {Bs['median_ratio_Deff_over_kuhn']:.2f}, {Bs['site_median_ratio_Deff_over_kuhn']:.2f} [{Bs['ratio_Deff_over_kuhn_site_bootstrap_ci95'][0]:.2f}, {Bs['ratio_Deff_over_kuhn_site_bootstrap_ci95'][1]:.2f}] \\\\")
 rows.append("observed / their term by class (records) & " + ", ".join(f"{k} {v['ratio_Deff_over_kuhn']:.2f} ({v['n']})" for k, v in Bs["by_class"].items()) + " \\\\")
 tex.append(r"""\begin{table*}[h]
-\caption{The wetland model of \citet{kuhn2025}: reproduction of their scaling from their published coefficient draws and input table, a weighted restricted-maximum-likelihood refit on their fitting table, and their annual emission with a Duan smearing factor from the marginal residuals of their fitting records; the spread of class levels between blocks in this compilation; and the season term at the wetland chamber records that report both annual and growing-season mean flux (effective days = annual flux / growing-season mean flux).}
+\caption{The wetland model of \citet{kuhn2025}: reproduction of their scaling from their published coefficient draws and input table \citep{kuhn2025code}, a weighted restricted-maximum-likelihood refit on their fitting table, and their annual emission with a Duan smearing factor from the marginal residuals of their fitting records; the spread of class levels between blocks in this compilation; and the season term at the wetland chamber records that report both annual and growing-season mean flux (effective days = annual flux / growing-season mean flux).}
 \label{tab:s-kuhn}
 \scriptsize
 \resizebox{\textwidth}{!}{\begin{tabular}{lc}
@@ -389,7 +389,7 @@ tex.append(r"""\begin{table*}[h]
 \end{tabular}}
 \end{table*}""")
 
-# S16: held-out and independent checks (e24)
+# tab:s-indep: held-out and independent checks (e24)
 e24 = J("e24_independent_checks.json")
 f = lambda v: f"{v['median_abs_log10']:.2f}; {v['median_log10_bias']:+.2f}; {v['sum_ratio']:.2f} [{v['sum_ratio_ci95'][0]:.2f}, {v['sum_ratio_ci95'][1]:.2f}]"
 L_ = e24["loso_bawld"]; Ts = e24["treat_season"]; sc_ = e24["treat_season_screen"]
@@ -421,7 +421,7 @@ tex.append(r"""\begin{table*}[h]
 \end{tabular}}
 \end{table*}""")
 
-# S19: annualisation by permafrost and measurement type (e33)
+# tab:s-kperm: annualisation by permafrost and measurement type (e33)
 e33 = J("e33_annualisation_permafrost.json")
 lab33 = {"manual|non-permafrost": "manual chambers, non-permafrost", "manual|permafrost": "manual chambers, permafrost",
          "continuous|non-permafrost": "towers and automatic chambers, non-permafrost", "continuous|permafrost": "towers and automatic chambers, permafrost"}
@@ -448,7 +448,7 @@ Group & locations & ratio of sums [95\,\% interval] & median \\
 \end{tabular}
 \end{table}""")
 
-# S20: budget chain at tower support (e35)
+# tab:s-tower: budget chain at tower support (e35)
 e35 = J("e35_tower_landscape.json")
 lab35 = {"own_class": "class mean of the recorded class", "map_means": "class means $\\times$ BAWLD wetland composition", "map_medians": "class medians $\\times$ BAWLD wetland composition",
          "one_rate": "one wetland rate", "point_model": "point model (ridge), smeared"}
@@ -477,7 +477,7 @@ Prediction & sites & sum ratio [95\,\% interval] & median $\log_{10}$ ratio & Sp
 \end{tabular}
 \end{table*}""")
 
-# S21: specification curve (e36)
+# tab:s-multiverse: specification curve (e36)
 e36 = J("e36_multiverse.json")
 nm36 = {"k_estimator": "$k$ estimator", "threshold": "season threshold ($^\\circ$C)", "weighting": "rate weighting", "areas": "class areas"}
 lv36 = {"ratio_of_sums": "ratio of sums (adopted)", "median_of_ratios": "median of record ratios", "mean_of_ratios": "mean of record ratios",

@@ -1,0 +1,5128 @@
+{
+ "script": "code/check_r6_fable_independent.py",
+ "run_utc": "2026-12-07T04:56:27+00:00",
+ "independence": "no code shared with e37_*.py / e38_*.py / e39_*.py; Tier1 rows only (data_usage == 'Tier1')",
+ "inputs": {
+  "abcflux_terrestrial_sha256": "5da8bc4a70268b6dc6ed6b1fa7dbba04c2eda5ab4ba81ff5a7cf09b7118641c1",
+  "abcflux_rows": 19069,
+  "tier1_valid_wetland_ch4_rows": 3083,
+  "worldclim": {
+   "file": "wc2.1_10m_tavg.zip (WorldClim 2.1, 10 arc-min, 1970-2000)",
+   "sha256_zip": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405",
+   "tif_01_sha256": "52125412859d799058871edb04992a60a2298cbf9421e14130593097d274ae31"
+  }
+ },
+ "site_years": {
+  "tier1_ec_wetland_full_years": 61,
+  "after_flag_1to4_screen_and_60km_domain": 43,
+  "after_10km_from_k_sites": 43,
+  "same_set_as_e37_ec_main": true,
+  "only_here": [],
+  "only_e37": [],
+  "note": "the >10 km rule uses km_k_site from results/e37_sites.csv (k calibration sites not available locally)"
+ },
+ "reproduction_of_e37_inputs": {
+  "obs_max_abs_diff_vs_e37_sites": 4.97955e-06,
+  "mean_b_max_abs_diff_vs_e37_sites": 4.95604e-06,
+  "mean_d_max_abs_diff_vs_e37_sites": 4.95328e-06,
+  "D_max_abs_diff_vs_e37_sites": 0.0,
+  "P_b_max_abs_diff_vs_e37_sites": 4.86399e-06,
+  "ours_b_max_abs_diff_vs_e37_sites": 4.98335e-06,
+  "cluster_partition_equal_e37": true,
+  "window_b_month_counts": [
+   33.0,
+   33.0,
+   42.0,
+   45.0,
+   80.0,
+   307.0,
+   582.0,
+   333.0,
+   164.0,
+   109.0,
+   43.0,
+   34.0
+  ]
+ },
+ "a_small_cluster_inference": {
+  "k0": 0.9533,
+  "method": "clusters = towers within 10 km (single linkage); statistic = ratio of sums over site-years; jackknife = delete one cluster, se on the log ratio, t(G-1); CR2 = bias-reduced linearisation of the weighted mean of cluster ratios with Satterthwaite df under (i) equal cluster variances and (ii) variance inverse to weight (the smaller df is used); sign-flip = all 2^G sign vectors, statistic |sum|",
+  "windows": {
+   "b": "ABCFlux Tier1 chamber rows per month",
+   "d": "share of BAWLD-CH4 chamber records sampling each month"
+  },
+  "all": {
+   "b": {
+    "G": 9,
+    "site_years": 43,
+    "min_attainable_two_sided_signflip_p": 0.0039,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 9,
+     "point": 1.2616,
+     "jackknife_se_log": 0.118,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.961,
+      1.6561
+     ],
+     "normal_approx_ci95_for_contrast": [
+      1.0144,
+      1.569
+     ],
+     "cr2_se": 0.1442,
+     "satterthwaite_df_equal_variance": 2.3437,
+     "satterthwaite_df_variance_inverse_to_weight": 4.0968,
+     "kish_effective_clusters": 5.0312,
+     "cr2_satterthwaite_ci95": [
+      0.7206,
+      1.8025
+     ],
+     "largest_cluster_weight": 0.2961,
+     "mdd_ratio_alpha05_power80_t": 1.4579
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 9,
+     "point": 0.7556,
+     "jackknife_se_log": 0.118,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.5756,
+      0.9919
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.6076,
+      0.9397
+     ],
+     "cr2_se": 0.0827,
+     "satterthwaite_df_equal_variance": 2.8752,
+     "satterthwaite_df_variance_inverse_to_weight": 4.7433,
+     "kish_effective_clusters": 5.6515,
+     "cr2_satterthwaite_ci95": [
+      0.4859,
+      1.0253
+     ],
+     "largest_cluster_weight": 0.2988,
+     "mdd_ratio_alpha05_power80_t": 1.4579
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 9,
+     "point": 0.8906,
+     "jackknife_se_log": 0.0925,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.7196,
+      1.1023
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.7507,
+      1.0566
+     ],
+     "cr2_se": 0.0785,
+     "satterthwaite_df_equal_variance": 2.8752,
+     "satterthwaite_df_variance_inverse_to_weight": 4.7433,
+     "kish_effective_clusters": 5.6515,
+     "cr2_satterthwaite_ci95": [
+      0.6346,
+      1.1467
+     ],
+     "largest_cluster_weight": 0.2988,
+     "mdd_ratio_alpha05_power80_t": 1.3437
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 1.4351,
+     "median_required_k": 1.4548,
+     "t_ci95_geometric_mean_k": [
+      1.1734,
+      1.7552
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 4.686,
+      "df": 8,
+      "p": 0.0016
+     },
+     "sd_ln_k_cluster": 0.2619,
+     "n_clusters_ours_below_obs": 8,
+     "n_clusters_published_below_obs": 8,
+     "sign_test_p_ours_low": 0.0391
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 0.0078,
+     "H0_k_equals_k0__flux_weighted_scores": 0.0352,
+     "H0_published_unbiased__cluster_log_ratios": 0.0234,
+     "H0_published_unbiased__flux_weighted_scores": 0.1641,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.0273
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.1787,
+     "n_clusters_published_closer": 7,
+     "sign_test_p": 0.1797,
+     "mean_abs_log_error_ours": 0.4365,
+     "mean_abs_log_error_published": 0.3021,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.9211,
+     "jackknife_t_ci95_ours_excludes_that_value": false,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.1318
+    },
+    "leave_one_cluster_out": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0317,
+      "D_days": 122.0,
+      "cluster_required_k": 1.6454,
+      "cluster_eff_season_days": 200.7352,
+      "cluster_ours_over_obs": 0.5794,
+      "cluster_published_over_obs": 0.5402,
+      "required_k_without": 1.252,
+      "change_in_required_k_pct": -0.7573,
+      "ours_over_obs_without": 0.7614,
+      "published_over_obs_without": 0.9021,
+      "required_k_without_jackknife_t_ci95": [
+       0.9429,
+       1.6625
+      ],
+      "signflip_p_k0_scores_without": 0.0547
+     },
+     "Atqasuk": {
+      "site_years": 1,
+      "share_of_sum_annual": 0.0044,
+      "D_days": 122.0,
+      "cluster_required_k": 1.9373,
+      "cluster_eff_season_days": 236.352,
+      "cluster_ours_over_obs": 0.4921,
+      "cluster_published_over_obs": 0.6117,
+      "required_k_without": 1.2596,
+      "change_in_required_k_pct": -0.1546,
+      "ours_over_obs_without": 0.7568,
+      "published_over_obs_without": 0.8919,
+      "required_k_without_jackknife_t_ci95": [
+       0.9544,
+       1.6625
+      ],
+      "signflip_p_k0_scores_without": 0.0391
+     },
+     "Cherskii reference": {
+      "site_years": 8,
+      "share_of_sum_annual": 0.1527,
+      "D_days": 122.0,
+      "cluster_required_k": 1.5035,
+      "cluster_eff_season_days": 183.4247,
+      "cluster_ours_over_obs": 0.634,
+      "cluster_published_over_obs": 0.7882,
+      "required_k_without": 1.226,
+      "change_in_required_k_pct": -2.8186,
+      "ours_over_obs_without": 0.7775,
+      "published_over_obs_without": 0.9091,
+      "required_k_without_jackknife_t_ci95": [
+       0.896,
+       1.6776
+      ],
+      "signflip_p_k0_scores_without": 0.0703
+     },
+     "Churchill Fen 3": {
+      "site_years": 2,
+      "share_of_sum_annual": 0.0501,
+      "D_days": 122.0,
+      "cluster_required_k": 1.4548,
+      "cluster_eff_season_days": 177.4853,
+      "cluster_ours_over_obs": 0.6553,
+      "cluster_published_over_obs": 0.8146,
+      "required_k_without": 1.2528,
+      "change_in_required_k_pct": -0.695,
+      "ours_over_obs_without": 0.7609,
+      "published_over_obs_without": 0.8946,
+      "required_k_without_jackknife_t_ci95": [
+       0.9365,
+       1.6759
+      ],
+      "signflip_p_k0_scores_without": 0.0547
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.1787,
+      "D_days": 214.0,
+      "cluster_required_k": 0.8426,
+      "cluster_eff_season_days": 180.3144,
+      "cluster_ours_over_obs": 1.1314,
+      "cluster_published_over_obs": 1.2027,
+      "required_k_without": 1.4146,
+      "change_in_required_k_pct": 12.1287,
+      "ours_over_obs_without": 0.6739,
+      "published_over_obs_without": 0.8227,
+      "required_k_without_jackknife_t_ci95": [
+       1.1914,
+       1.6796
+      ],
+      "signflip_p_k0_scores_without": 0.0078
+     },
+     "Iskoras": {
+      "site_years": 3,
+      "share_of_sum_annual": 0.0634,
+      "D_days": 153.0,
+      "cluster_required_k": 1.2133,
+      "cluster_eff_season_days": 185.642,
+      "cluster_ours_over_obs": 0.7856,
+      "cluster_published_over_obs": 0.9742,
+      "required_k_without": 1.265,
+      "change_in_required_k_pct": 0.27,
+      "ours_over_obs_without": 0.7536,
+      "published_over_obs_without": 0.885,
+      "required_k_without_jackknife_t_ci95": [
+       0.9349,
+       1.7117
+      ],
+      "signflip_p_k0_scores_without": 0.0547
+     },
+     "Scotty Creek Bog": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.1277,
+      "D_days": 153.0,
+      "cluster_required_k": 1.4201,
+      "cluster_eff_season_days": 217.2799,
+      "cluster_ours_over_obs": 0.6713,
+      "cluster_published_over_obs": 0.8318,
+      "required_k_without": 1.2413,
+      "change_in_required_k_pct": -1.6079,
+      "ours_over_obs_without": 0.768,
+      "published_over_obs_without": 0.8992,
+      "required_k_without_jackknife_t_ci95": [
+       0.9046,
+       1.7032
+      ],
+      "signflip_p_k0_scores_without": 0.0703
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "site_years": 7,
+      "share_of_sum_annual": 0.2988,
+      "D_days": 153.0,
+      "cluster_required_k": 1.273,
+      "cluster_eff_season_days": 194.7679,
+      "cluster_ours_over_obs": 0.7488,
+      "cluster_published_over_obs": 0.9418,
+      "required_k_without": 1.2568,
+      "change_in_required_k_pct": -0.3805,
+      "ours_over_obs_without": 0.7585,
+      "published_over_obs_without": 0.8688,
+      "required_k_without_jackknife_t_ci95": [
+       0.8093,
+       1.9517
+      ],
+      "signflip_p_k0_scores_without": 0.0703
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0925,
+      "D_days": 184.0,
+      "cluster_required_k": 2.0041,
+      "cluster_eff_season_days": 368.7503,
+      "cluster_ours_over_obs": 0.4757,
+      "cluster_published_over_obs": 0.4901,
+      "required_k_without": 1.2157,
+      "change_in_required_k_pct": -3.6398,
+      "ours_over_obs_without": 0.7842,
+      "published_over_obs_without": 0.9315,
+      "required_k_without_jackknife_t_ci95": [
+       0.9203,
+       1.6058
+      ],
+      "signflip_p_k0_scores_without": 0.0703
+     }
+    }
+   },
+   "d": {
+    "G": 9,
+    "site_years": 43,
+    "min_attainable_two_sided_signflip_p": 0.0039,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 9,
+     "point": 1.0643,
+     "jackknife_se_log": 0.1219,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.8035,
+      1.4098
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.8496,
+      1.3333
+     ],
+     "cr2_se": 0.126,
+     "satterthwaite_df_equal_variance": 2.3157,
+     "satterthwaite_df_variance_inverse_to_weight": 4.0447,
+     "kish_effective_clusters": 4.979,
+     "cr2_satterthwaite_ci95": [
+      0.5874,
+      1.5413
+     ],
+     "largest_cluster_weight": 0.2988,
+     "mdd_ratio_alpha05_power80_t": 1.4763
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 9,
+     "point": 0.8957,
+     "jackknife_se_log": 0.1219,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.6762,
+      1.1864
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.715,
+      1.122
+     ],
+     "cr2_se": 0.1017,
+     "satterthwaite_df_equal_variance": 2.8752,
+     "satterthwaite_df_variance_inverse_to_weight": 4.7433,
+     "kish_effective_clusters": 5.6515,
+     "cr2_satterthwaite_ci95": [
+      0.5638,
+      1.2275
+     ],
+     "largest_cluster_weight": 0.2988,
+     "mdd_ratio_alpha05_power80_t": 1.4763
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 9,
+     "point": 1.0573,
+     "jackknife_se_log": 0.0977,
+     "t_df": 8,
+     "t_crit": 2.306,
+     "jackknife_t_ci95": [
+      0.8441,
+      1.3244
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.8827,
+      1.2665
+     ],
+     "cr2_se": 0.099,
+     "satterthwaite_df_equal_variance": 2.8752,
+     "satterthwaite_df_variance_inverse_to_weight": 4.7433,
+     "kish_effective_clusters": 5.6515,
+     "cr2_satterthwaite_ci95": [
+      0.7344,
+      1.3802
+     ],
+     "largest_cluster_weight": 0.2988,
+     "mdd_ratio_alpha05_power80_t": 1.3662
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 1.2131,
+     "median_required_k": 1.1849,
+     "t_ci95_geometric_mean_k": [
+      0.9715,
+      1.5146
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 2.5032,
+      "df": 8,
+      "p": 0.0368
+     },
+     "sd_ln_k_cluster": 0.2888,
+     "n_clusters_ours_below_obs": 8,
+     "n_clusters_published_below_obs": 5,
+     "sign_test_p_ours_low": 0.0391
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 0.0391,
+     "H0_k_equals_k0__flux_weighted_scores": 0.3047,
+     "H0_published_unbiased__cluster_log_ratios": 0.4453,
+     "H0_published_unbiased__flux_weighted_scores": 0.6523,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.1641
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.1805,
+     "n_clusters_published_closer": 5,
+     "sign_test_p": 1.0,
+     "mean_abs_log_error_ours": 0.3072,
+     "mean_abs_log_error_published": 0.2352,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.9204,
+     "jackknife_t_ci95_ours_excludes_that_value": false,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.8289
+    },
+    "leave_one_cluster_out": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0317,
+      "D_days": 122.0,
+      "cluster_required_k": 1.3819,
+      "cluster_eff_season_days": 168.5857,
+      "cluster_ours_over_obs": 0.6898,
+      "cluster_published_over_obs": 0.6432,
+      "required_k_without": 1.0564,
+      "change_in_required_k_pct": -0.7461,
+      "ours_over_obs_without": 0.9024,
+      "published_over_obs_without": 1.0709,
+      "required_k_without_jackknife_t_ci95": [
+       0.7881,
+       1.4159
+      ],
+      "signflip_p_k0_scores_without": 0.3438
+     },
+     "Atqasuk": {
+      "site_years": 1,
+      "share_of_sum_annual": 0.0044,
+      "D_days": 122.0,
+      "cluster_required_k": 1.5361,
+      "cluster_eff_season_days": 187.4067,
+      "cluster_ours_over_obs": 0.6206,
+      "cluster_published_over_obs": 0.7715,
+      "required_k_without": 1.0629,
+      "change_in_required_k_pct": -0.1362,
+      "ours_over_obs_without": 0.8969,
+      "published_over_obs_without": 1.0586,
+      "required_k_without_jackknife_t_ci95": [
+       0.7979,
+       1.4159
+      ],
+      "signflip_p_k0_scores_without": 0.3203
+     },
+     "Cherskii reference": {
+      "site_years": 8,
+      "share_of_sum_annual": 0.1527,
+      "D_days": 122.0,
+      "cluster_required_k": 1.2639,
+      "cluster_eff_season_days": 154.1985,
+      "cluster_ours_over_obs": 0.7542,
+      "cluster_published_over_obs": 0.9376,
+      "required_k_without": 1.0349,
+      "change_in_required_k_pct": -2.768,
+      "ours_over_obs_without": 0.9212,
+      "published_over_obs_without": 1.0789,
+      "required_k_without_jackknife_t_ci95": [
+       0.7482,
+       1.4314
+      ],
+      "signflip_p_k0_scores_without": 0.4922
+     },
+     "Churchill Fen 3": {
+      "site_years": 2,
+      "share_of_sum_annual": 0.0501,
+      "D_days": 122.0,
+      "cluster_required_k": 1.1849,
+      "cluster_eff_season_days": 144.558,
+      "cluster_ours_over_obs": 0.8045,
+      "cluster_published_over_obs": 1.0001,
+      "required_k_without": 1.0586,
+      "change_in_required_k_pct": -0.5334,
+      "ours_over_obs_without": 0.9005,
+      "published_over_obs_without": 1.0603,
+      "required_k_without_jackknife_t_ci95": [
+       0.783,
+       1.4313
+      ],
+      "signflip_p_k0_scores_without": 0.3438
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.1787,
+      "D_days": 214.0,
+      "cluster_required_k": 0.7076,
+      "cluster_eff_season_days": 151.4326,
+      "cluster_ours_over_obs": 1.3471,
+      "cluster_published_over_obs": 1.4321,
+      "required_k_without": 1.1954,
+      "change_in_required_k_pct": 12.3152,
+      "ours_over_obs_without": 0.7974,
+      "published_over_obs_without": 0.9758,
+      "required_k_without_jackknife_t_ci95": [
+       0.9785,
+       1.4604
+      ],
+      "signflip_p_k0_scores_without": 0.0078
+     },
+     "Iskoras": {
+      "site_years": 3,
+      "share_of_sum_annual": 0.0634,
+      "D_days": 153.0,
+      "cluster_required_k": 1.0063,
+      "cluster_eff_season_days": 153.9685,
+      "cluster_ours_over_obs": 0.9473,
+      "cluster_published_over_obs": 1.1758,
+      "required_k_without": 1.0685,
+      "change_in_required_k_pct": 0.3919,
+      "ours_over_obs_without": 0.8922,
+      "published_over_obs_without": 1.0493,
+      "required_k_without_jackknife_t_ci95": [
+       0.7813,
+       1.4613
+      ],
+      "signflip_p_k0_scores_without": 0.3203
+     },
+     "Scotty Creek Bog": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.1277,
+      "D_days": 153.0,
+      "cluster_required_k": 1.1814,
+      "cluster_eff_season_days": 180.7604,
+      "cluster_ours_over_obs": 0.8069,
+      "cluster_published_over_obs": 0.9998,
+      "required_k_without": 1.0491,
+      "change_in_required_k_pct": -1.4303,
+      "ours_over_obs_without": 0.9086,
+      "published_over_obs_without": 1.0658,
+      "required_k_without_jackknife_t_ci95": [
+       0.7556,
+       1.4567
+      ],
+      "signflip_p_k0_scores_without": 0.4531
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "site_years": 7,
+      "share_of_sum_annual": 0.2988,
+      "D_days": 153.0,
+      "cluster_required_k": 1.0642,
+      "cluster_eff_season_days": 162.8198,
+      "cluster_ours_over_obs": 0.8958,
+      "cluster_published_over_obs": 1.1268,
+      "required_k_without": 1.0644,
+      "change_in_required_k_pct": 0.0057,
+      "ours_over_obs_without": 0.8956,
+      "published_over_obs_without": 1.0277,
+      "required_k_without_jackknife_t_ci95": [
+       0.6734,
+       1.6824
+      ],
+      "signflip_p_k0_scores_without": 0.4531
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0925,
+      "D_days": 184.0,
+      "cluster_required_k": 1.9985,
+      "cluster_eff_season_days": 367.7198,
+      "cluster_ours_over_obs": 0.477,
+      "cluster_published_over_obs": 0.4915,
+      "required_k_without": 1.0159,
+      "change_in_required_k_pct": -4.5489,
+      "ours_over_obs_without": 0.9383,
+      "published_over_obs_without": 1.115,
+      "required_k_without_jackknife_t_ci95": [
+       0.7719,
+       1.337
+      ],
+      "signflip_p_k0_scores_without": 0.5312
+     }
+    }
+   }
+  },
+  "permafrost_classes": {
+   "b": {
+    "G": 6,
+    "site_years": 29,
+    "min_attainable_two_sided_signflip_p": 0.0312,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 6,
+     "point": 1.4105,
+     "jackknife_se_log": 0.102,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      1.085,
+      1.8335
+     ],
+     "normal_approx_ci95_for_contrast": [
+      1.1751,
+      1.693
+     ],
+     "cr2_se": 0.1247,
+     "satterthwaite_df_equal_variance": 1.4557,
+     "satterthwaite_df_variance_inverse_to_weight": 2.2549,
+     "kish_effective_clusters": 2.9469,
+     "cr2_satterthwaite_ci95": [
+      0.6274,
+      2.1935
+     ],
+     "largest_cluster_weight": 0.5144,
+     "mdd_ratio_alpha05_power80_t": 1.4278
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 6,
+     "point": 0.6758,
+     "jackknife_se_log": 0.102,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      0.5199,
+      0.8786
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.5631,
+      0.8112
+     ],
+     "cr2_se": 0.0583,
+     "satterthwaite_df_equal_variance": 1.621,
+     "satterthwaite_df_variance_inverse_to_weight": 2.4966,
+     "kish_effective_clusters": 3.2818,
+     "cr2_satterthwaite_ci95": [
+      0.3597,
+      0.992
+     ],
+     "largest_cluster_weight": 0.4643,
+     "mdd_ratio_alpha05_power80_t": 1.4278
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 6,
+     "point": 0.8216,
+     "jackknife_se_log": 0.1385,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      0.5755,
+      1.1728
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.6413,
+      1.0526
+     ],
+     "cr2_se": 0.0949,
+     "satterthwaite_df_equal_variance": 1.621,
+     "satterthwaite_df_variance_inverse_to_weight": 2.4966,
+     "kish_effective_clusters": 3.2818,
+     "cr2_satterthwaite_ci95": [
+      0.3066,
+      1.3365
+     ],
+     "largest_cluster_weight": 0.4643,
+     "mdd_ratio_alpha05_power80_t": 1.6214
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 1.5675,
+     "median_required_k": 1.5744,
+     "t_ci95_geometric_mean_k": [
+      1.2589,
+      1.9518
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 5.8315,
+      "df": 5,
+      "p": 0.0021
+     },
+     "sd_ln_k_cluster": 0.2089,
+     "n_clusters_ours_below_obs": 6,
+     "n_clusters_published_below_obs": 6,
+     "sign_test_p_ours_low": 0.0312
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 0.0312,
+     "H0_k_equals_k0__flux_weighted_scores": 0.0312,
+     "H0_published_unbiased__cluster_log_ratios": 0.0312,
+     "H0_published_unbiased__flux_weighted_scores": 0.0312,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.0938
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.2156,
+     "n_clusters_published_closer": 5,
+     "sign_test_p": 0.2188,
+     "mean_abs_log_error_ours": 0.4974,
+     "mean_abs_log_error_published": 0.3574,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.907,
+     "jackknife_t_ci95_ours_excludes_that_value": true,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.0345
+    },
+    "leave_one_cluster_out": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0492,
+      "D_days": 122.0,
+      "cluster_required_k": 1.6454,
+      "cluster_eff_season_days": 200.7352,
+      "cluster_ours_over_obs": 0.5794,
+      "cluster_published_over_obs": 0.5402,
+      "required_k_without": 1.4001,
+      "change_in_required_k_pct": -0.7336,
+      "ours_over_obs_without": 0.6808,
+      "published_over_obs_without": 0.8362,
+      "required_k_without_jackknife_t_ci95": [
+       1.0519,
+       1.8637
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Atqasuk": {
+      "site_years": 1,
+      "share_of_sum_annual": 0.0069,
+      "D_days": 122.0,
+      "cluster_required_k": 1.9373,
+      "cluster_eff_season_days": 236.352,
+      "cluster_ours_over_obs": 0.4921,
+      "cluster_published_over_obs": 0.6117,
+      "required_k_without": 1.4078,
+      "change_in_required_k_pct": -0.1877,
+      "ours_over_obs_without": 0.6771,
+      "published_over_obs_without": 0.823,
+      "required_k_without_jackknife_t_ci95": [
+       1.0677,
+       1.8562
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Cherskii reference": {
+      "site_years": 8,
+      "share_of_sum_annual": 0.2373,
+      "D_days": 122.0,
+      "cluster_required_k": 1.5035,
+      "cluster_eff_season_days": 183.4247,
+      "cluster_ours_over_obs": 0.634,
+      "cluster_published_over_obs": 0.7882,
+      "required_k_without": 1.3838,
+      "change_in_required_k_pct": -1.8885,
+      "ours_over_obs_without": 0.6889,
+      "published_over_obs_without": 0.832,
+      "required_k_without_jackknife_t_ci95": [
+       0.9332,
+       2.0521
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Iskoras": {
+      "site_years": 3,
+      "share_of_sum_annual": 0.0986,
+      "D_days": 153.0,
+      "cluster_required_k": 1.2133,
+      "cluster_eff_season_days": 185.642,
+      "cluster_ours_over_obs": 0.7856,
+      "cluster_published_over_obs": 0.9742,
+      "required_k_without": 1.436,
+      "change_in_required_k_pct": 1.809,
+      "ours_over_obs_without": 0.6638,
+      "published_over_obs_without": 0.8049,
+      "required_k_without_jackknife_t_ci95": [
+       0.9815,
+       2.1009
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "site_years": 7,
+      "share_of_sum_annual": 0.4643,
+      "D_days": 153.0,
+      "cluster_required_k": 1.273,
+      "cluster_eff_season_days": 194.7679,
+      "cluster_ours_over_obs": 0.7488,
+      "cluster_published_over_obs": 0.9418,
+      "required_k_without": 1.5561,
+      "change_in_required_k_pct": 10.325,
+      "ours_over_obs_without": 0.6126,
+      "published_over_obs_without": 0.7174,
+      "required_k_without_jackknife_t_ci95": [
+       1.1942,
+       2.0277
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.1438,
+      "D_days": 184.0,
+      "cluster_required_k": 2.0041,
+      "cluster_eff_season_days": 368.7503,
+      "cluster_ours_over_obs": 0.4757,
+      "cluster_published_over_obs": 0.4901,
+      "required_k_without": 1.3437,
+      "change_in_required_k_pct": -4.7374,
+      "ours_over_obs_without": 0.7095,
+      "published_over_obs_without": 0.8772,
+      "required_k_without_jackknife_t_ci95": [
+       1.1018,
+       1.6386
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     }
+    }
+   },
+   "d": {
+    "G": 6,
+    "site_years": 29,
+    "min_attainable_two_sided_signflip_p": 0.0312,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 6,
+     "point": 1.199,
+     "jackknife_se_log": 0.1229,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      0.8743,
+      1.6444
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.9624,
+      1.4938
+     ],
+     "cr2_se": 0.1287,
+     "satterthwaite_df_equal_variance": 1.4161,
+     "satterthwaite_df_variance_inverse_to_weight": 2.1946,
+     "kish_effective_clusters": 2.8786,
+     "cr2_satterthwaite_ci95": [
+      0.3572,
+      2.0409
+     ],
+     "largest_cluster_weight": 0.5231,
+     "mdd_ratio_alpha05_power80_t": 1.5354
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 6,
+     "point": 0.795,
+     "jackknife_se_log": 0.1229,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      0.5797,
+      1.0903
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.6381,
+      0.9905
+     ],
+     "cr2_se": 0.0832,
+     "satterthwaite_df_equal_variance": 1.621,
+     "satterthwaite_df_variance_inverse_to_weight": 2.4966,
+     "kish_effective_clusters": 3.2818,
+     "cr2_satterthwaite_ci95": [
+      0.3434,
+      1.2466
+     ],
+     "largest_cluster_weight": 0.4643,
+     "mdd_ratio_alpha05_power80_t": 1.5354
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 6,
+     "point": 0.9692,
+     "jackknife_se_log": 0.1571,
+     "t_df": 5,
+     "t_crit": 2.5706,
+     "jackknife_t_ci95": [
+      0.6472,
+      1.4513
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.7317,
+      1.2837
+     ],
+     "cr2_se": 0.1277,
+     "satterthwaite_df_equal_variance": 1.621,
+     "satterthwaite_df_variance_inverse_to_weight": 2.4966,
+     "kish_effective_clusters": 3.2818,
+     "cr2_satterthwaite_ci95": [
+      0.2762,
+      1.6622
+     ],
+     "largest_cluster_weight": 0.4643,
+     "mdd_ratio_alpha05_power80_t": 1.7302
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 1.3382,
+     "median_required_k": 1.3229,
+     "t_ci95_geometric_mean_k": [
+      1.027,
+      1.7435
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 3.2948,
+      "df": 5,
+      "p": 0.0216
+     },
+     "sd_ln_k_cluster": 0.2521,
+     "n_clusters_ours_below_obs": 6,
+     "n_clusters_published_below_obs": 4,
+     "sign_test_p_ours_low": 0.0312
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 0.0312,
+     "H0_k_equals_k0__flux_weighted_scores": 0.0312,
+     "H0_published_unbiased__cluster_log_ratios": 0.25,
+     "H0_published_unbiased__flux_weighted_scores": 0.7188,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.4375
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.219,
+     "n_clusters_published_closer": 3,
+     "sign_test_p": 1.0,
+     "mean_abs_log_error_ours": 0.3392,
+     "mean_abs_log_error_published": 0.2928,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.9057,
+     "jackknife_t_ci95_ours_excludes_that_value": false,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.3373
+    },
+    "leave_one_cluster_out": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.0492,
+      "D_days": 122.0,
+      "cluster_required_k": 1.3819,
+      "cluster_eff_season_days": 168.5857,
+      "cluster_ours_over_obs": 0.6898,
+      "cluster_published_over_obs": 0.6432,
+      "required_k_without": 1.1909,
+      "change_in_required_k_pct": -0.6802,
+      "ours_over_obs_without": 0.8005,
+      "published_over_obs_without": 0.986,
+      "required_k_without_jackknife_t_ci95": [
+       0.8407,
+       1.6869
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Atqasuk": {
+      "site_years": 1,
+      "share_of_sum_annual": 0.0069,
+      "D_days": 122.0,
+      "cluster_required_k": 1.5361,
+      "cluster_eff_season_days": 187.4067,
+      "cluster_ours_over_obs": 0.6206,
+      "cluster_published_over_obs": 0.7715,
+      "required_k_without": 1.1972,
+      "change_in_required_k_pct": -0.1515,
+      "ours_over_obs_without": 0.7962,
+      "published_over_obs_without": 0.9705,
+      "required_k_without_jackknife_t_ci95": [
+       0.857,
+       1.6724
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Cherskii reference": {
+      "site_years": 8,
+      "share_of_sum_annual": 0.2373,
+      "D_days": 122.0,
+      "cluster_required_k": 1.2639,
+      "cluster_eff_season_days": 154.1985,
+      "cluster_ours_over_obs": 0.7542,
+      "cluster_published_over_obs": 0.9376,
+      "required_k_without": 1.1802,
+      "change_in_required_k_pct": -1.5723,
+      "ours_over_obs_without": 0.8077,
+      "published_over_obs_without": 0.979,
+      "required_k_without_jackknife_t_ci95": [
+       0.7129,
+       1.9536
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Iskoras": {
+      "site_years": 3,
+      "share_of_sum_annual": 0.0986,
+      "D_days": 153.0,
+      "cluster_required_k": 1.0063,
+      "cluster_eff_season_days": 153.9685,
+      "cluster_ours_over_obs": 0.9473,
+      "cluster_published_over_obs": 1.1758,
+      "required_k_without": 1.2247,
+      "change_in_required_k_pct": 2.1391,
+      "ours_over_obs_without": 0.7784,
+      "published_over_obs_without": 0.9466,
+      "required_k_without_jackknife_t_ci95": [
+       0.7735,
+       1.939
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "site_years": 7,
+      "share_of_sum_annual": 0.4643,
+      "D_days": 153.0,
+      "cluster_required_k": 1.0642,
+      "cluster_eff_season_days": 162.8198,
+      "cluster_ours_over_obs": 0.8958,
+      "cluster_published_over_obs": 1.1268,
+      "required_k_without": 1.3469,
+      "change_in_required_k_pct": 12.3357,
+      "ours_over_obs_without": 0.7077,
+      "published_over_obs_without": 0.8326,
+      "required_k_without_jackknife_t_ci95": [
+       0.9327,
+       1.9451
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "site_years": 5,
+      "share_of_sum_annual": 0.1438,
+      "D_days": 184.0,
+      "cluster_required_k": 1.9985,
+      "cluster_eff_season_days": 367.7198,
+      "cluster_ours_over_obs": 0.477,
+      "cluster_published_over_obs": 0.4915,
+      "required_k_without": 1.1236,
+      "change_in_required_k_pct": -6.2935,
+      "ours_over_obs_without": 0.8484,
+      "published_over_obs_without": 1.0494,
+      "required_k_without_jackknife_t_ci95": [
+       0.918,
+       1.3751
+      ],
+      "signflip_p_k0_scores_without": 0.0625
+     }
+    }
+   }
+  },
+  "nonpermafrost_classes": {
+   "b": {
+    "G": 3,
+    "site_years": 14,
+    "min_attainable_two_sided_signflip_p": 0.25,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 3,
+     "point": 1.0596,
+     "jackknife_se_log": 0.2635,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.3411,
+      3.2919
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.6951,
+      1.6153
+     ],
+     "cr2_se": 0.2552,
+     "satterthwaite_df_equal_variance": 1.1434,
+     "satterthwaite_df_variance_inverse_to_weight": 1.3959,
+     "kish_effective_clusters": 2.0863,
+     "cr2_satterthwaite_ci95": [
+      -1.3635,
+      3.4827
+     ],
+     "largest_cluster_weight": 0.6304,
+     "mdd_ratio_alpha05_power80_t": 4.1083
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 3,
+     "point": 0.8996,
+     "jackknife_se_log": 0.2635,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.2896,
+      2.795
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.5902,
+      1.3714
+     ],
+     "cr2_se": 0.1971,
+     "satterthwaite_df_equal_variance": 1.2684,
+     "satterthwaite_df_variance_inverse_to_weight": 1.5792,
+     "kish_effective_clusters": 2.504,
+     "cr2_satterthwaite_ci95": [
+      -0.6427,
+      2.442
+     ],
+     "largest_cluster_weight": 0.5013,
+     "mdd_ratio_alpha05_power80_t": 4.1083
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 3,
+     "point": 1.0153,
+     "jackknife_se_log": 0.1833,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.4614,
+      2.2339
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.7572,
+      1.3614
+     ],
+     "cr2_se": 0.1593,
+     "satterthwaite_df_equal_variance": 1.2684,
+     "satterthwaite_df_variance_inverse_to_weight": 1.5792,
+     "kish_effective_clusters": 2.504,
+     "cr2_satterthwaite_ci95": [
+      -0.2307,
+      2.2613
+     ],
+     "largest_cluster_weight": 0.5013,
+     "mdd_ratio_alpha05_power80_t": 2.6724
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 1.203,
+     "median_required_k": 1.4201,
+     "t_ci95_geometric_mean_k": [
+      0.5589,
+      2.5892
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 1.3058,
+      "df": 2,
+      "p": 0.3216
+     },
+     "sd_ln_k_cluster": 0.3086,
+     "n_clusters_ours_below_obs": 2,
+     "n_clusters_published_below_obs": 2,
+     "sign_test_p_ours_low": 1.0
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 0.5,
+     "H0_k_equals_k0__flux_weighted_scores": 0.75,
+     "H0_published_unbiased__cluster_log_ratios": 0.75,
+     "H0_published_unbiased__flux_weighted_scores": 1.0,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.5
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.1286,
+     "n_clusters_published_closer": 2,
+     "sign_test_p": 1.0,
+     "mean_abs_log_error_ours": 0.3149,
+     "mean_abs_log_error_published": 0.1913,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.9413,
+     "jackknife_t_ci95_ours_excludes_that_value": false,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.8793
+    },
+    "leave_one_cluster_out": {
+     "Churchill Fen 3": {
+      "site_years": 2,
+      "share_of_sum_annual": 0.1405,
+      "D_days": 122.0,
+      "cluster_required_k": 1.4548,
+      "cluster_eff_season_days": 177.4853,
+      "cluster_ours_over_obs": 0.6553,
+      "cluster_published_over_obs": 0.8146,
+      "required_k_without": 1.0146,
+      "change_in_required_k_pct": -4.2502,
+      "ours_over_obs_without": 0.9396,
+      "published_over_obs_without": 1.0481
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.5013,
+      "D_days": 214.0,
+      "cluster_required_k": 0.8426,
+      "cluster_eff_season_days": 180.3144,
+      "cluster_ours_over_obs": 1.1314,
+      "cluster_published_over_obs": 1.2027,
+      "required_k_without": 1.4297,
+      "change_in_required_k_pct": 34.9307,
+      "ours_over_obs_without": 0.6667,
+      "published_over_obs_without": 0.8269
+     },
+     "Scotty Creek Bog": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.3583,
+      "D_days": 153.0,
+      "cluster_required_k": 1.4201,
+      "cluster_eff_season_days": 217.2799,
+      "cluster_ours_over_obs": 0.6713,
+      "cluster_published_over_obs": 0.8318,
+      "required_k_without": 0.9281,
+      "change_in_required_k_pct": -12.4135,
+      "ours_over_obs_without": 1.0272,
+      "published_over_obs_without": 1.1178
+     }
+    }
+   },
+   "d": {
+    "G": 3,
+    "site_years": 14,
+    "min_attainable_two_sided_signflip_p": 0.25,
+    "required_k": {
+     "what": "sum(annual) / sum(window mean x D)",
+     "G": 3,
+     "point": 0.8848,
+     "jackknife_se_log": 0.2559,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.2942,
+      2.6613
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.5875,
+      1.3327
+     ],
+     "cr2_se": 0.2069,
+     "satterthwaite_df_equal_variance": 1.1502,
+     "satterthwaite_df_variance_inverse_to_weight": 1.4058,
+     "kish_effective_clusters": 2.1014,
+     "cr2_satterthwaite_ci95": [
+      -1.0568,
+      2.8264
+     ],
+     "largest_cluster_weight": 0.6268,
+     "mdd_ratio_alpha05_power80_t": 3.9458
+    },
+    "ours_over_obs": {
+     "what": "ours: k0 x sum(window mean x D) / sum(annual)",
+     "G": 3,
+     "point": 1.0774,
+     "jackknife_se_log": 0.2559,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.3582,
+      3.2405
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.7153,
+      1.6227
+     ],
+     "cr2_se": 0.2302,
+     "satterthwaite_df_equal_variance": 1.2684,
+     "satterthwaite_df_variance_inverse_to_weight": 1.5792,
+     "kish_effective_clusters": 2.504,
+     "cr2_satterthwaite_ci95": [
+      -0.7241,
+      2.8788
+     ],
+     "largest_cluster_weight": 0.5013,
+     "mdd_ratio_alpha05_power80_t": 3.9458
+    },
+    "published_over_obs": {
+     "what": "published term: sum(pred) / sum(annual)",
+     "G": 3,
+     "point": 1.2166,
+     "jackknife_se_log": 0.1761,
+     "t_df": 2,
+     "t_crit": 4.3027,
+     "jackknife_t_ci95": [
+      0.5702,
+      2.5955
+     ],
+     "normal_approx_ci95_for_contrast": [
+      0.9178,
+      1.6126
+     ],
+     "cr2_se": 0.1841,
+     "satterthwaite_df_equal_variance": 1.2684,
+     "satterthwaite_df_variance_inverse_to_weight": 1.5792,
+     "kish_effective_clusters": 2.504,
+     "cr2_satterthwaite_ci95": [
+      -0.2237,
+      2.6568
+     ],
+     "largest_cluster_weight": 0.5013,
+     "mdd_ratio_alpha05_power80_t": 2.5716
+    },
+    "cluster_equal": {
+     "geometric_mean_required_k": 0.9969,
+     "median_required_k": 1.1814,
+     "t_ci95_geometric_mean_k": [
+      0.4769,
+      2.0836
+     ],
+     "t_test_ln_k_vs_ln_k0": {
+      "t": 0.261,
+      "df": 2,
+      "p": 0.8185
+     },
+     "sd_ln_k_cluster": 0.2968,
+     "n_clusters_ours_below_obs": 2,
+     "n_clusters_published_below_obs": 1,
+     "sign_test_p_ours_low": 1.0
+    },
+    "exact_signflip_p": {
+     "H0_k_equals_k0__cluster_log_ratios": 1.0,
+     "H0_k_equals_k0__flux_weighted_scores": 1.0,
+     "H0_published_unbiased__cluster_log_ratios": 0.75,
+     "H0_published_unbiased__flux_weighted_scores": 0.75,
+     "H0_equal_abs_log_error__paired_cluster_log_errors": 0.5
+    },
+    "which_term_closer": {
+     "published_over_ours_pooled": 1.1292,
+     "n_clusters_published_closer": 2,
+     "sign_test_p": 1.0,
+     "mean_abs_log_error_ours": 0.2434,
+     "mean_abs_log_error_published": 0.1198,
+     "pooled_event_published_closer_is_ours_ratio_below": 0.9411,
+     "jackknife_t_ci95_ours_excludes_that_value": false,
+     "t_p_two_sided_H0_ours_equals_that_value": 0.6499
+    },
+    "leave_one_cluster_out": {
+     "Churchill Fen 3": {
+      "site_years": 2,
+      "share_of_sum_annual": 0.1405,
+      "D_days": 122.0,
+      "cluster_required_k": 1.1849,
+      "cluster_eff_season_days": 144.558,
+      "cluster_ours_over_obs": 0.8045,
+      "cluster_published_over_obs": 1.0001,
+      "required_k_without": 0.8497,
+      "change_in_required_k_pct": -3.9738,
+      "ours_over_obs_without": 1.1219,
+      "published_over_obs_without": 1.2519
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.5013,
+      "D_days": 214.0,
+      "cluster_required_k": 0.7076,
+      "cluster_eff_season_days": 151.4326,
+      "cluster_ours_over_obs": 1.3471,
+      "cluster_published_over_obs": 1.4321,
+      "required_k_without": 1.1824,
+      "change_in_required_k_pct": 33.6339,
+      "ours_over_obs_without": 0.8062,
+      "published_over_obs_without": 0.9999
+     },
+     "Scotty Creek Bog": {
+      "site_years": 6,
+      "share_of_sum_annual": 0.3583,
+      "D_days": 153.0,
+      "cluster_required_k": 1.1814,
+      "cluster_eff_season_days": 180.7604,
+      "cluster_ours_over_obs": 0.8069,
+      "cluster_published_over_obs": 0.9998,
+      "required_k_without": 0.776,
+      "change_in_required_k_pct": -12.2934,
+      "ours_over_obs_without": 1.2284,
+      "published_over_obs_without": 1.3376
+     }
+    }
+   }
+  }
+ },
+ "a_budget_consequence": {
+  "reproduced_e19_point_total_Tg": 28.4192,
+  "permafrost_class_share_of_budget": 0.164,
+  "permafrost_class_share_of_tower_site_years": 0.6744,
+  "permafrost_class_share_of_tower_sum_annual": 0.6436,
+  "b": {
+   "one_factor": {
+    "total_Tg": 37.6108,
+    "jackknife_t_ci95_Tg": [
+     28.6509,
+     49.3728
+    ]
+   },
+   "class_group_factors": {
+    "total_Tg": 33.3044,
+    "k_permafrost_classes": 1.4105,
+    "k_nonpermafrost_classes": 1.0596,
+    "jackknife_t8_ci95_Tg": [
+     18.6764,
+     59.3897
+    ],
+    "note": "non-permafrost factor rests on 3 clusters; the interval is wide for that reason"
+   }
+  },
+  "d": {
+   "one_factor": {
+    "total_Tg": 31.7301,
+    "jackknife_t_ci95_Tg": [
+     23.9538,
+     42.0309
+    ]
+   },
+   "class_group_factors": {
+    "total_Tg": 27.9145,
+    "k_permafrost_classes": 1.199,
+    "k_nonpermafrost_classes": 0.8848,
+    "jackknife_t8_ci95_Tg": [
+     15.9399,
+     48.8847
+    ],
+    "note": "non-permafrost factor rests on 3 clusters; the interval is wide for that reason"
+   }
+  }
+ },
+ "b_tair_audit": {
+  "rule": "anomaly = tower monthly tair minus WorldClim 1970-2000 normal at the tower pixel. Flags: unit (|T| > 60 or mean > 100); phase (best circular lag of the normal in -3..3 months is not 0, rms about the mean offset > 3 C at lag 0 and < 0.6 of it at the best lag); amplitude (annual range < 0.6 or > 1.5 of the normal's); warm_season_implausible (May-Oct: any |anomaly| > 6 C or mean |anomaly| > 4 C); monthly_anomaly_gt12C. Thresholds allow for the 1-3 C warming since the normal period.",
+  "n_site_years": 43,
+  "n_tair_complete": 36,
+  "n_tair_absent": 2,
+  "n_tair_partial": 5,
+  "n_site_years_flagged": 10,
+  "n_hard": 9,
+  "n_soft": 1,
+  "hard_flag_towers": [
+   "ARM-NSA-Barrow_US-A10_tower",
+   "Barrow-CMDL_US-Brw_tower",
+   "Scotty Creek Bog_CA-SCB_tower"
+  ],
+  "severity_rule": "hard = phase shift, unit error, a monthly anomaly above 12 C, or a mean annual anomaly above 6 C; soft = warm-season rule only (can be a real warm month)",
+  "flagged": [
+   "ARM-NSA-Barrow_US-A10_tower 2017: warm_season_implausible,monthly_anomaly_gt12C",
+   "Barrow-CMDL_US-Brw_tower 2016: warm_season_implausible,monthly_anomaly_gt12C",
+   "Barrow-CMDL_US-Brw_tower 2017: warm_season_implausible,monthly_anomaly_gt12C",
+   "Cherskii reference_RU-Ch2_tower 2016: warm_season_implausible",
+   "Scotty Creek Bog_CA-SCB_tower 2016: incomplete,warm_season_implausible,monthly_anomaly_gt12C",
+   "Scotty Creek Bog_CA-SCB_tower 2017: phase,warm_season_implausible,monthly_anomaly_gt12C",
+   "Scotty Creek Bog_CA-SCB_tower 2018: phase,warm_season_implausible,monthly_anomaly_gt12C",
+   "Scotty Creek Bog_CA-SCB_tower 2019: phase,warm_season_implausible,monthly_anomaly_gt12C",
+   "Scotty Creek Bog_CA-SCB_tower 2020: incomplete,warm_season_implausible,monthly_anomaly_gt12C",
+   "Scotty Creek Bog_CA-SCB_tower 2021: incomplete,warm_season_implausible,monthly_anomaly_gt12C"
+  ],
+  "flag_counts": {
+   "warm_season_implausible": 10,
+   "monthly_anomaly_gt12C": 9,
+   "incomplete": 7,
+   "phase": 3
+  },
+  "flagged_share_of_tair_complete_sum_annual": 0.1058,
+  "complete_site_years_with_D_tair_ne_worldclim": 24,
+  "median_D_tair_minus_worldclim_days": 31.0,
+  "unflagged_complete": {
+   "n": 29,
+   "median_mean_anomaly_C": 2.0903,
+   "n_D_changed": 19,
+   "n_D_changed_by_month_within_1.5C_of_zero": 18
+  },
+  "D_tair_range_within_cluster_days": {
+   "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": [
+    92.0,
+    214.0,
+    4
+   ],
+   "Cherskii reference": [
+    122.0,
+    153.0,
+    8
+   ],
+   "Churchill Fen 3": [
+    184.0,
+    184.0,
+    2
+   ],
+   "Halmyran+Halsingfors mire+Stortjarn": [
+    214.0,
+    214.0,
+    6
+   ],
+   "Iskoras": [
+    184.0,
+    184.0,
+    3
+   ],
+   "Scotty Creek Bog": [
+    153.0,
+    183.0,
+    3
+   ],
+   "Stordalen Fen+Stordalen Palsa Bog": [
+    184.0,
+    214.0,
+    7
+   ],
+   "YKD (burned)+YKD (unburned)": [
+    153.0,
+    184.0,
+    3
+   ]
+  },
+  "site_years": [
+   {
+    "site_reference": "ARM-NSA-Barrow_US-A10_tower",
+    "year": 2017,
+    "cluster": "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL",
+    "lat": 71.32,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 14.19,
+    "max_abs_anomaly_C": 23.52,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 13.38,
+    "may_oct_max_abs_anomaly_C": 19.69,
+    "amplitude_ratio_tair_over_wc": 1.04,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 4.61,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 4.61,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 92.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": [
+     -6.2,
+     -17.5,
+     -18.3,
+     -6.3,
+     6.6,
+     13.8,
+     16.3,
+     16.6,
+     14.9,
+     10.2,
+     4.5,
+     -7.1
+    ],
+    "worldclim_monthly_C": [
+     -25.9,
+     -27.4,
+     -25.9,
+     -18.3,
+     -6.3,
+     2.6,
+     6.0,
+     4.9,
+     0.4,
+     -9.5,
+     -19.0,
+     -24.4
+    ],
+    "tflags": [
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Atqasuk_US-Atq_tower",
+    "year": 2018,
+    "cluster": "Atqasuk",
+    "lat": 70.47,
+    "n_tair_months": 0,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": null,
+    "max_abs_anomaly_C": null,
+    "month_of_max_abs_anomaly": null,
+    "may_oct_mean_anomaly_C": null,
+    "may_oct_max_abs_anomaly_C": null,
+    "amplitude_ratio_tair_over_wc": null,
+    "warmest_month_tair": null,
+    "warmest_month_wc": null,
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [
+     "incomplete"
+    ],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Barrow-BES_US-Bes_tower",
+    "year": 2018,
+    "cluster": "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL",
+    "lat": 71.28,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.91,
+    "max_abs_anomaly_C": 11.52,
+    "month_of_max_abs_anomaly": "Feb",
+    "may_oct_mean_anomaly_C": 0.2,
+    "may_oct_max_abs_anomaly_C": 5.53,
+    "amplitude_ratio_tair_over_wc": 0.89,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.99,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.99,
+    "D_tair": 92.0,
+    "D_tair_minus_worldclim": -30.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Jun",
+     "Sep"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Barrow-CMDL_US-Brw_tower",
+    "year": 2016,
+    "cluster": "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL",
+    "lat": 71.32,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 10.01,
+    "max_abs_anomaly_C": 16.43,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 7.57,
+    "may_oct_max_abs_anomaly_C": 14.37,
+    "amplitude_ratio_tair_over_wc": 0.92,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 4.38,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 4.38,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 62.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": [
+     -10.6,
+     -17.2,
+     -20.4,
+     -6.7,
+     2.6,
+     7.9,
+     10.5,
+     9.5,
+     8.1,
+     4.9,
+     -2.6,
+     -8.9
+    ],
+    "worldclim_monthly_C": [
+     -25.9,
+     -27.4,
+     -25.9,
+     -18.3,
+     -6.3,
+     2.6,
+     6.0,
+     4.9,
+     0.4,
+     -9.5,
+     -19.0,
+     -24.4
+    ],
+    "tflags": [
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Barrow-CMDL_US-Brw_tower",
+    "year": 2017,
+    "cluster": "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL",
+    "lat": 71.32,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 9.33,
+    "max_abs_anomaly_C": 19.41,
+    "month_of_max_abs_anomaly": "Jan",
+    "may_oct_mean_anomaly_C": 6.95,
+    "may_oct_max_abs_anomaly_C": 13.58,
+    "amplitude_ratio_tair_over_wc": 0.88,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 4.53,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 4.53,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 62.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May"
+    ],
+    "tair_monthly_C": [
+     -6.5,
+     -18.0,
+     -18.6,
+     -10.8,
+     0.5,
+     5.2,
+     10.5,
+     10.8,
+     8.7,
+     4.1,
+     -5.3,
+     -11.5
+    ],
+    "worldclim_monthly_C": [
+     -25.9,
+     -27.4,
+     -25.9,
+     -18.3,
+     -6.3,
+     2.6,
+     6.0,
+     4.9,
+     0.4,
+     -9.5,
+     -19.0,
+     -24.4
+    ],
+    "tflags": [
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Barrow-CMDL_US-Brw_tower",
+    "year": 2021,
+    "cluster": "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL",
+    "lat": 71.32,
+    "n_tair_months": 0,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": null,
+    "max_abs_anomaly_C": null,
+    "month_of_max_abs_anomaly": null,
+    "may_oct_mean_anomaly_C": null,
+    "may_oct_max_abs_anomaly_C": null,
+    "amplitude_ratio_tair_over_wc": null,
+    "warmest_month_tair": null,
+    "warmest_month_wc": null,
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [
+     "incomplete"
+    ],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2014,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.16,
+    "max_abs_anomaly_C": 6.18,
+    "month_of_max_abs_anomaly": "Feb",
+    "may_oct_mean_anomaly_C": 1.63,
+    "may_oct_max_abs_anomaly_C": 5.35,
+    "amplitude_ratio_tair_over_wc": 1.0,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.43,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.43,
+    "D_tair": 122.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2015,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 0.88,
+    "max_abs_anomaly_C": 6.05,
+    "month_of_max_abs_anomaly": "Jan",
+    "may_oct_mean_anomaly_C": 0.35,
+    "may_oct_max_abs_anomaly_C": 2.17,
+    "amplitude_ratio_tair_over_wc": 1.05,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.11,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.11,
+    "D_tair": 122.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2016,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.97,
+    "max_abs_anomaly_C": 8.93,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": 2.74,
+    "may_oct_max_abs_anomaly_C": 7.53,
+    "amplitude_ratio_tair_over_wc": 0.98,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.06,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.06,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": [
+     -30.9,
+     -32.6,
+     -23.5,
+     -14.1,
+     1.9,
+     12.7,
+     11.9,
+     12.2,
+     4.4,
+     -3.0,
+     -18.2,
+     -23.2
+    ],
+    "worldclim_monthly_C": [
+     -33.4,
+     -31.4,
+     -25.6,
+     -14.4,
+     -0.4,
+     10.1,
+     13.0,
+     9.0,
+     2.4,
+     -10.5,
+     -24.7,
+     -32.2
+    ],
+    "tflags": [
+     "warm_season_implausible"
+    ],
+    "severity": "soft"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2017,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 3.09,
+    "max_abs_anomaly_C": 8.65,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.75,
+    "may_oct_max_abs_anomaly_C": 2.06,
+    "amplitude_ratio_tair_over_wc": 0.93,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.27,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.27,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2018,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 1.18,
+    "max_abs_anomaly_C": 8.31,
+    "month_of_max_abs_anomaly": "Feb",
+    "may_oct_mean_anomaly_C": 0.17,
+    "may_oct_max_abs_anomaly_C": 4.43,
+    "amplitude_ratio_tair_over_wc": 1.0,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.64,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.64,
+    "D_tair": 122.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2019,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.09,
+    "max_abs_anomaly_C": 7.09,
+    "month_of_max_abs_anomaly": "Apr",
+    "may_oct_mean_anomaly_C": 1.29,
+    "may_oct_max_abs_anomaly_C": 4.24,
+    "amplitude_ratio_tair_over_wc": 1.04,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.66,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.66,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2020,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.89,
+    "max_abs_anomaly_C": 10.22,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 2.5,
+    "may_oct_max_abs_anomaly_C": 5.15,
+    "amplitude_ratio_tair_over_wc": 0.99,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.06,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.06,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Cherskii reference_RU-Ch2_tower",
+    "year": 2021,
+    "cluster": "Cherskii reference",
+    "lat": 68.62,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 0.7,
+    "max_abs_anomaly_C": 3.98,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 0.08,
+    "may_oct_max_abs_anomaly_C": 3.05,
+    "amplitude_ratio_tair_over_wc": 1.0,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.2,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.2,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Sep"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Churchill Fen 3_CA-CF3_tower",
+    "year": 2023,
+    "cluster": "Churchill Fen 3",
+    "lat": 58.67,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 2.66,
+    "max_abs_anomaly_C": 11.7,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": 2.73,
+    "may_oct_max_abs_anomaly_C": 5.35,
+    "amplitude_ratio_tair_over_wc": 1.03,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 4.0,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 4.0,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 62.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Churchill Fen 3_CA-CF3_tower",
+    "year": 2024,
+    "cluster": "Churchill Fen 3",
+    "lat": 58.67,
+    "n_tair_months": 12,
+    "D_worldclim": 122.0,
+    "mean_anomaly_C": 3.12,
+    "max_abs_anomaly_C": 7.88,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 1.8,
+    "may_oct_max_abs_anomaly_C": 5.19,
+    "amplitude_ratio_tair_over_wc": 0.94,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.57,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.57,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 62.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Halmyran_SE-Hmr_tower",
+    "year": 2021,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.16,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 0.41,
+    "max_abs_anomaly_C": 2.85,
+    "month_of_max_abs_anomaly": "Jul",
+    "may_oct_mean_anomaly_C": 0.51,
+    "may_oct_max_abs_anomaly_C": 2.85,
+    "amplitude_ratio_tair_over_wc": 1.17,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.41,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.41,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Halmyran_SE-Hmr_tower",
+    "year": 2022,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.16,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 1.44,
+    "max_abs_anomaly_C": 4.39,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.71,
+    "may_oct_max_abs_anomaly_C": 1.8,
+    "amplitude_ratio_tair_over_wc": 0.9,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.53,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.53,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Mar",
+     "Apr",
+     "Nov"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Halsingfors mire_SE-HfM_tower",
+    "year": 2021,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.16,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 0.1,
+    "max_abs_anomaly_C": 2.33,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.11,
+    "may_oct_max_abs_anomaly_C": 2.31,
+    "amplitude_ratio_tair_over_wc": 1.15,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.28,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.28,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Halsingfors mire_SE-HfM_tower",
+    "year": 2022,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.16,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 1.24,
+    "max_abs_anomaly_C": 3.99,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.56,
+    "may_oct_max_abs_anomaly_C": 1.64,
+    "amplitude_ratio_tair_over_wc": 0.9,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.49,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.49,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Mar",
+     "Apr",
+     "Nov"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Iskoras_NO-Isk-fen_tower",
+    "year": 2020,
+    "cluster": "Iskoras",
+    "lat": 69.57,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.34,
+    "max_abs_anomaly_C": 7.39,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 0.22,
+    "may_oct_max_abs_anomaly_C": 2.09,
+    "amplitude_ratio_tair_over_wc": 0.79,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.91,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.91,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Iskoras_NO-Isk-palsa_tower",
+    "year": 2020,
+    "cluster": "Iskoras",
+    "lat": 69.57,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.34,
+    "max_abs_anomaly_C": 7.39,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 0.22,
+    "may_oct_max_abs_anomaly_C": 2.09,
+    "amplitude_ratio_tair_over_wc": 0.79,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.91,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.91,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Iskoras_NO-Isk_tower",
+    "year": 2020,
+    "cluster": "Iskoras",
+    "lat": 69.57,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.34,
+    "max_abs_anomaly_C": 7.39,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 0.22,
+    "may_oct_max_abs_anomaly_C": 2.09,
+    "amplitude_ratio_tair_over_wc": 0.79,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.91,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.91,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2016,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 9,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 4.61,
+    "max_abs_anomaly_C": 21.69,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -0.56,
+    "may_oct_max_abs_anomaly_C": 13.64,
+    "amplitude_ratio_tair_over_wc": 0.94,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": [
+     -19.4,
+     null,
+     null,
+     null,
+     -5.1,
+     2.2,
+     13.5,
+     17.5,
+     15.7,
+     12.8,
+     7.6,
+     -1.3
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "incomplete",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2017,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 1.84,
+    "max_abs_anomaly_C": 21.71,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -1.02,
+    "may_oct_max_abs_anomaly_C": 16.05,
+    "amplitude_ratio_tair_over_wc": 0.93,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 13.02,
+    "best_lag_months": 2.0,
+    "rms_about_mean_best_lag_C": 2.0,
+    "D_tair": 183.0,
+    "D_tair_minus_worldclim": 30.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Jun"
+    ],
+    "tair_monthly_C": [
+     -10.6,
+     -18.6,
+     -18.7,
+     -16.7,
+     -7.9,
+     0.3,
+     10.8,
+     18.0,
+     17.7,
+     14.9,
+     7.6,
+     -3.7
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "phase",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2018,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 1.86,
+    "max_abs_anomaly_C": 24.32,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -2.35,
+    "may_oct_max_abs_anomaly_C": 22.12,
+    "amplitude_ratio_tair_over_wc": 0.99,
+    "warmest_month_tair": "Sep",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 14.52,
+    "best_lag_months": 2.0,
+    "rms_about_mean_best_lag_C": 2.94,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Dec"
+    ],
+    "tair_monthly_C": [
+     -11.1,
+     -21.7,
+     -13.0,
+     -15.9,
+     -14.0,
+     -1.6,
+     11.8,
+     15.2,
+     17.4,
+     17.2,
+     10.2,
+     -0.8
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "phase",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2019,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 0.35,
+    "max_abs_anomaly_C": 19.95,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": -2.42,
+    "may_oct_max_abs_anomaly_C": 19.58,
+    "amplitude_ratio_tair_over_wc": 1.11,
+    "warmest_month_tair": "Sep",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 13.38,
+    "best_lag_months": 2.0,
+    "rms_about_mean_best_lag_C": 3.35,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Dec"
+    ],
+    "tair_monthly_C": [
+     -16.9,
+     -12.6,
+     -25.3,
+     -16.6,
+     -11.5,
+     -1.7,
+     11.7,
+     14.8,
+     18.2,
+     13.9,
+     2.3,
+     -1.1
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "phase",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2020,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 11,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": -0.32,
+    "max_abs_anomaly_C": 25.35,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -1.39,
+    "may_oct_max_abs_anomaly_C": 13.26,
+    "amplitude_ratio_tair_over_wc": 1.01,
+    "warmest_month_tair": "Sep",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": [
+     -16.9,
+     -13.9,
+     -23.0,
+     -20.5,
+     -1.3,
+     1.1,
+     10.2,
+     13.7,
+     16.7,
+     11.1,
+     11.2,
+     null
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "incomplete",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Scotty Creek Bog_CA-SCB_tower",
+    "year": 2021,
+    "cluster": "Scotty Creek Bog",
+    "lat": 61.31,
+    "n_tair_months": 11,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": -2.63,
+    "max_abs_anomaly_C": 23.01,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -3.76,
+    "may_oct_max_abs_anomaly_C": 22.68,
+    "amplitude_ratio_tair_over_wc": 1.36,
+    "warmest_month_tair": "Sep",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": [
+     null,
+     -36.1,
+     -22.1,
+     -18.7,
+     -14.6,
+     -0.9,
+     7.4,
+     14.6,
+     17.3,
+     13.7,
+     8.9,
+     -4.4
+    ],
+    "worldclim_monthly_C": [
+     -22.9,
+     -18.1,
+     -12.3,
+     -0.5,
+     8.1,
+     14.4,
+     16.4,
+     13.9,
+     7.9,
+     -0.8,
+     -14.1,
+     -21.0
+    ],
+    "tflags": [
+     "incomplete",
+     "warm_season_implausible",
+     "monthly_anomaly_gt12C"
+    ],
+    "severity": "hard"
+   },
+   {
+    "site_reference": "Stordalen Fen_SE-St1_tower",
+    "year": 2013,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.35,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.15,
+    "max_abs_anomaly_C": 4.49,
+    "month_of_max_abs_anomaly": "May",
+    "may_oct_mean_anomaly_C": 2.78,
+    "may_oct_max_abs_anomaly_C": 4.49,
+    "amplitude_ratio_tair_over_wc": 1.0,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.93,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.93,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Fen_SE-St1_tower",
+    "year": 2014,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.35,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.39,
+    "max_abs_anomaly_C": 6.62,
+    "month_of_max_abs_anomaly": "Feb",
+    "may_oct_mean_anomaly_C": 2.28,
+    "may_oct_max_abs_anomaly_C": 5.46,
+    "amplitude_ratio_tair_over_wc": 1.39,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.46,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.46,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Fen_SE-St1_tower",
+    "year": 2016,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.35,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.6,
+    "max_abs_anomaly_C": 8.17,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": 2.11,
+    "may_oct_max_abs_anomaly_C": 4.18,
+    "amplitude_ratio_tair_over_wc": 1.13,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.34,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.34,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Fen_SE-St1_tower",
+    "year": 2017,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.35,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 1.54,
+    "max_abs_anomaly_C": 5.66,
+    "month_of_max_abs_anomaly": "Jan",
+    "may_oct_mean_anomaly_C": 1.0,
+    "may_oct_max_abs_anomaly_C": 2.83,
+    "amplitude_ratio_tair_over_wc": 0.93,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.83,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.83,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "May",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Fen_SE-St1_tower",
+    "year": 2018,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.35,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 1.95,
+    "max_abs_anomaly_C": 8.25,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": 2.29,
+    "may_oct_max_abs_anomaly_C": 3.84,
+    "amplitude_ratio_tair_over_wc": 1.31,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.28,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.28,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 61.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Oct",
+     "Nov"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Palsa Bog_SE-Sto_tower",
+    "year": 2015,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.36,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.88,
+    "max_abs_anomaly_C": 7.14,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": 1.63,
+    "may_oct_max_abs_anomaly_C": 3.99,
+    "amplitude_ratio_tair_over_wc": 0.97,
+    "warmest_month_tair": "Aug",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.27,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.27,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stordalen Palsa Bog_SE-Sto_tower",
+    "year": 2016,
+    "cluster": "Stordalen Fen+Stordalen Palsa Bog",
+    "lat": 68.36,
+    "n_tair_months": 12,
+    "D_worldclim": 153.0,
+    "mean_anomaly_C": 2.45,
+    "max_abs_anomaly_C": 6.31,
+    "month_of_max_abs_anomaly": "Dec",
+    "may_oct_mean_anomaly_C": 2.13,
+    "may_oct_max_abs_anomaly_C": 4.18,
+    "amplitude_ratio_tair_over_wc": 1.13,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.02,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.02,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stortjarn_SE-Srj_tower",
+    "year": 2021,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.17,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 0.56,
+    "max_abs_anomaly_C": 2.81,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.64,
+    "may_oct_max_abs_anomaly_C": 2.81,
+    "amplitude_ratio_tair_over_wc": 1.16,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.38,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.38,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "Stortjarn_SE-Srj_tower",
+    "year": 2022,
+    "cluster": "Halmyran+Halsingfors mire+Stortjarn",
+    "lat": 64.17,
+    "n_tair_months": 12,
+    "D_worldclim": 214.0,
+    "mean_anomaly_C": 1.69,
+    "max_abs_anomaly_C": 4.32,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.93,
+    "may_oct_max_abs_anomaly_C": 2.13,
+    "amplitude_ratio_tair_over_wc": 0.88,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 1.58,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 1.58,
+    "D_tair": 214.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Mar",
+     "Apr",
+     "Nov"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "YKD (burned)_US-YK1_tower",
+    "year": 2021,
+    "cluster": "YKD (burned)+YKD (unburned)",
+    "lat": 61.27,
+    "n_tair_months": 6,
+    "D_worldclim": 184.0,
+    "mean_anomaly_C": -0.76,
+    "max_abs_anomaly_C": 9.22,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -0.48,
+    "may_oct_max_abs_anomaly_C": 0.48,
+    "amplitude_ratio_tair_over_wc": 0.58,
+    "warmest_month_tair": "Oct",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [
+     "incomplete"
+    ],
+    "severity": "none"
+   },
+   {
+    "site_reference": "YKD (burned)_US-YK1_tower",
+    "year": 2022,
+    "cluster": "YKD (burned)+YKD (unburned)",
+    "lat": 61.27,
+    "n_tair_months": 12,
+    "D_worldclim": 184.0,
+    "mean_anomaly_C": 1.07,
+    "max_abs_anomaly_C": 6.85,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.44,
+    "may_oct_max_abs_anomaly_C": 2.54,
+    "amplitude_ratio_tair_over_wc": 1.11,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.4,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.4,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": -31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "YKD (unburned)_US-YK2_tower",
+    "year": 2020,
+    "cluster": "YKD (burned)+YKD (unburned)",
+    "lat": 61.25,
+    "n_tair_months": 12,
+    "D_worldclim": 184.0,
+    "mean_anomaly_C": 0.04,
+    "max_abs_anomaly_C": 7.56,
+    "month_of_max_abs_anomaly": "Feb",
+    "may_oct_mean_anomaly_C": 1.11,
+    "may_oct_max_abs_anomaly_C": 4.36,
+    "amplitude_ratio_tair_over_wc": 1.2,
+    "warmest_month_tair": "Jul",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 3.31,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 3.31,
+    "D_tair": 184.0,
+    "D_tair_minus_worldclim": 0.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   },
+   {
+    "site_reference": "YKD (unburned)_US-YK2_tower",
+    "year": 2021,
+    "cluster": "YKD (burned)+YKD (unburned)",
+    "lat": 61.25,
+    "n_tair_months": 6,
+    "D_worldclim": 184.0,
+    "mean_anomaly_C": -0.76,
+    "max_abs_anomaly_C": 9.22,
+    "month_of_max_abs_anomaly": "Nov",
+    "may_oct_mean_anomaly_C": -0.48,
+    "may_oct_max_abs_anomaly_C": 0.48,
+    "amplitude_ratio_tair_over_wc": 0.58,
+    "warmest_month_tair": "Oct",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": null,
+    "best_lag_months": null,
+    "rms_about_mean_best_lag_C": null,
+    "D_tair": null,
+    "D_tair_minus_worldclim": null,
+    "months_with_tair_within_1.5C_of_zero": null,
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [
+     "incomplete"
+    ],
+    "severity": "none"
+   },
+   {
+    "site_reference": "YKD (unburned)_US-YK2_tower",
+    "year": 2022,
+    "cluster": "YKD (burned)+YKD (unburned)",
+    "lat": 61.25,
+    "n_tair_months": 12,
+    "D_worldclim": 184.0,
+    "mean_anomaly_C": 1.07,
+    "max_abs_anomaly_C": 6.85,
+    "month_of_max_abs_anomaly": "Mar",
+    "may_oct_mean_anomaly_C": 0.44,
+    "may_oct_max_abs_anomaly_C": 2.54,
+    "amplitude_ratio_tair_over_wc": 1.11,
+    "warmest_month_tair": "Jun",
+    "warmest_month_wc": "Jul",
+    "rms_about_mean_lag0_C": 2.4,
+    "best_lag_months": 0.0,
+    "rms_about_mean_best_lag_C": 2.4,
+    "D_tair": 153.0,
+    "D_tair_minus_worldclim": -31.0,
+    "months_with_tair_within_1.5C_of_zero": [
+     "Apr",
+     "Oct"
+    ],
+    "tair_monthly_C": null,
+    "worldclim_monthly_C": null,
+    "tflags": [],
+    "severity": "none"
+   }
+  ]
+ },
+ "c_functional_form": {
+  "model": "ln S = a + beta ln D per site cluster, S = sum(annual) / sum(window mean) in days; beta = 1 is k x D (proportional), beta = 0 a constant effective season",
+  "tower_D_range_days": [
+   122.0,
+   214.0
+  ],
+  "cell_D_area_rate_weighted_mean_days": 167.2215,
+  "share_of_k0_budget_in_cells_with_D_below_tower_range": 0.0123,
+  "share_inside_tower_range": 0.972,
+  "share_above_tower_range": 0.0157,
+  "baseline_k0_times_D_Tg": 28.4192,
+  "baseline_by_lat_band_Tg": {
+   "45-60N": 14.7452,
+   "60-70N": 12.4627,
+   "70N+": 1.2113
+  },
+  "b": {
+   "all_9_clusters": {
+    "G": 9,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0,
+     214.0
+    ],
+    "beta": 0.315,
+    "intercept": 3.7777,
+    "se_classical": 0.4085,
+    "se_jackknife": 0.7711,
+    "df": 7,
+    "ci95_jackknife_t": [
+     -1.5085,
+     2.1385
+    ],
+    "p_beta_eq_1_jackknife_t": 0.4039,
+    "p_beta_eq_0_jackknife_t": 0.6951,
+    "p_beta_eq_1_classical_t": 0.1375,
+    "p_beta_eq_0_classical_t": 0.4659,
+    "p_beta_eq_1_exact_permutation": 0.1381,
+    "p_beta_eq_0_exact_permutation": 0.4877,
+    "residual_sd_ln_S": 0.2365,
+    "sd_ln_S_constant_model": 0.2304,
+    "sd_ln_k_proportional_model": 0.2619,
+    "geometric_mean_S_days": 210.366,
+    "median_S_days": 194.7679,
+    "flux_weighted_S_days": 200.14,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.2002,
+     "se_classical": 0.1702,
+     "se_jackknife": 0.2229,
+     "df": 6,
+     "p_classical_t": 0.284,
+     "p_jackknife_t": 0.4037,
+     "beta_lnD_in_same_model": 0.457,
+     "se_beta_classical": 0.4157
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.2647,
+     "k_ratio_pf_over_nonpf": 1.3031,
+     "se_classical": 0.1709,
+     "df": 7,
+     "p_classical_t": 0.1652
+    },
+    "flux_weighted_beta": 0.1515,
+    "flux_weighted_c": 93.0955,
+    "clusters": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "D": 122.0,
+      "S_days": 200.7352,
+      "k": 1.6454,
+      "site_years": 5,
+      "permafrost_class": true
+     },
+     "Atqasuk": {
+      "D": 122.0,
+      "S_days": 236.352,
+      "k": 1.9373,
+      "site_years": 1,
+      "permafrost_class": true
+     },
+     "Cherskii reference": {
+      "D": 122.0,
+      "S_days": 183.4247,
+      "k": 1.5035,
+      "site_years": 8,
+      "permafrost_class": true
+     },
+     "Churchill Fen 3": {
+      "D": 122.0,
+      "S_days": 177.4853,
+      "k": 1.4548,
+      "site_years": 2,
+      "permafrost_class": false
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "D": 214.0,
+      "S_days": 180.3144,
+      "k": 0.8426,
+      "site_years": 6,
+      "permafrost_class": false
+     },
+     "Iskoras": {
+      "D": 153.0,
+      "S_days": 185.642,
+      "k": 1.2133,
+      "site_years": 3,
+      "permafrost_class": true
+     },
+     "Scotty Creek Bog": {
+      "D": 153.0,
+      "S_days": 217.2799,
+      "k": 1.4201,
+      "site_years": 6,
+      "permafrost_class": false
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "D": 153.0,
+      "S_days": 194.7679,
+      "k": 1.273,
+      "site_years": 7,
+      "permafrost_class": true
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "D": 184.0,
+      "S_days": 368.7503,
+      "k": 2.0041,
+      "site_years": 5,
+      "permafrost_class": true
+     }
+    },
+    "site_year_level": {
+     "n": 42,
+     "n_dropped_nonpositive_annual": 1,
+     "beta": 0.3717,
+     "se_cluster_jackknife": 0.9096,
+     "ci95_t": [
+      -1.7259,
+      2.4693
+     ],
+     "p_beta_eq_1": 0.5093,
+     "p_beta_eq_0": 0.6935
+    },
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 37.6108,
+      "jackknife_t_ci95_Tg": [
+       28.6509,
+       49.3728
+      ],
+      "over_k0_budget": 1.3234,
+      "by_class_Tg": {
+       "Bog": 8.555,
+       "Fen": 16.6022,
+       "Marshes": 6.2868,
+       "PermBog": 1.1256,
+       "PermWet": 5.0412
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 19.5143,
+       "60-70N": 16.4935,
+       "70N+": 1.603
+      }
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 35.6612,
+      "jackknife_t_ci95_Tg": [
+       31.488,
+       40.3876
+      ],
+      "over_k0_budget": 1.2548,
+      "by_class_Tg": {
+       "Bog": 7.4035,
+       "Fen": 14.7718,
+       "Marshes": 5.8628,
+       "PermBog": 1.238,
+       "PermWet": 6.3851
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.5459,
+       "60-70N": 16.8188,
+       "70N+": 2.2965
+      }
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 37.4833,
+      "jackknife_t_ci95_Tg": [
+       31.3985,
+       44.7472
+      ],
+      "over_k0_budget": 1.3189,
+      "by_class_Tg": {
+       "Bog": 7.7818,
+       "Fen": 15.5265,
+       "Marshes": 6.1624,
+       "PermBog": 1.3013,
+       "PermWet": 6.7113
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 17.3913,
+       "60-70N": 17.6781,
+       "70N+": 2.4139
+      }
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 34.704,
+      "jackknife_t_ci95_Tg": [
+       30.7828,
+       39.1247
+      ],
+      "over_k0_budget": 1.2211,
+      "by_class_Tg": {
+       "Bog": 7.2048,
+       "Fen": 14.3753,
+       "Marshes": 5.7054,
+       "PermBog": 1.2048,
+       "PermWet": 6.2137
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.1018,
+       "60-70N": 16.3673,
+       "70N+": 2.2349
+      }
+     },
+     "fitted_power_law": {
+      "total_Tg": 38.8947,
+      "jackknife_t_ci95_Tg": [
+       25.0177,
+       60.4692
+      ],
+      "over_k0_budget": 1.3686,
+      "by_class_Tg": {
+       "Bog": 8.3302,
+       "Fen": 16.4745,
+       "Marshes": 6.4369,
+       "PermBog": 1.2902,
+       "PermWet": 6.3628
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 18.7464,
+       "60-70N": 17.9489,
+       "70N+": 2.1995
+      }
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 38.9684,
+      "jackknife_t_ci95_Tg": [
+       24.9115,
+       60.9573
+      ],
+      "over_k0_budget": 1.3712,
+      "by_class_Tg": {
+       "Bog": 8.3223,
+       "Fen": 16.4636,
+       "Marshes": 6.4335,
+       "PermBog": 1.2951,
+       "PermWet": 6.4539
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 18.7292,
+       "60-70N": 17.9575,
+       "70N+": 2.2818
+      }
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 36.9774,
+      "jackknife_t_ci95_Tg": [
+       31.0959,
+       43.9714
+      ],
+      "over_k0_budget": 1.3011,
+      "by_class_Tg": {
+       "Bog": 7.8011,
+       "Fen": 15.5524,
+       "Marshes": 6.1679,
+       "PermBog": 1.2725,
+       "PermWet": 6.1836
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 17.4327,
+       "60-70N": 17.5891,
+       "70N+": 1.9556
+      }
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 35.9733,
+      "jackknife_t_ci95_Tg": [
+       24.0646,
+       53.7753
+      ],
+      "over_k0_budget": 1.2658,
+      "by_class_Tg": {
+       "Bog": 7.5721,
+       "Fen": 15.0459,
+       "Marshes": 5.9266,
+       "PermBog": 1.2231,
+       "PermWet": 6.2056
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.9803,
+       "60-70N": 16.7791,
+       "70N+": 2.2139
+      }
+     }
+    }
+   },
+   "without_YKD": {
+    "G": 8,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     214.0
+    ],
+    "beta": -0.1371,
+    "intercept": 5.9585,
+    "se_classical": 0.1981,
+    "se_jackknife": 0.204,
+    "df": 6,
+    "ci95_jackknife_t": [
+     -0.6362,
+     0.362
+    ],
+    "p_beta_eq_1_jackknife_t": 0.0014,
+    "p_beta_eq_0_jackknife_t": 0.5266,
+    "p_beta_eq_1_classical_t": 0.0012,
+    "p_beta_eq_0_classical_t": 0.5148,
+    "p_beta_eq_1_exact_permutation": 0.0036,
+    "p_beta_eq_0_exact_permutation": 0.5071,
+    "residual_sd_ln_S": 0.1043,
+    "sd_ln_S_constant_model": 0.1003,
+    "sd_ln_k_proportional_model": 0.2459,
+    "geometric_mean_S_days": 196.1128,
+    "median_S_days": 190.205,
+    "flux_weighted_S_days": 191.2255,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.0247,
+     "se_classical": 0.0926,
+     "se_jackknife": 0.1598,
+     "df": 5,
+     "p_classical_t": 0.8003,
+     "p_jackknife_t": 0.8831,
+     "beta_lnD_in_same_model": -0.1083,
+     "se_beta_classical": 0.241
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.2156,
+     "k_ratio_pf_over_nonpf": 1.2406,
+     "se_classical": 0.1729,
+     "df": 6,
+     "p_classical_t": 0.2589
+    },
+    "flux_weighted_beta": -0.0535,
+    "flux_weighted_c": 250.387,
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 36.2419,
+      "jackknife_t_ci95_Tg": [
+       27.4368,
+       47.8728
+      ],
+      "over_k0_budget": 1.2753
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 34.0728,
+      "jackknife_t_ci95_Tg": [
+       32.0259,
+       36.2506
+      ],
+      "over_k0_budget": 1.1989
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 34.9436,
+      "jackknife_t_ci95_Tg": [
+       32.1329,
+       38.0002
+      ],
+      "over_k0_budget": 1.2296
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 33.891,
+      "jackknife_t_ci95_Tg": [
+       29.1669,
+       39.3801
+      ],
+      "over_k0_budget": 1.1925
+     },
+     "fitted_power_law": {
+      "total_Tg": 34.3019,
+      "jackknife_t_ci95_Tg": [
+       31.2895,
+       37.6042
+      ],
+      "over_k0_budget": 1.207
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 34.2619,
+      "jackknife_t_ci95_Tg": [
+       31.2062,
+       37.6168
+      ],
+      "over_k0_budget": 1.2056
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 34.5259,
+      "jackknife_t_ci95_Tg": [
+       31.8105,
+       37.4731
+      ],
+      "over_k0_budget": 1.2149
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 33.9518,
+      "jackknife_t_ci95_Tg": [
+       29.0969,
+       39.6167
+      ],
+      "over_k0_budget": 1.1947
+     }
+    }
+   },
+   "without_Swedish_fen_cluster": {
+    "G": 8,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0
+    ],
+    "beta": 0.9834,
+    "intercept": 0.5098,
+    "se_classical": 0.469,
+    "se_jackknife": 0.9448,
+    "df": 6,
+    "ci95_jackknife_t": [
+     -1.3283,
+     3.2951
+    ],
+    "p_beta_eq_1_jackknife_t": 0.9866,
+    "p_beta_eq_0_jackknife_t": 0.338,
+    "p_beta_eq_1_classical_t": 0.9729,
+    "p_beta_eq_0_classical_t": 0.0808,
+    "p_beta_eq_1_exact_permutation": 0.9821,
+    "p_beta_eq_0_exact_permutation": 0.0607,
+    "residual_sd_ln_S": 0.1957,
+    "sd_ln_S_constant_model": 0.2385,
+    "sd_ln_k_proportional_model": 0.1812,
+    "geometric_mean_S_days": 214.4587,
+    "median_S_days": 197.7515,
+    "flux_weighted_S_days": 205.0441,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.0879,
+     "se_classical": 0.1713,
+     "se_jackknife": 0.1045,
+     "df": 5,
+     "p_classical_t": 0.6296,
+     "p_jackknife_t": 0.4387,
+     "beta_lnD_in_same_model": 0.9601,
+     "se_beta_classical": 0.5028
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.0867,
+     "k_ratio_pf_over_nonpf": 1.0906,
+     "se_classical": 0.1558,
+     "df": 6,
+     "p_classical_t": 0.5981
+    },
+    "flux_weighted_beta": 1.1173,
+    "flux_weighted_c": 0.7883,
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 42.1726,
+      "jackknife_t_ci95_Tg": [
+       35.5192,
+       50.0722
+      ],
+      "over_k0_budget": 1.4839
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 36.535,
+      "jackknife_t_ci95_Tg": [
+       31.2652,
+       42.6931
+      ],
+      "over_k0_budget": 1.2856
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 38.2125,
+      "jackknife_t_ci95_Tg": [
+       31.3054,
+       46.6436
+      ],
+      "over_k0_budget": 1.3446
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 35.2356,
+      "jackknife_t_ci95_Tg": [
+       32.0616,
+       38.7239
+      ],
+      "over_k0_budget": 1.2399
+     },
+     "fitted_power_law": {
+      "total_Tg": 45.5782,
+      "jackknife_t_ci95_Tg": [
+       25.4746,
+       81.5466
+      ],
+      "over_k0_budget": 1.6038
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 45.7162,
+      "jackknife_t_ci95_Tg": [
+       25.4087,
+       82.2542
+      ],
+      "over_k0_budget": 1.6086
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 37.6814,
+      "jackknife_t_ci95_Tg": [
+       31.0039,
+       45.797
+      ],
+      "over_k0_budget": 1.3259
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 43.089,
+      "jackknife_t_ci95_Tg": [
+       27.1415,
+       68.4067
+      ],
+      "over_k0_budget": 1.5162
+     }
+    }
+   },
+   "class_group_constant_S": {
+    "flux_weighted": {
+     "S_permafrost_classes_days": 205.2297,
+     "S_nonpermafrost_classes_days": 191.5613,
+     "total_Tg": 34.6533
+    },
+    "cluster_geometric_mean": {
+     "S_permafrost_classes_days": 220.8485,
+     "S_nonpermafrost_classes_days": 190.8699,
+     "total_Tg": 35.1513
+    }
+   },
+   "permafrost_group_6_clusters": {
+    "G": 6,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0
+    ],
+    "beta": 0.9717,
+    "intercept": 0.5894,
+    "se_classical": 0.609,
+    "se_jackknife": 1.2268,
+    "df": 4,
+    "ci95_jackknife_t": [
+     -2.4344,
+     4.3778
+    ],
+    "p_beta_eq_1_jackknife_t": 0.9827,
+    "p_beta_eq_0_jackknife_t": 0.4726,
+    "p_beta_eq_1_classical_t": 0.9652,
+    "p_beta_eq_0_classical_t": 0.1858,
+    "p_beta_eq_1_exact_permutation": 0.9833,
+    "p_beta_eq_0_exact_permutation": 0.15,
+    "residual_sd_ln_S": 0.2335,
+    "sd_ln_S_constant_model": 0.2672,
+    "sd_ln_k_proportional_model": 0.2089,
+    "geometric_mean_S_days": 220.8485,
+    "median_S_days": 197.7515,
+    "flux_weighted_S_days": 205.2297
+   }
+  },
+  "d": {
+   "all_9_clusters": {
+    "G": 9,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0,
+     214.0
+    ],
+    "beta": 0.4758,
+    "intercept": 2.8074,
+    "se_classical": 0.4952,
+    "se_jackknife": 0.9564,
+    "df": 7,
+    "ci95_jackknife_t": [
+     -1.7856,
+     2.7373
+    ],
+    "p_beta_eq_1_jackknife_t": 0.6007,
+    "p_beta_eq_0_jackknife_t": 0.634,
+    "p_beta_eq_1_classical_t": 0.325,
+    "p_beta_eq_0_classical_t": 0.3686,
+    "p_beta_eq_1_exact_permutation": 0.325,
+    "p_beta_eq_0_exact_permutation": 0.3813,
+    "residual_sd_ln_S": 0.2867,
+    "sd_ln_S_constant_model": 0.2853,
+    "sd_ln_k_proportional_model": 0.2888,
+    "geometric_mean_S_days": 177.8146,
+    "median_S_days": 162.8198,
+    "flux_weighted_S_days": 168.5409,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.2535,
+     "se_classical": 0.2041,
+     "se_jackknife": 0.2794,
+     "df": 6,
+     "p_classical_t": 0.2605,
+     "p_jackknife_t": 0.3992,
+     "beta_lnD_in_same_model": 0.6556,
+     "se_beta_classical": 0.4985
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.2944,
+     "k_ratio_pf_over_nonpf": 1.3424,
+     "se_classical": 0.1879,
+     "df": 7,
+     "p_classical_t": 0.161
+    },
+    "flux_weighted_beta": 0.2004,
+    "flux_weighted_c": 61.2699,
+    "clusters": {
+     "ARM-NSA-Barrow+Barrow-BES+Barrow-CMDL": {
+      "D": 122.0,
+      "S_days": 168.5857,
+      "k": 1.3819,
+      "site_years": 5,
+      "permafrost_class": true
+     },
+     "Atqasuk": {
+      "D": 122.0,
+      "S_days": 187.4067,
+      "k": 1.5361,
+      "site_years": 1,
+      "permafrost_class": true
+     },
+     "Cherskii reference": {
+      "D": 122.0,
+      "S_days": 154.1985,
+      "k": 1.2639,
+      "site_years": 8,
+      "permafrost_class": true
+     },
+     "Churchill Fen 3": {
+      "D": 122.0,
+      "S_days": 144.558,
+      "k": 1.1849,
+      "site_years": 2,
+      "permafrost_class": false
+     },
+     "Halmyran+Halsingfors mire+Stortjarn": {
+      "D": 214.0,
+      "S_days": 151.4326,
+      "k": 0.7076,
+      "site_years": 6,
+      "permafrost_class": false
+     },
+     "Iskoras": {
+      "D": 153.0,
+      "S_days": 153.9685,
+      "k": 1.0063,
+      "site_years": 3,
+      "permafrost_class": true
+     },
+     "Scotty Creek Bog": {
+      "D": 153.0,
+      "S_days": 180.7604,
+      "k": 1.1814,
+      "site_years": 6,
+      "permafrost_class": false
+     },
+     "Stordalen Fen+Stordalen Palsa Bog": {
+      "D": 153.0,
+      "S_days": 162.8198,
+      "k": 1.0642,
+      "site_years": 7,
+      "permafrost_class": true
+     },
+     "YKD (burned)+YKD (unburned)": {
+      "D": 184.0,
+      "S_days": 367.7198,
+      "k": 1.9985,
+      "site_years": 5,
+      "permafrost_class": true
+     }
+    },
+    "site_year_level": {
+     "n": 42,
+     "n_dropped_nonpositive_annual": 1,
+     "beta": 0.4837,
+     "se_cluster_jackknife": 1.0983,
+     "ci95_t": [
+      -2.0488,
+      3.0163
+     ],
+     "p_beta_eq_1": 0.6508,
+     "p_beta_eq_0": 0.6713
+    },
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 31.7301,
+      "jackknife_t_ci95_Tg": [
+       23.9538,
+       42.0309
+      ],
+      "over_k0_budget": 1.1165,
+      "by_class_Tg": {
+       "Bog": 7.2174,
+       "Fen": 14.0063,
+       "Marshes": 5.3038,
+       "PermBog": 0.9496,
+       "PermWet": 4.253
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.4631,
+       "60-70N": 13.9146,
+       "70N+": 1.3524
+      }
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 30.0308,
+      "jackknife_t_ci95_Tg": [
+       26.0708,
+       34.5924
+      ],
+      "over_k0_budget": 1.0567,
+      "by_class_Tg": {
+       "Bog": 6.2346,
+       "Fen": 12.4396,
+       "Marshes": 4.9372,
+       "PermBog": 1.0425,
+       "PermWet": 5.377
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 13.9336,
+       "60-70N": 14.1633,
+       "70N+": 1.9339
+      }
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 31.6832,
+      "jackknife_t_ci95_Tg": [
+       25.4438,
+       39.4528
+      ],
+      "over_k0_budget": 1.1149,
+      "by_class_Tg": {
+       "Bog": 6.5777,
+       "Fen": 13.124,
+       "Marshes": 5.2088,
+       "PermBog": 1.0999,
+       "PermWet": 5.6728
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 14.7002,
+       "60-70N": 14.9427,
+       "70N+": 2.0403
+      }
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 29.0114,
+      "jackknife_t_ci95_Tg": [
+       25.3039,
+       33.2622
+      ],
+      "over_k0_budget": 1.0208,
+      "by_class_Tg": {
+       "Bog": 6.023,
+       "Fen": 12.0173,
+       "Marshes": 4.7696,
+       "PermBog": 1.0071,
+       "PermWet": 5.1945
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 13.4606,
+       "60-70N": 13.6826,
+       "70N+": 1.8683
+      }
+     },
+     "fitted_power_law": {
+      "total_Tg": 33.5602,
+      "jackknife_t_ci95_Tg": [
+       18.9938,
+       59.2975
+      ],
+      "over_k0_budget": 1.1809,
+      "by_class_Tg": {
+       "Bog": 7.2964,
+       "Fen": 14.3655,
+       "Marshes": 5.5699,
+       "PermBog": 1.0872,
+       "PermWet": 5.2412
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.4753,
+       "60-70N": 15.3088,
+       "70N+": 1.7761
+      }
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 33.6438,
+      "jackknife_t_ci95_Tg": [
+       18.9533,
+       59.7207
+      ],
+      "over_k0_budget": 1.1838,
+      "by_class_Tg": {
+       "Bog": 7.2854,
+       "Fen": 14.3504,
+       "Marshes": 5.5649,
+       "PermBog": 1.0931,
+       "PermWet": 5.35
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 16.4516,
+       "60-70N": 15.3181,
+       "70N+": 1.8742
+      }
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 31.3787,
+      "jackknife_t_ci95_Tg": [
+       25.3447,
+       38.8494
+      ],
+      "over_k0_budget": 1.1041,
+      "by_class_Tg": {
+       "Bog": 6.6176,
+       "Fen": 13.1787,
+       "Marshes": 5.2268,
+       "PermBog": 1.0784,
+       "PermWet": 5.2773
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 14.788,
+       "60-70N": 14.8951,
+       "70N+": 1.6956
+      }
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 30.3898,
+      "jackknife_t_ci95_Tg": [
+       18.7308,
+       49.3057
+      ],
+      "over_k0_budget": 1.0693,
+      "by_class_Tg": {
+       "Bog": 6.4249,
+       "Fen": 12.7494,
+       "Marshes": 5.0099,
+       "PermBog": 1.0263,
+       "PermWet": 5.1793
+      },
+      "by_lat_band_Tg": {
+       "45-60N": 14.4231,
+       "60-70N": 14.1238,
+       "70N+": 1.8429
+      }
+     }
+    }
+   },
+   "without_YKD": {
+    "G": 8,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     214.0
+    ],
+    "beta": -0.0951,
+    "intercept": 5.5616,
+    "se_classical": 0.1816,
+    "se_jackknife": 0.2016,
+    "df": 6,
+    "ci95_jackknife_t": [
+     -0.5884,
+     0.3982
+    ],
+    "p_beta_eq_1_jackknife_t": 0.0016,
+    "p_beta_eq_0_jackknife_t": 0.6537,
+    "p_beta_eq_1_classical_t": 0.000940624,
+    "p_beta_eq_0_classical_t": 0.6193,
+    "p_beta_eq_1_exact_permutation": 0.0036,
+    "p_beta_eq_0_exact_permutation": 0.6393,
+    "residual_sd_ln_S": 0.0956,
+    "sd_ln_S_constant_model": 0.0905,
+    "sd_ln_k_proportional_model": 0.2351,
+    "geometric_mean_S_days": 162.3767,
+    "median_S_days": 158.5092,
+    "flux_weighted_S_days": 159.7205,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.0321,
+     "se_classical": 0.0843,
+     "se_jackknife": 0.1651,
+     "df": 5,
+     "p_classical_t": 0.7195,
+     "p_jackknife_t": 0.8537,
+     "beta_lnD_in_same_model": -0.0577,
+     "se_beta_classical": 0.2194
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.2142,
+     "k_ratio_pf_over_nonpf": 1.2389,
+     "se_classical": 0.1636,
+     "df": 6,
+     "p_classical_t": 0.2382
+    },
+    "flux_weighted_beta": -0.0408,
+    "flux_weighted_c": 196.2003,
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 30.2868,
+      "jackknife_t_ci95_Tg": [
+       23.0125,
+       39.8604
+      ],
+      "over_k0_budget": 1.0657
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 28.4592,
+      "jackknife_t_ci95_Tg": [
+       26.8105,
+       30.2093
+      ],
+      "over_k0_budget": 1.0014
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 28.9325,
+      "jackknife_t_ci95_Tg": [
+       26.8239,
+       31.2068
+      ],
+      "over_k0_budget": 1.0181
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 28.2434,
+      "jackknife_t_ci95_Tg": [
+       23.8237,
+       33.483
+      ],
+      "over_k0_budget": 0.9938
+     },
+     "fitted_power_law": {
+      "total_Tg": 28.56,
+      "jackknife_t_ci95_Tg": [
+       25.9057,
+       31.4863
+      ],
+      "over_k0_budget": 1.005
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 28.5376,
+      "jackknife_t_ci95_Tg": [
+       25.8352,
+       31.5226
+      ],
+      "over_k0_budget": 1.0042
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 28.7235,
+      "jackknife_t_ci95_Tg": [
+       26.6861,
+       30.9164
+      ],
+      "over_k0_budget": 1.0107
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 28.3815,
+      "jackknife_t_ci95_Tg": [
+       24.4384,
+       32.9608
+      ],
+      "over_k0_budget": 0.9987
+     }
+    }
+   },
+   "without_Swedish_fen_cluster": {
+    "G": 8,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0
+    ],
+    "beta": 1.3088,
+    "intercept": -1.2651,
+    "se_classical": 0.557,
+    "se_jackknife": 1.1886,
+    "df": 6,
+    "ci95_jackknife_t": [
+     -1.5996,
+     4.2173
+    ],
+    "p_beta_eq_1_jackknife_t": 0.8037,
+    "p_beta_eq_0_jackknife_t": 0.313,
+    "p_beta_eq_1_classical_t": 0.5993,
+    "p_beta_eq_0_classical_t": 0.0571,
+    "p_beta_eq_1_exact_permutation": 0.5964,
+    "p_beta_eq_0_exact_permutation": 0.0571,
+    "residual_sd_ln_S": 0.2324,
+    "sd_ln_S_constant_model": 0.2981,
+    "sd_ln_k_proportional_model": 0.2206,
+    "geometric_mean_S_days": 181.4203,
+    "median_S_days": 165.7028,
+    "flux_weighted_S_days": 172.7872,
+    "permafrost_dummy_given_lnD": {
+     "coef": 0.1145,
+     "se_classical": 0.2023,
+     "se_jackknife": 0.1315,
+     "df": 5,
+     "p_classical_t": 0.5958,
+     "p_jackknife_t": 0.4234,
+     "beta_lnD_in_same_model": 1.2785,
+     "se_beta_classical": 0.5939
+    },
+    "permafrost_dummy_in_k_times_D_model": {
+     "coef_ln_k_ratio": 0.1231,
+     "k_ratio_pf_over_nonpf": 1.131,
+     "se_classical": 0.1879,
+     "df": 6,
+     "p_classical_t": 0.5368
+    },
+    "flux_weighted_beta": 1.3435,
+    "flux_weighted_c": 0.2158,
+    "domain_budget_Tg": {
+     "one_factor_k_times_D": {
+      "total_Tg": 35.6377,
+      "jackknife_t_ci95_Tg": [
+       29.1715,
+       43.5373
+      ],
+      "over_k0_budget": 1.254
+     },
+     "constant_S_flux_weighted": {
+      "total_Tg": 30.7875,
+      "jackknife_t_ci95_Tg": [
+       25.7231,
+       36.849
+      ],
+      "over_k0_budget": 1.0833
+     },
+     "constant_S_cluster_geometric_mean": {
+      "total_Tg": 32.3257,
+      "jackknife_t_ci95_Tg": [
+       25.194,
+       41.4762
+      ],
+      "over_k0_budget": 1.1375
+     },
+     "constant_S_cluster_median": {
+      "total_Tg": 29.5251,
+      "jackknife_t_ci95_Tg": [
+       26.4798,
+       32.9207
+      ],
+      "over_k0_budget": 1.0389
+     },
+     "fitted_power_law": {
+      "total_Tg": 41.2356,
+      "jackknife_t_ci95_Tg": [
+       19.2179,
+       88.4787
+      ],
+      "over_k0_budget": 1.451
+     },
+     "fitted_power_law_D_clamped_to_tower_range": {
+      "total_Tg": 41.3376,
+      "jackknife_t_ci95_Tg": [
+       19.2048,
+       88.9776
+      ],
+      "over_k0_budget": 1.4546
+     },
+     "constant_S_gm_inside_tower_range_else_k0D": {
+      "total_Tg": 31.9989,
+      "jackknife_t_ci95_Tg": [
+       25.1002,
+       40.7936
+      ],
+      "over_k0_budget": 1.126
+     },
+     "flux_weighted_power_law_D_clamped": {
+      "total_Tg": 37.8021,
+      "jackknife_t_ci95_Tg": [
+       20.7012,
+       69.0299
+      ],
+      "over_k0_budget": 1.3302
+     }
+    }
+   },
+   "class_group_constant_S": {
+    "flux_weighted": {
+     "S_permafrost_classes_days": 173.9068,
+     "S_nonpermafrost_classes_days": 159.646,
+     "total_Tg": 28.9891
+    },
+    "cluster_geometric_mean": {
+     "S_permafrost_classes_days": 188.5343,
+     "S_nonpermafrost_classes_days": 158.1691,
+     "total_Tg": 29.3393
+    }
+   },
+   "permafrost_group_6_clusters": {
+    "G": 6,
+    "distinct_D_values": [
+     122.0,
+     153.0,
+     184.0
+    ],
+    "beta": 1.3293,
+    "intercept": -1.3379,
+    "se_classical": 0.7165,
+    "se_jackknife": 1.4998,
+    "df": 4,
+    "ci95_jackknife_t": [
+     -2.8349,
+     5.4935
+    ],
+    "p_beta_eq_1_jackknife_t": 0.837,
+    "p_beta_eq_0_jackknife_t": 0.4255,
+    "p_beta_eq_1_classical_t": 0.6697,
+    "p_beta_eq_0_classical_t": 0.1372,
+    "p_beta_eq_1_exact_permutation": 0.7,
+    "p_beta_eq_0_exact_permutation": 0.15,
+    "residual_sd_ln_S": 0.2748,
+    "sd_ln_S_constant_model": 0.3352,
+    "sd_ln_k_proportional_model": 0.2521,
+    "geometric_mean_S_days": 188.5343,
+    "median_S_days": 165.7028,
+    "flux_weighted_S_days": 173.9068
+   }
+  }
+ },
+ "d_monte_carlo": {
+  "d1_few_cluster_ratio_coverage": {
+   "replicates": 4000,
+   "bootstrap_resamples": 999,
+   "mc_se_of_coverage_near_0.95": 0.0034,
+   "dgp": "ln(cluster level) ~ N(0, sigma_B^2), ln k_cluster ~ N(0, tau^2), correlation rho between them; site-years within a cluster lognormal sd 0.15 on level and on k; statistic = ratio of sums; truth from 4e5 clusters sets",
+   "sigma_B_from_window_d_cluster_means": 0.911,
+   "tau_observed_window_d": 0.2888,
+   "configs": {
+    "G9_observed_sizes|tau=0.289|rho=0.0|heavy=0": {
+     "G": 9,
+     "tau": 0.289,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0544,
+     "median_satterthwaite_df": 2.3372,
+     "jackknife_t": {
+      "coverage95": 0.9083,
+      "miss_truth_below_interval": 0.031,
+      "miss_truth_above_interval": 0.0607,
+      "median_width_log": 0.5213
+     },
+     "jackknife_normal": {
+      "coverage95": 0.866,
+      "miss_truth_below_interval": 0.0473,
+      "miss_truth_above_interval": 0.0867,
+      "median_width_log": 0.4431
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8618,
+      "miss_truth_below_interval": 0.0442,
+      "miss_truth_above_interval": 0.094,
+      "median_width_log": 0.3814
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9732,
+      "miss_truth_below_interval": 0.0032,
+      "miss_truth_above_interval": 0.0235,
+      "median_width_log": 0.8318
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.052,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1358,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0628
+    },
+    "G9_observed_sizes|tau=0.2|rho=0.0|heavy=0": {
+     "G": 9,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0317,
+     "median_satterthwaite_df": 2.2988,
+     "jackknife_t": {
+      "coverage95": 0.9145,
+      "miss_truth_below_interval": 0.0323,
+      "miss_truth_above_interval": 0.0532,
+      "median_width_log": 0.3795
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8728,
+      "miss_truth_below_interval": 0.0488,
+      "miss_truth_above_interval": 0.0785,
+      "median_width_log": 0.3225
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8638,
+      "miss_truth_below_interval": 0.0457,
+      "miss_truth_above_interval": 0.0905,
+      "median_width_log": 0.2755
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.976,
+      "miss_truth_below_interval": 0.0057,
+      "miss_truth_above_interval": 0.0182,
+      "median_width_log": 0.6022
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0498,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1323,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0568
+    },
+    "G9_observed_sizes|tau=0.289|rho=-0.5|heavy=0": {
+     "G": 9,
+     "tau": 0.289,
+     "rho": -0.5,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 0.9241,
+     "median_satterthwaite_df": 2.3168,
+     "jackknife_t": {
+      "coverage95": 0.8965,
+      "miss_truth_below_interval": 0.0862,
+      "miss_truth_above_interval": 0.0173,
+      "median_width_log": 0.5176
+     },
+     "jackknife_normal": {
+      "coverage95": 0.855,
+      "miss_truth_below_interval": 0.117,
+      "miss_truth_above_interval": 0.028,
+      "median_width_log": 0.4399
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8305,
+      "miss_truth_below_interval": 0.149,
+      "miss_truth_above_interval": 0.0205,
+      "median_width_log": 0.3812
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9718,
+      "miss_truth_below_interval": 0.0243,
+      "miss_truth_above_interval": 0.004,
+      "median_width_log": 0.8373
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0838,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1673,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.01
+    },
+    "G9_observed_sizes|tau=0.2|rho=0.0|heavy=1": {
+     "G": 9,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": true,
+     "truth_ratio": 1.1465,
+     "median_satterthwaite_df": 2.3494,
+     "jackknife_t": {
+      "coverage95": 0.8695,
+      "miss_truth_below_interval": 0.0127,
+      "miss_truth_above_interval": 0.1177,
+      "median_width_log": 0.5174
+     },
+     "jackknife_normal": {
+      "coverage95": 0.824,
+      "miss_truth_below_interval": 0.0208,
+      "miss_truth_above_interval": 0.1552,
+      "median_width_log": 0.4398
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.7963,
+      "miss_truth_below_interval": 0.0235,
+      "miss_truth_above_interval": 0.1802,
+      "median_width_log": 0.3791
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9475,
+      "miss_truth_below_interval": 0.001,
+      "miss_truth_above_interval": 0.0515,
+      "median_width_log": 0.8506
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.1037,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.2008,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.1315
+    },
+    "G6_permafrost_sizes|tau=0.289|rho=0.0|heavy=0": {
+     "G": 6,
+     "tau": 0.289,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0547,
+     "median_satterthwaite_df": 1.7357,
+     "jackknife_t": {
+      "coverage95": 0.9038,
+      "miss_truth_below_interval": 0.037,
+      "miss_truth_above_interval": 0.0592,
+      "median_width_log": 0.669
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8395,
+      "miss_truth_below_interval": 0.062,
+      "miss_truth_above_interval": 0.0985,
+      "median_width_log": 0.5101
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8163,
+      "miss_truth_below_interval": 0.0587,
+      "miss_truth_above_interval": 0.125,
+      "median_width_log": 0.4221
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9748,
+      "miss_truth_below_interval": 0.0047,
+      "miss_truth_above_interval": 0.0205,
+      "median_width_log": 1.3088
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0328,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1792,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0915
+    },
+    "G6_permafrost_sizes|tau=0.2|rho=0.0|heavy=0": {
+     "G": 6,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.032,
+     "median_satterthwaite_df": 1.7484,
+     "jackknife_t": {
+      "coverage95": 0.9028,
+      "miss_truth_below_interval": 0.0372,
+      "miss_truth_above_interval": 0.06,
+      "median_width_log": 0.4691
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8417,
+      "miss_truth_below_interval": 0.0628,
+      "miss_truth_above_interval": 0.0955,
+      "median_width_log": 0.3576
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8215,
+      "miss_truth_below_interval": 0.0625,
+      "miss_truth_above_interval": 0.116,
+      "median_width_log": 0.2966
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9798,
+      "miss_truth_below_interval": 0.0047,
+      "miss_truth_above_interval": 0.0155,
+      "median_width_log": 0.8388
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0348,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1767,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.082
+    },
+    "G6_permafrost_sizes|tau=0.289|rho=-0.5|heavy=0": {
+     "G": 6,
+     "tau": 0.289,
+     "rho": -0.5,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 0.9246,
+     "median_satterthwaite_df": 1.7543,
+     "jackknife_t": {
+      "coverage95": 0.9055,
+      "miss_truth_below_interval": 0.0762,
+      "miss_truth_above_interval": 0.0182,
+      "median_width_log": 0.6571
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8325,
+      "miss_truth_below_interval": 0.1283,
+      "miss_truth_above_interval": 0.0393,
+      "median_width_log": 0.501
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.804,
+      "miss_truth_below_interval": 0.1638,
+      "miss_truth_above_interval": 0.0323,
+      "median_width_log": 0.4173
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.974,
+      "miss_truth_below_interval": 0.021,
+      "miss_truth_above_interval": 0.005,
+      "median_width_log": 1.25
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.054,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1938,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0152
+    },
+    "G6_permafrost_sizes|tau=0.2|rho=0.0|heavy=1": {
+     "G": 6,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": true,
+     "truth_ratio": 1.1461,
+     "median_satterthwaite_df": 1.7339,
+     "jackknife_t": {
+      "coverage95": 0.8642,
+      "miss_truth_below_interval": 0.0145,
+      "miss_truth_above_interval": 0.1212,
+      "median_width_log": 0.6461
+     },
+     "jackknife_normal": {
+      "coverage95": 0.7977,
+      "miss_truth_below_interval": 0.0267,
+      "miss_truth_above_interval": 0.1755,
+      "median_width_log": 0.4926
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.7615,
+      "miss_truth_below_interval": 0.0262,
+      "miss_truth_above_interval": 0.2122,
+      "median_width_log": 0.4042
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9505,
+      "miss_truth_below_interval": 0.00075,
+      "miss_truth_above_interval": 0.0488,
+      "median_width_log": 1.2745
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0732,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.2365,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.167
+    },
+    "G3_nonpermafrost_sizes|tau=0.289|rho=0.0|heavy=0": {
+     "G": 3,
+     "tau": 0.289,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0553,
+     "median_satterthwaite_df": 1.1331,
+     "jackknife_t": {
+      "coverage95": 0.9058,
+      "miss_truth_below_interval": 0.0338,
+      "miss_truth_above_interval": 0.0605,
+      "median_width_log": 1.2672
+     },
+     "jackknife_normal": {
+      "coverage95": 0.7512,
+      "miss_truth_below_interval": 0.0978,
+      "miss_truth_above_interval": 0.151,
+      "median_width_log": 0.5773
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.735,
+      "miss_truth_below_interval": 0.0885,
+      "miss_truth_above_interval": 0.1765,
+      "median_width_log": 0.48
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9573,
+      "miss_truth_below_interval": 0.0095,
+      "miss_truth_above_interval": 0.0333,
+      "median_width_log": 28.2063
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.2637,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.1747
+    },
+    "G3_nonpermafrost_sizes|tau=0.2|rho=0.0|heavy=0": {
+     "G": 3,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0323,
+     "median_satterthwaite_df": 1.13,
+     "jackknife_t": {
+      "coverage95": 0.9147,
+      "miss_truth_below_interval": 0.0328,
+      "miss_truth_above_interval": 0.0525,
+      "median_width_log": 0.8834
+     },
+     "jackknife_normal": {
+      "coverage95": 0.752,
+      "miss_truth_below_interval": 0.0975,
+      "miss_truth_above_interval": 0.1505,
+      "median_width_log": 0.4024
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.742,
+      "miss_truth_below_interval": 0.0895,
+      "miss_truth_above_interval": 0.1685,
+      "median_width_log": 0.3436
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9665,
+      "miss_truth_below_interval": 0.0107,
+      "miss_truth_above_interval": 0.0227,
+      "median_width_log": 1.8674
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.255,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.166
+    },
+    "G3_nonpermafrost_sizes|tau=0.289|rho=-0.5|heavy=0": {
+     "G": 3,
+     "tau": 0.289,
+     "rho": -0.5,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 0.9251,
+     "median_satterthwaite_df": 1.1355,
+     "jackknife_t": {
+      "coverage95": 0.9045,
+      "miss_truth_below_interval": 0.0745,
+      "miss_truth_above_interval": 0.021,
+      "median_width_log": 1.22
+     },
+     "jackknife_normal": {
+      "coverage95": 0.7448,
+      "miss_truth_below_interval": 0.187,
+      "miss_truth_above_interval": 0.0683,
+      "median_width_log": 0.5558
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.7013,
+      "miss_truth_below_interval": 0.2392,
+      "miss_truth_above_interval": 0.0595,
+      "median_width_log": 0.4677
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9657,
+      "miss_truth_below_interval": 0.0232,
+      "miss_truth_above_interval": 0.011,
+      "median_width_log": 28.0399
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.2978,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0573
+    },
+    "G3_nonpermafrost_sizes|tau=0.2|rho=0.0|heavy=1": {
+     "G": 3,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": true,
+     "truth_ratio": 1.1465,
+     "median_satterthwaite_df": 1.144,
+     "jackknife_t": {
+      "coverage95": 0.903,
+      "miss_truth_below_interval": 0.0115,
+      "miss_truth_above_interval": 0.0855,
+      "median_width_log": 1.1933
+     },
+     "jackknife_normal": {
+      "coverage95": 0.7332,
+      "miss_truth_below_interval": 0.0442,
+      "miss_truth_above_interval": 0.2225,
+      "median_width_log": 0.5436
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.6903,
+      "miss_truth_below_interval": 0.044,
+      "miss_truth_above_interval": 0.2657,
+      "median_width_log": 0.437
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9515,
+      "miss_truth_below_interval": 0.0027,
+      "miss_truth_above_interval": 0.0457,
+      "median_width_log": 5.3618
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.309,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.264
+    },
+    "G9_equal_sizes|tau=0.289|rho=0.0|heavy=0": {
+     "G": 9,
+     "tau": 0.289,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0547,
+     "median_satterthwaite_df": 2.6825,
+     "jackknife_t": {
+      "coverage95": 0.9167,
+      "miss_truth_below_interval": 0.0225,
+      "miss_truth_above_interval": 0.0607,
+      "median_width_log": 0.5018
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8742,
+      "miss_truth_below_interval": 0.0377,
+      "miss_truth_above_interval": 0.088,
+      "median_width_log": 0.4265
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8598,
+      "miss_truth_below_interval": 0.034,
+      "miss_truth_above_interval": 0.1062,
+      "median_width_log": 0.3701
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9673,
+      "miss_truth_below_interval": 0.0035,
+      "miss_truth_above_interval": 0.0293,
+      "median_width_log": 0.7355
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0578,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.1363,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.074
+    },
+    "G9_equal_sizes|tau=0.2|rho=0.0|heavy=0": {
+     "G": 9,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0319,
+     "median_satterthwaite_df": 2.6892,
+     "jackknife_t": {
+      "coverage95": 0.912,
+      "miss_truth_below_interval": 0.032,
+      "miss_truth_above_interval": 0.056,
+      "median_width_log": 0.3604
+     },
+     "jackknife_normal": {
+      "coverage95": 0.8688,
+      "miss_truth_below_interval": 0.0493,
+      "miss_truth_above_interval": 0.082,
+      "median_width_log": 0.3064
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.8602,
+      "miss_truth_below_interval": 0.0478,
+      "miss_truth_above_interval": 0.092,
+      "median_width_log": 0.2645
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9712,
+      "miss_truth_below_interval": 0.0057,
+      "miss_truth_above_interval": 0.023,
+      "median_width_log": 0.5174
+     },
+     "exact_signflip_score_test_size_at_0.05": 0.0578,
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.137,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.066
+    },
+    "G20_equal_sizes|tau=0.289|rho=0.0|heavy=0": {
+     "G": 20,
+     "tau": 0.289,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0546,
+     "median_satterthwaite_df": 4.5803,
+     "jackknife_t": {
+      "coverage95": 0.9253,
+      "miss_truth_below_interval": 0.022,
+      "miss_truth_above_interval": 0.0527,
+      "median_width_log": 0.3419
+     },
+     "jackknife_normal": {
+      "coverage95": 0.908,
+      "miss_truth_below_interval": 0.0278,
+      "miss_truth_above_interval": 0.0643,
+      "median_width_log": 0.3202
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.9018,
+      "miss_truth_below_interval": 0.028,
+      "miss_truth_above_interval": 0.0703,
+      "median_width_log": 0.2917
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9663,
+      "miss_truth_below_interval": 0.0055,
+      "miss_truth_above_interval": 0.0283,
+      "median_width_log": 0.4339
+     },
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.0948,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0398
+    },
+    "G20_equal_sizes|tau=0.2|rho=0.0|heavy=0": {
+     "G": 20,
+     "tau": 0.2,
+     "rho": 0.0,
+     "one_in_nine_clusters_k_doubled": false,
+     "truth_ratio": 1.0318,
+     "median_satterthwaite_df": 4.5871,
+     "jackknife_t": {
+      "coverage95": 0.9285,
+      "miss_truth_below_interval": 0.0265,
+      "miss_truth_above_interval": 0.045,
+      "median_width_log": 0.241
+     },
+     "jackknife_normal": {
+      "coverage95": 0.9137,
+      "miss_truth_below_interval": 0.0335,
+      "miss_truth_above_interval": 0.0527,
+      "median_width_log": 0.2257
+     },
+     "percentile_bootstrap": {
+      "coverage95": 0.9052,
+      "miss_truth_below_interval": 0.0352,
+      "miss_truth_above_interval": 0.0595,
+      "median_width_log": 0.2057
+     },
+     "cr2_satterthwaite": {
+      "coverage95": 0.9688,
+      "miss_truth_below_interval": 0.0073,
+      "miss_truth_above_interval": 0.024,
+      "median_width_log": 0.3033
+     },
+     "size_of_rule_share_closer_ge_0.975_or_le_0.025_under_equal_distance_null": 0.0912,
+     "size_of_rule_share_closer_ge_0.99_one_sided": 0.0357
+    }
+   }
+  },
+  "d2_budget_core_coverage": {
+   "replicates": 500,
+   "bootstrap_resamples": 400,
+   "mc_se_of_coverage_near_0.95": 0.01,
+   "design": "390 wetland chamber records with their real class, block and region (region = region of the nearest BAWLD cell in e19_cells.csv); areas, D and k fixed; y = log10(F + 10) = beta_class + u_region + w_region,class + v_block + e with the E30 variance components; truth = sum over regions and classes of area x D x k x true regional arithmetic mean; rho = correlation between the effect of the sampled sites of a region and the regional truth",
+   "note_on_heavy_tails": "a Student-t residual on the log10 scale has an infinite arithmetic mean after back-transformation (no moment generating function), so a t3 or t4 scenario has no finite true budget unless the residuals are truncated; the heavy-tail case here uses Laplace residuals",
+   "differences_from_e19": "own re-implementation; profiles from leave-one-region-out without the distance purge; no area, threshold or k draws (rate x transfer core only)",
+   "records_per_region_class": [
+    [
+     22,
+     19,
+     4,
+     15,
+     6
+    ],
+    [
+     8,
+     12,
+     13,
+     8,
+     40
+    ],
+    [
+     16,
+     16,
+     3,
+     4,
+     0
+    ],
+    [
+     4,
+     2,
+     1,
+     23,
+     17
+    ],
+    [
+     0,
+     1,
+     2,
+     15,
+     20
+    ],
+    [
+     27,
+     25,
+     0,
+     10,
+     2
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     13
+    ],
+    [
+     1,
+     19,
+     2,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    [
+     1,
+     9,
+     4,
+     1,
+     0
+    ]
+   ],
+   "units_with_profile_per_class_real_data": [
+    5,
+    6,
+    4,
+    6,
+    6
+   ],
+   "e19_units_per_class": [
+    5,
+    6,
+    4,
+    6,
+    6
+   ],
+   "scenarios": {
+    "rho1_sampled_sites_equal_region": {
+     "arithmetic_record_bootstrap": {
+      "median_point_over_truth": 0.9846,
+      "coverage95": 0.574,
+      "miss_truth_below_interval": 0.176,
+      "miss_truth_above_interval": 0.25,
+      "median_width_over_truth": 0.2581
+     },
+     "arithmetic_block_bootstrap": {
+      "median_point_over_truth": 0.9846,
+      "coverage95": 0.87,
+      "miss_truth_below_interval": 0.026,
+      "miss_truth_above_interval": 0.104,
+      "median_width_over_truth": 0.4953
+     },
+     "arithmetic_block_bootstrap_x_regional_transfer": {
+      "median_point_over_truth": 0.9846,
+      "coverage95": 0.978,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.022,
+      "median_width_over_truth": 0.8005
+     },
+     "regional_transfer_only": {
+      "median_point_over_truth": 0.9846,
+      "coverage95": 0.924,
+      "miss_truth_below_interval": 0.004,
+      "miss_truth_above_interval": 0.072,
+      "median_width_over_truth": 0.6229
+     },
+     "backtransformed_log_mean_block_bootstrap": {
+      "median_point_over_truth": 0.6292,
+      "coverage95": 0.15,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.85,
+      "median_width_over_truth": 0.349
+     },
+     "class_median_block_bootstrap": {
+      "median_point_over_truth": 0.6317,
+      "coverage95": 0.232,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.768,
+      "median_width_over_truth": 0.3897
+     }
+    },
+    "rho0.5": {
+     "arithmetic_record_bootstrap": {
+      "median_point_over_truth": 0.9764,
+      "coverage95": 0.498,
+      "miss_truth_below_interval": 0.224,
+      "miss_truth_above_interval": 0.278,
+      "median_width_over_truth": 0.2574
+     },
+     "arithmetic_block_bootstrap": {
+      "median_point_over_truth": 0.9764,
+      "coverage95": 0.776,
+      "miss_truth_below_interval": 0.076,
+      "miss_truth_above_interval": 0.148,
+      "median_width_over_truth": 0.5047
+     },
+     "arithmetic_block_bootstrap_x_regional_transfer": {
+      "median_point_over_truth": 0.9764,
+      "coverage95": 0.946,
+      "miss_truth_below_interval": 0.008,
+      "miss_truth_above_interval": 0.046,
+      "median_width_over_truth": 0.8334
+     },
+     "regional_transfer_only": {
+      "median_point_over_truth": 0.9764,
+      "coverage95": 0.854,
+      "miss_truth_below_interval": 0.036,
+      "miss_truth_above_interval": 0.11,
+      "median_width_over_truth": 0.6291
+     },
+     "backtransformed_log_mean_block_bootstrap": {
+      "median_point_over_truth": 0.6318,
+      "coverage95": 0.192,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.808,
+      "median_width_over_truth": 0.3487
+     },
+     "class_median_block_bootstrap": {
+      "median_point_over_truth": 0.6325,
+      "coverage95": 0.274,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.726,
+      "median_width_over_truth": 0.3932
+     }
+    },
+    "rho0_sites_uninformative_about_region": {
+     "arithmetic_record_bootstrap": {
+      "median_point_over_truth": 1.001,
+      "coverage95": 0.43,
+      "miss_truth_below_interval": 0.268,
+      "miss_truth_above_interval": 0.302,
+      "median_width_over_truth": 0.2652
+     },
+     "arithmetic_block_bootstrap": {
+      "median_point_over_truth": 1.001,
+      "coverage95": 0.724,
+      "miss_truth_below_interval": 0.12,
+      "miss_truth_above_interval": 0.156,
+      "median_width_over_truth": 0.5004
+     },
+     "arithmetic_block_bootstrap_x_regional_transfer": {
+      "median_point_over_truth": 1.001,
+      "coverage95": 0.916,
+      "miss_truth_below_interval": 0.028,
+      "miss_truth_above_interval": 0.056,
+      "median_width_over_truth": 0.8201
+     },
+     "regional_transfer_only": {
+      "median_point_over_truth": 1.001,
+      "coverage95": 0.84,
+      "miss_truth_below_interval": 0.058,
+      "miss_truth_above_interval": 0.102,
+      "median_width_over_truth": 0.6139
+     },
+     "backtransformed_log_mean_block_bootstrap": {
+      "median_point_over_truth": 0.6388,
+      "coverage95": 0.246,
+      "miss_truth_below_interval": 0.002,
+      "miss_truth_above_interval": 0.752,
+      "median_width_over_truth": 0.3545
+     },
+     "class_median_block_bootstrap": {
+      "median_point_over_truth": 0.6317,
+      "coverage95": 0.286,
+      "miss_truth_below_interval": 0.002,
+      "miss_truth_above_interval": 0.712,
+      "median_width_over_truth": 0.3962
+     }
+    },
+    "rho0.5_regional_variance_x2": {
+     "arithmetic_record_bootstrap": {
+      "median_point_over_truth": 0.962,
+      "coverage95": 0.368,
+      "miss_truth_below_interval": 0.286,
+      "miss_truth_above_interval": 0.346,
+      "median_width_over_truth": 0.2798
+     },
+     "arithmetic_block_bootstrap": {
+      "median_point_over_truth": 0.962,
+      "coverage95": 0.694,
+      "miss_truth_below_interval": 0.106,
+      "miss_truth_above_interval": 0.2,
+      "median_width_over_truth": 0.5588
+     },
+     "arithmetic_block_bootstrap_x_regional_transfer": {
+      "median_point_over_truth": 0.962,
+      "coverage95": 0.896,
+      "miss_truth_below_interval": 0.016,
+      "miss_truth_above_interval": 0.088,
+      "median_width_over_truth": 0.9917
+     },
+     "regional_transfer_only": {
+      "median_point_over_truth": 0.962,
+      "coverage95": 0.814,
+      "miss_truth_below_interval": 0.044,
+      "miss_truth_above_interval": 0.142,
+      "median_width_over_truth": 0.7824
+     },
+     "backtransformed_log_mean_block_bootstrap": {
+      "median_point_over_truth": 0.5806,
+      "coverage95": 0.248,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.752,
+      "median_width_over_truth": 0.3616
+     },
+     "class_median_block_bootstrap": {
+      "median_point_over_truth": 0.5806,
+      "coverage95": 0.308,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.692,
+      "median_width_over_truth": 0.4182
+     }
+    },
+    "rho0.5_laplace_residuals": {
+     "arithmetic_record_bootstrap": {
+      "median_point_over_truth": 0.9941,
+      "coverage95": 0.526,
+      "miss_truth_below_interval": 0.21,
+      "miss_truth_above_interval": 0.264,
+      "median_width_over_truth": 0.3027
+     },
+     "arithmetic_block_bootstrap": {
+      "median_point_over_truth": 0.9941,
+      "coverage95": 0.776,
+      "miss_truth_below_interval": 0.07,
+      "miss_truth_above_interval": 0.154,
+      "median_width_over_truth": 0.5295
+     },
+     "arithmetic_block_bootstrap_x_regional_transfer": {
+      "median_point_over_truth": 0.9941,
+      "coverage95": 0.934,
+      "miss_truth_below_interval": 0.008,
+      "miss_truth_above_interval": 0.058,
+      "median_width_over_truth": 0.8674
+     },
+     "regional_transfer_only": {
+      "median_point_over_truth": 0.9941,
+      "coverage95": 0.85,
+      "miss_truth_below_interval": 0.026,
+      "miss_truth_above_interval": 0.124,
+      "median_width_over_truth": 0.6588
+     },
+     "backtransformed_log_mean_block_bootstrap": {
+      "median_point_over_truth": 0.6114,
+      "coverage95": 0.178,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.822,
+      "median_width_over_truth": 0.3356
+     },
+     "class_median_block_bootstrap": {
+      "median_point_over_truth": 0.6145,
+      "coverage95": 0.238,
+      "miss_truth_below_interval": 0.0,
+      "miss_truth_above_interval": 0.762,
+      "median_width_over_truth": 0.3842
+     }
+    }
+   },
+   "real_data_reimplementation": {
+    "arithmetic_record_bootstrap": {
+     "point_Tg": 28.4192,
+     "ci95_Tg": [
+      24.9405,
+      32.4143
+     ]
+    },
+    "arithmetic_block_bootstrap": {
+     "point_Tg": 28.4192,
+     "ci95_Tg": [
+      21.6392,
+      34.3779
+     ]
+    },
+    "arithmetic_block_bootstrap_x_regional_transfer": {
+     "point_Tg": 28.4192,
+     "ci95_Tg": [
+      19.8197,
+      40.1436
+     ]
+    },
+    "regional_transfer_only": {
+     "point_Tg": 28.4192,
+     "ci95_Tg": [
+      21.0946,
+      37.7302
+     ]
+    },
+    "backtransformed_log_mean_block_bootstrap": {
+     "point_Tg": 18.3326,
+     "ci95_Tg": [
+      14.1697,
+      23.5318
+     ]
+    },
+    "class_median_block_bootstrap": {
+     "point_Tg": 17.571,
+     "ci95_Tg": [
+      12.2637,
+      25.1033
+     ]
+    }
+   },
+   "real_data_e19_json": {
+    "rates_only_ci95": [
+     22.1855,
+     34.7884
+    ],
+    "transfer_geo_regional_only_ci95": [
+     21.1375,
+     37.0948
+    ],
+    "rates_and_transfer_geo_regional_ci95": [
+     19.4283,
+     39.8761
+    ]
+   }
+  },
+  "d3_variance_propagation_e19": {
+   "log_variance_from_ci95": {
+    "rates_only": 0.0132,
+    "areas_only": 0.0075,
+    "season_k_only": 0.0069,
+    "transfer_geo_regional_only": 0.0206,
+    "rates_and_transfer_geo_regional": 0.0336,
+    "all_no_transfer": 0.0287,
+    "all_geo_regional": 0.0474
+   },
+   "rates_plus_transfer_sum_vs_joint": [
+    0.0338,
+    0.0336
+   ],
+   "four_components_sum_vs_all_geo_regional": [
+    0.0481,
+    0.0474
+   ],
+   "implied_ci95_from_sum_of_components_Tg": [
+    18.2784,
+    43.1985
+   ],
+   "all_geo_regional_ci95_Tg": [
+    18.3212,
+    43.027
+   ]
+  }
+ }
+}

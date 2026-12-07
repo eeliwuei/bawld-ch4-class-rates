@@ -1,0 +1,151 @@
+{
+ "run_utc": "2026-12-07T04:50:56+00:00",
+ "url_pattern": "http://thredds.northwestknowledge.net:8080/thredds/dodsC/agg_terraclimate_{v}_1950_CurrentYear_GLOBE.nc",
+ "n_locations": 15,
+ "tmax": {
+  "version": "v1.1",
+  "date_modified": "2026-11-14",
+  "time_first_last": [
+   "1970-01",
+   "2025-12"
+  ],
+  "grid": [
+   4143,
+   10800
+  ]
+ },
+ "tmin": {
+  "version": "v1.1",
+  "date_modified": "2026-11-14",
+  "time_first_last": [
+   "1970-01",
+   "2025-12"
+  ],
+  "grid": [
+   4143,
+   10800
+  ]
+ },
+ "cells": [
+  {
+   "lat": 71.323,
+   "lon": -156.609,
+   "cell_lat": 71.31652777766666,
+   "cell_lon": -156.61680555555466,
+   "km": 0.7715199440424103,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 70.4696,
+   "lon": -157.4089,
+   "cell_lat": 70.48319444433334,
+   "cell_lon": -157.41680555555467,
+   "km": 1.5400045534156337,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 71.28088,
+   "lon": -156.59647,
+   "cell_lat": 71.28319444433333,
+   "cell_lon": -156.58347222222133,
+   "km": 0.5304710376537243,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 71.32252,
+   "lon": -156.6092,
+   "cell_lat": 71.31652777766666,
+   "cell_lon": -156.61680555555466,
+   "km": 0.7192750529322506,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 68.61689,
+   "lon": 161.35089,
+   "cell_lat": 68.61652777766668,
+   "cell_lon": 161.34986111111198,
+   "km": 0.05798751967479425,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 58.6658,
+   "lon": -93.8304,
+   "cell_lat": 58.64986111100001,
+   "cell_lon": -93.81680555555467,
+   "km": 1.9389214706377824,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 64.16,
+   "lon": 19.56924,
+   "cell_lat": 64.149861111,
+   "cell_lon": 19.583194444445297,
+   "km": 1.3147487607206714,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 64.15956,
+   "lon": 19.5515,
+   "cell_lat": 64.149861111,
+   "cell_lon": 19.549861111111966,
+   "km": 1.081437721643249,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 69.57,
+   "lon": 25.5,
+   "cell_lat": 69.58319444433333,
+   "cell_lon": 25.516527777778634,
+   "km": 1.6013471658972773,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 61.3089,
+   "lon": -121.2985,
+   "cell_lat": 61.316527777666664,
+   "cell_lon": -121.28347222222135,
+   "km": 1.1675157258734257,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 68.354,
+   "lon": 19.0505,
+   "cell_lat": 68.349861111,
+   "cell_lon": 19.049861111111966,
+   "km": 0.46098994179034003,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 68.35594,
+   "lon": 19.04521,
+   "cell_lat": 68.349861111,
+   "cell_lon": 19.049861111111966,
+   "km": 0.7023745960231262,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 64.17498,
+   "lon": 19.56381,
+   "cell_lat": 64.18319444433334,
+   "cell_lon": 19.549861111111966,
+   "km": 1.136204077874537,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 61.2723,
+   "lon": -163.2228,
+   "cell_lat": 61.28319444433333,
+   "cell_lon": -163.21680555555469,
+   "km": 1.2531125769671267,
+   "nearest_cell_valid": true
+  },
+  {
+   "lat": 61.25476,
+   "lon": -163.25897,
+   "cell_lat": 61.249861111,
+   "cell_lon": -163.250138888888,
+   "km": 0.72096980705811,
+   "nearest_cell_valid": true
+  }
+ ]
+}

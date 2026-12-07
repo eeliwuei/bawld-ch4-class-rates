@@ -1,0 +1,437 @@
+{
+ "data_fingerprint": "6440e036590c72d7",
+ "experiment": "E37 budget variants with the Tier1 required k",
+ "run_utc": "2026-12-06T18:20:52+00:00",
+ "definitions_from": {
+  "file": "code/e37_abcflux_season.py",
+  "sha256": "7cf7fe9cde283ab59613e6542781fbf2afccc8e872763d0ad17e2c6ec46e367b",
+  "part": "above the 'sets' marker"
+ },
+ "seed": 37,
+ "n_boot": 2000,
+ "fixed": {
+  "class_rates": "arithmetic mean CH4Av of all static-chamber records per wetland class (e19 class_means(ALL, 'record'))",
+  "areas": "BAWLD central class fractions x cell area (BOG FEN MAR PEB WTU)",
+  "season_days": "D0 = days in months with WorldClim 2.1 10' mean temperature > 0 degC at the cell centre (coastal cells: nearest land cell)",
+  "threshold": "0 degC",
+  "varied": "only k; its interval comes from resampling Tier1 tower site clusters (rates, areas and D0 not resampled)"
+ },
+ "reproduction_e19": {
+  "k": 0.9532653797818268,
+  "total_Tg_reproduced": 28.419194368920902,
+  "total_Tg_e19_json": 28.4191943689209,
+  "by_class_Tg_reproduced": {
+   "Bog": 6.464273597119782,
+   "Fen": 12.544791560696828,
+   "Marshes": 4.750391039324639,
+   "PermBog": 0.8505366723811746,
+   "PermWet": 3.8092014993984766
+  },
+  "by_class_Tg_e19_json": {
+   "Bog": 6.464273597119783,
+   "Fen": 12.544791560696828,
+   "Marshes": 4.750391039324639,
+   "PermBog": 0.8505366723811747,
+   "PermWet": 3.809201499398477
+  },
+  "rates_mg_m2_d": {
+   "Bog": 42.02060949367089,
+   "Fen": 81.50729781480769,
+   "Marshes": 182.37181463551727,
+   "PermBog": 7.22578947368421,
+   "PermWet": 84.00176470588235
+  },
+  "n_cells": 23469,
+  "cells_climate_filled": 1698,
+  "max_abs_diff_Tg": 3.552713678800501e-15
+ },
+ "towers": {
+  "set": "ec_main_tier1 (e37_tier1.json)",
+  "n_site_years": 43,
+  "n_clusters": 9,
+  "n_clusters_permafrost_classes": 6,
+  "n_clusters_nonpermafrost_classes": 3,
+  "resampling": "site clusters of all Tier1 units drawn jointly; k for each class group recomputed from the units of that group in the drawn clusters"
+ },
+ "variants": {
+  "w_bawld_chamber": {
+   "window": "d: BAWLD-CH4 sampled months",
+   "required_k_matches_e37_tier1": {
+    "all": [
+     1.0643237669958923,
+     1.0643237669958923
+    ],
+    "permafrost_classes": [
+     1.1990334453224663,
+     1.1990334453224663
+    ],
+    "nonpermafrost_classes": [
+     0.8848153728911805,
+     0.8848153728911806
+    ]
+   },
+   "i_one_k": {
+    "total_Tg": 31.730119069928882,
+    "total_ci95": [
+     26.074571783478675,
+     39.997846950918095
+    ],
+    "n_boot_undefined": 0,
+    "total_over_k0953_budget": 1.116503116099195,
+    "total_over_k0953_ci95": [
+     0.9174986259284571,
+     1.4074236740032136
+    ],
+    "by_class_Tg": {
+     "Bog": 7.21738161450199,
+     "Fen": 14.006298868332893,
+     "Marshes": 5.303826398095653,
+     "PermBog": 0.9496268450702215,
+     "PermWet": 4.252985343928126
+    },
+    "by_class_ci95": {
+     "Bog": [
+      5.930962142983006,
+      9.097971695820295
+     ],
+     "Fen": [
+      11.509829019498246,
+      17.65583662796044
+     ],
+     "Marshes": [
+      4.358477251203212,
+      6.685812809518229
+     ],
+     "PermBog": [
+      0.78036622821149,
+      1.1970654483171805
+     ],
+     "PermWet": [
+      3.4949371415827213,
+      5.361160369301954
+     ]
+    },
+    "k": {
+     "point": 1.0643237669958923,
+     "ci95": [
+      0.874619676094995,
+      1.3416482631126077
+     ]
+    }
+   },
+   "ii_permafrost_split_k": {
+    "total_Tg": 27.91448695563135,
+    "total_ci95": [
+     23.28758577567952,
+     36.5186822912504
+    ],
+    "n_boot_undefined": 36,
+    "total_over_k0953_budget": 0.9822406150315964,
+    "total_over_k0953_ci95": [
+     0.8194315951878888,
+     1.2850006167376462
+    ],
+    "by_class_Tg": {
+     "Bog": 6.000101099460062,
+     "Fen": 11.64400245518253,
+     "Marshes": 4.409285292413474,
+     "PermBog": 1.0698195259033862,
+     "PermWet": 4.791278582671898
+    },
+    "by_class_ci95": {
+     "Bog": [
+      4.798565048663654,
+      8.035044783136794
+     ],
+     "Fen": [
+      9.31226029058422,
+      15.593084121660166
+     ],
+     "Marshes": [
+      3.5263142975484167,
+      5.904701304009167
+     ],
+     "PermBog": [
+      0.9493976505505626,
+      1.4574084445006452
+     ],
+     "PermWet": [
+      4.251958876597216,
+      6.527128826186443
+     ]
+    },
+    "k_permafrost_classes": {
+     "point": 1.1990334453224663,
+     "ci95": [
+      1.0640668901228294,
+      1.6334357582191645
+     ]
+    },
+    "k_nonpermafrost_classes": {
+     "point": 0.8848153728911805,
+     "ci95": [
+      0.7076287636649976,
+      1.1849018921744985
+     ]
+    },
+    "note": "non-permafrost k rests on 3 site clusters (Bog, Fen towers; no Marsh tower), fewer than the 5 needed for an interval elsewhere in E37; its interval is indicative only. In 36 of 2000 draws no non-permafrost cluster is drawn (permafrost: 0), the k of that group is undefined, and those draws are left out of the split-k intervals (percentiles over the defined draws)"
+   }
+  },
+  "JAS": {
+   "window": "a: July-September",
+   "required_k_matches_e37_tier1": {
+    "all": [
+     1.0421645349608524,
+     1.0421645349608524
+    ],
+    "permafrost_classes": [
+     1.1517316373192013,
+     1.1517316373192013
+    ],
+    "nonpermafrost_classes": [
+     0.8893795669874617,
+     0.8893795669874617
+    ]
+   },
+   "i_one_k": {
+    "total_Tg": 31.06949765680891,
+    "total_ci95": [
+     26.004811113551416,
+     38.464184437028955
+    ],
+    "n_boot_undefined": 0,
+    "total_over_k0953_budget": 1.0932575094664319,
+    "total_over_k0953_ci95": [
+     0.9150439233418297,
+     1.3534579459822127
+    ],
+    "by_class_Tg": {
+     "Bog": 7.067115653296787,
+     "Fen": 13.714687578422929,
+     "Marshes": 5.1934006766437095,
+     "PermBog": 0.9298556041573095,
+     "PermWet": 4.164438144288177
+    },
+    "by_class_ci95": {
+     "Bog": [
+      5.915094273863488,
+      8.749122465024792
+     ],
+     "Fen": [
+      11.4790352872055,
+      16.97884781851573
+     ],
+     "Marshes": [
+      4.346816454031489,
+      6.429454498696636
+     ],
+     "PermBog": [
+      0.7782784136417743,
+      1.151165617583571
+     ],
+     "PermWet": [
+      3.4855866848091623,
+      5.155594037208228
+     ]
+    },
+    "k": {
+     "point": 1.0421645349608524,
+     "ci95": [
+      0.8722796931015021,
+      1.2902046028954655
+     ]
+    }
+   },
+   "ii_permafrost_split_k": {
+    "total_Tg": 27.797026201243323,
+    "total_ci95": [
+     23.3293582046981,
+     35.82384575614969
+    ],
+    "n_boot_undefined": 36,
+    "total_over_k0953_budget": 0.9781074663975,
+    "total_over_k0953_ci95": [
+     0.8209014619433046,
+     1.2605510659839982
+    ],
+    "by_class_Tg": {
+     "Bog": 6.031051766519295,
+     "Fen": 11.704066383648614,
+     "Marshes": 4.432029962676936,
+     "PermBog": 1.027615200402844,
+     "PermWet": 4.602262887995633
+    },
+    "by_class_ci95": {
+     "Bog": [
+      4.8680150316374515,
+      8.019365443788493
+     ],
+     "Fen": [
+      9.447037314980035,
+      15.562656256722407
+     ],
+     "Marshes": [
+      3.577350902333674,
+      5.893179051427549
+     ],
+     "PermBog": [
+      0.9135818177284438,
+      1.3696639019293304
+     ],
+     "PermWet": [
+      4.091554594785041,
+      6.134157360075579
+     ]
+    },
+    "k_permafrost_classes": {
+     "point": 1.1517316373192013,
+     "ci95": [
+      1.023925183614402,
+      1.535093338175292
+     ]
+    },
+    "k_nonpermafrost_classes": {
+     "point": 0.8893795669874617,
+     "ci95": [
+      0.7178703265259595,
+      1.1825897110525165
+     ]
+    },
+    "note": "non-permafrost k rests on 3 site clusters (Bog, Fen towers; no Marsh tower), fewer than the 5 needed for an interval elsewhere in E37; its interval is indicative only. In 36 of 2000 draws no non-permafrost cluster is drawn (permafrost: 0), the k of that group is undefined, and those draws are left out of the split-k intervals (percentiles over the defined draws)"
+   }
+  },
+  "w_abcflux_chamber": {
+   "window": "b: ABCFlux chamber-month weights (reference)",
+   "required_k_matches_e37_tier1": {
+    "all": [
+     1.2615811598572764,
+     1.2615811598572764
+    ],
+    "permafrost_classes": [
+     1.4104724828290924,
+     1.4104724828290924
+    ],
+    "nonpermafrost_classes": [
+     1.0595998206003188,
+     1.0595998206003188
+    ]
+   },
+   "i_one_k": {
+    "total_Tg": 37.61084893522336,
+    "total_ci95": [
+     31.07619398386979,
+     46.31156358031725
+    ],
+    "n_boot_undefined": 0,
+    "total_over_k0953_budget": 1.3234312150788625,
+    "total_over_k0953_ci95": [
+     1.0934931363801983,
+     1.6295874886222443
+    ],
+    "by_class_Tg": {
+     "Bog": 8.555021461238443,
+     "Fen": 16.602168738084064,
+     "Marshes": 6.286815785273148,
+     "PermBog": 1.1256267817985501,
+     "PermWet": 5.041216168829151
+    },
+    "by_class_ci95": {
+     "Bog": [
+      7.0686388101342175,
+      10.53409937689751
+     ],
+     "Fen": [
+      13.717643468942217,
+      20.442835374685473
+     ],
+     "Marshes": [
+      5.194519996623489,
+      7.741177803746654
+     ],
+     "PermBog": [
+      0.9300560134884678,
+      1.3860239199267592
+     ],
+     "PermWet": [
+      4.165335694681394,
+      6.2074271050608525
+     ]
+    },
+    "k": {
+     "point": 1.2615811598572764,
+     "ci95": [
+      1.0423891499402909,
+      1.5534293362291975
+     ]
+    }
+   },
+   "ii_permafrost_split_k": {
+    "total_Tg": 33.30441728598355,
+    "total_ci95": [
+     27.704838151261455,
+     43.78539732681168
+    ],
+    "n_boot_undefined": 36,
+    "total_over_k0953_budget": 1.1718987123155433,
+    "total_over_k0953_ci95": [
+     0.9748636006923312,
+     1.540698049297808
+    ],
+    "by_class_Tg": {
+     "Bog": 7.185347636758978,
+     "Fen": 13.9441326299136,
+     "Marshes": 5.2802856369354,
+     "PermBog": 1.2584728213933822,
+     "PermWet": 5.6361785609821835
+    },
+    "by_class_ci95": {
+     "Bog": [
+      5.713767446774614,
+      9.865261158334274
+     ],
+     "Fen": [
+      11.08833352567553,
+      19.14486493552553
+     ],
+     "Marshes": [
+      4.198867710679294,
+      7.249669665595399
+     ],
+     "PermBog": [
+      1.1358086170477593,
+      1.5931208158814383
+     ],
+     "PermWet": [
+      5.086816392026268,
+      7.1349283312958045
+     ]
+    },
+    "k_permafrost_classes": {
+     "point": 1.4104724828290924,
+     "ci95": [
+      1.2729927677995185,
+      1.7855396115230067
+     ]
+    },
+    "k_nonpermafrost_classes": {
+     "point": 1.0595998206003188,
+     "ci95": [
+      0.8425906814280704,
+      1.4547979418656662
+     ]
+    },
+    "note": "non-permafrost k rests on 3 site clusters (Bog, Fen towers; no Marsh tower), fewer than the 5 needed for an interval elsewhere in E37; its interval is indicative only. In 36 of 2000 draws no non-permafrost cluster is drawn (permafrost: 0), the k of that group is undefined, and those draws are left out of the split-k intervals (percentiles over the defined draws)"
+   }
+  }
+ },
+ "baseline_k0953": {
+  "total_Tg": 28.419194368920902,
+  "by_class_Tg": {
+   "Bog": 6.464273597119782,
+   "Fen": 12.544791560696828,
+   "Marshes": 4.750391039324639,
+   "PermBog": 0.8505366723811746,
+   "PermWet": 3.8092014993984766
+  }
+ }
+}

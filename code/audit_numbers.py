@@ -41,7 +41,7 @@ WHITE = {
                95,    # confidence level
                400,   # boosting iterations of the published configuration
                55,    # blocks remaining after deleting one of 56
-               -145.38,   # published Narsarsuaq longitude (data error discussed in Supplement S1)
+               -145.38,   # published Narsarsuaq longitude (data error discussed in the SI, sec:s-extraction)
                469, 1970],  # BAWLD grid of 23 469 cells (thin-space split); WorldClim 1970-2000 normal
 }
 white = np.array(sorted(set(WHITE["design"])), float)

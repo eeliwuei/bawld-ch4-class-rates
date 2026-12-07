@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supplement S1: cross-scale illustration with WetCH4 (Ying et al. 2025), eddy-covariance-trained,
+"""SI sec:s-wetch4 / fig:s-wetch4: cross-scale illustration with WetCH4 (Ying et al. 2025), eddy-covariance-trained,
 0.1 deg daily 2016-2022. Growing-season (June-August) mean at each chamber coordinate of the canonical
 510-record table, averaged to sites. Descriptive only: non-contemporaneous, footprint-mismatched."""
 import sys, math

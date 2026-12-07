@@ -443,5 +443,20 @@
   "US-Bes": 0.891,
   "US-Ivo": 0.924,
   "US-Los": 1.008
+ },
+ "km_to_nearest_k_site_by_site": {
+  "DE-Hte": 1438.2,
+  "DE-SfN": 2058.9,
+  "DE-Zrk": 1436.5,
+  "FI-Lom": 234.6,
+  "FI-Sii": 363.7,
+  "FR-LGt": 2468.5,
+  "RU-Ch2": 109.3,
+  "SE-Deg": 585.1,
+  "US-Atq": 364.4,
+  "US-Beo": 396.6,
+  "US-Bes": 396.2,
+  "US-Ivo": 249.0,
+  "US-Los": 1938.1
  }
 }

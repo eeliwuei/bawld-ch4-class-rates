@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """E27: the two season terms on BAWLD-CH4 eddy-covariance wetland records that report annual and growing-season flux
-(independent of the chamber records used to estimate our annualisation factor)."""
+(not used to estimate our annualisation factor; two of the five screened sites lie within 10 km of its calibration sites,
+so the test is also reported without them)."""
 import sys, csv
 sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
 from core import *
@@ -41,6 +42,27 @@ out = {"n_records": int(len(E)), "n_sites": int(E["site"].nunique()), "classes":
 Es = E[(E["D_eff"] >= 30) & (E["D_eff"] <= 365)].copy()
 out["screened_30_365_days"] = {"n_records": int(len(Es)), "n_sites": int(Es["site"].nunique()), "excluded_D_eff": sorted(E.loc[~E.index.isin(Es.index), "D_eff"].round(1).tolist()),
                                "ours": summ(Es["p_ours"].values, Es), "kuhn_season_term": summ(Es["p_kuhn"].values, Es)}
+# two BAWLD-CH4 towers share a site with the chamber records used to estimate k: screened records without sites within
+# 10 km of a calibration site (the rule of e24 and e37); E and the records file are unchanged
+KC = pd.read_csv(RES + "/e23_season_records.csv")[["lat", "lon"]].drop_duplicates().values
+def km_to_k_site(lat, lon, flip=True):
+    t = BallTree(np.radians(KC), metric="haversine")
+    d1 = t.query(np.radians(np.c_[lat, lon]), k=1)[0][:, 0]
+    if not flip:
+        return d1 * 6371.0
+    d2 = t.query(np.radians(np.c_[lat, -np.asarray(lon)]), k=1)[0][:, 0]  # longitude sign errors
+    return np.minimum(d1, d2) * 6371.0
+kmk = pd.Series(km_to_k_site(Es["lat"].values, Es["lon"].values), index=Es.index)               # screening rule (as in e37)
+kmt = pd.Series(km_to_k_site(Es["lat"].values, Es["lon"].values, flip=False), index=Es.index)   # great-circle distance
+out["screened_30_365_days"]["km_to_nearest_k_site_by_site"] = {s_: round(float(kmt[Es["site"] == s_].min()), 1) for s_ in Es["site"].unique()}
+out["screened_30_365_days"]["km_k_site_rule_by_site"] = {s_: round(float(kmk[Es["site"] == s_].min()), 1) for s_ in Es["site"].unique()}
+Ef = Es[kmk > 10].copy()
+out["screened_far_from_k_sites"] = {"rule": "screened 30-365 days and more than 10 km from every site used to estimate k (results/e23_season_records.csv)",
+                                    "n_records": int(len(Ef)), "n_sites": int(Ef["site"].nunique()),
+                                    "sites_dropped": sorted(set(Es["site"]) - set(Ef["site"])),
+                                    "ours": summ(Ef["p_ours"].values, Ef), "kuhn_season_term": summ(Ef["p_kuhn"].values, Ef)}
+out["screened_far_from_k_sites"]["sum_ratio_by_site"] = {t_: {s_: float(g[c_].sum() / g["an"].sum()) for s_, g in Ef.groupby("site")}
+                                                         for t_, c_ in (("ours", "p_ours"), ("kuhn_season_term", "p_kuhn"))}
 print(json.dumps(out), flush=True)
 E.to_csv(RES + "/e27_ec_season_records.csv", index=False)
 save_json(out, "e27_ec_season.json")
