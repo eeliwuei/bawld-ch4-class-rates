@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """E11: position of three temperate Northeast Asian wetland areas relative to the climate of the compiled
 chamber sites: WorldClim mean annual temperature and TerraClimate v1.1 May-September mean temperature (1981-2010)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, json
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio, netCDF4 as nc
 
@@ -19,7 +20,7 @@ dsx, dsn = nc.Dataset(URL.format(v="tmax")), nc.Dataset(URL.format(v="tmin"))
 lat, lon = dsx.variables["lat"][:], dsx.variables["lon"][:]
 tv = dsx.variables["time"]; dates = nc.num2date(tv[:], tv.units, only_use_cftime_datetimes=False)
 idx = np.array([i for i, d in enumerate(dates) if 1981 <= d.year <= 2010 and 5 <= d.month <= 9])
-B = "/deepet/zhu_wetland_ai/flux_upscale/data/worldclim/wc2.1_10m_bio_1.tif"
+B = _p.SRC + "/data/worldclim/wc2.1_10m_bio_1.tif"
 with rasterio.open(B) as r:
     for k, (la, lo) in PTS.items():
         i, j = int(np.abs(lat - la).argmin()), int(np.abs(lon - lo).argmin())

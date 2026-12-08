@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Figures for the v2 manuscript. Every plotted number is read from results/ files."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, json, os
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -29,7 +30,7 @@ def save(fig, name):
 def fig_map():
     import geopandas as gpd
     from shapely.geometry import box
-    land = gpd.read_file("/deepet/zhu_wetland_ai/bg_v2/ext/basemap/ne_50m_land/ne_50m_land.shp")
+    land = gpd.read_file(_p.EXT + "/basemap/ne_50m_land/ne_50m_land.shp")
     land = land.clip(box(-180, 40, 180, 90)).to_crs("EPSG:3995")
     s = df.groupby("SiteID").agg(lat=("lat", "mean"), lon=("lon", "mean"), y=("y", "mean"), n=("y", "size"),
                                  blk=("block", "first"))
@@ -270,7 +271,7 @@ def fig_wetch4():
 def fig_domain():
     import openpyxl
     e19 = J("e19_budget.json"); e22 = J("e22_rate_estimator.json")
-    ws = openpyxl.load_workbook("/deepet/zhu_wetland_ai/bg_v2/ext/kuhn2025/kuhn2025_SI.xlsx", data_only=True)["S1 -Wetlands emissions"]
+    ws = openpyxl.load_workbook(_p.EXT + "/kuhn2025/kuhn2025_SI.xlsx", data_only=True)["S1 -Wetlands emissions"]
     rows = [r for r in ws.iter_rows(values_only=True)]
     hdr = next(r for r in rows if r[0] == "Model")
     col = {v: i for i, v in enumerate(hdr) if v}

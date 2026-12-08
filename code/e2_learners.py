@@ -7,8 +7,9 @@ tuned learners with non-negative weights fitted on inner out-of-fold predictions
 
 Usage: e2_learners.py <tag> <featureset>   featureset names are defined in features.py
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time, itertools
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build
 from sklearn.ensemble import ExtraTreesRegressor

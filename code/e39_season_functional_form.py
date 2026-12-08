@@ -35,9 +35,10 @@ r6 addendum (key r6_addendum; E39_ADDENDUM_ONLY=1 merges it into the existing JS
    WorldClim normal for all 43 site-years.
 Output: results/e39_season_functional_form.json, logs/e39_season_form.log.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, os, json, hashlib, datetime, importlib.util, warnings
 warnings.filterwarnings("ignore")
-ROOT = "/deepet/zhu_wetland_ai/bg_v2"; CODE = ROOT + "/code"; RESD = ROOT + "/results"
+ROOT = _p.ROOT; CODE = ROOT + "/code"; RESD = ROOT + "/results"
 NMC = int(os.environ.get("E39_NMC", "10000"))
 sys.path.insert(0, CODE)
 

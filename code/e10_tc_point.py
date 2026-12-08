@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """E10: time-matched TerraClimate predictors in point mode (fixed HGBR and fold-internal ridge, LOBO)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build
 df = load(); y = df["y"].values; blk = df["block"].values; lobo = groups_to_folds(blk)

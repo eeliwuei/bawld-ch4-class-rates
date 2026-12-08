@@ -7,8 +7,9 @@ b) block influence: drop one block entirely, rerun LOBO on the remainder.
 c) temporal transfer: hold out an observation period and every record sharing a block with it.
 d) environmental transfer: train in one biome / permafrost region, test in another.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 t0 = time.time()

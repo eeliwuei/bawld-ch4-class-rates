@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """E12b: class composition of chamber records vs mapped (BAWLD) class areas around each geographic cluster."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 df = load(); cls = df["Class"].astype(str).str.strip().values
 geo = geo_clusters(df["lat"].values, df["lon"].values, k=10, seed=0)
 E = pd.read_csv(RES + "/e12_budget_transfer.csv")
-B = "/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf"
+B = _p.SRC + "/data/bawld_lc/BAWLD_V1.dbf"
 f_ = open(B, "rb"); hdr = f_.read(32); nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)

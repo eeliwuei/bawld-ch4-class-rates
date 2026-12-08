@@ -7,8 +7,9 @@ c) label-noise curve: class accuracy needed for positive point-scale transfer
 d) conformal prediction intervals (block-grouped, CV+ style), coverage and width
 e) decision diagnostics: capture / regret curves at k = 0.05 .. 0.30 with nested smearing
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build
 

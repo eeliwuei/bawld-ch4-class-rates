@@ -2,13 +2,14 @@
 """SI sec:s-wetch4 / fig:s-wetch4: cross-scale illustration with WetCH4 (Ying et al. 2025), eddy-covariance-trained,
 0.1 deg daily 2016-2022. Growing-season (June-August) mean at each chamber coordinate of the canonical
 510-record table, averaged to sites. Descriptive only: non-contemporaneous, footprint-mismatched."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, math
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import netCDF4 as nc
 from scipy.stats import spearmanr
 
-NCF = "/deepet/zhu_wetland_ai/flux_upscale/data/wetch4/fch4_intensity.nc"
+NCF = _p.SRC + "/data/wetch4/fch4_intensity.nc"
 NMOL_TO_MGD = 16.043e-6 * 86400.0
 df = load()
 d = nc.Dataset(NCF)

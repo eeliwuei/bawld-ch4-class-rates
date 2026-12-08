@@ -8,8 +8,9 @@ For each product x extraction radius:
     (7 classes and wetland/upland) from map features; the flux prediction is the probability-
     weighted mean of in-fold class rates, sum_c P(c|x) mu_c. Accuracy and NSE under LOBO.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build, merged
 from sklearn.linear_model import LogisticRegression

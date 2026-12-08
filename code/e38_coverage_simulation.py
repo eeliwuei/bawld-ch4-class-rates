@@ -76,6 +76,7 @@ Part B (E38b): small-cluster inference for ratios of sums (the E37 tower statist
 Usage: python e38_coverage_simulation.py [gate|a|b|all]   (env: E38_R, E38_NMC, E38_R30, E38_NB30, E38_RB, BG_NJOBS)
 Outputs: results/e38_coverage_simulation.json, results/e38_worlds.csv.gz; partial results results/e38_partial_*.json.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, os, ast, json, hashlib, time, datetime, warnings
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np, pandas as pd
@@ -83,7 +84,7 @@ from joblib import Parallel, delayed
 from scipy import stats
 
 warnings.filterwarnings("ignore")
-ROOT = "/deepet/zhu_wetland_ai/bg_v2"; RES = ROOT + "/results"; CODE = ROOT + "/code"
+ROOT = _p.ROOT; RES = ROOT + "/results"; CODE = ROOT + "/code"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "all"
 R = int(os.environ.get("E38_R", "2000")); NMC = int(os.environ.get("E38_NMC", "2000"))
 R30 = int(os.environ.get("E38_R30", "400")); NB30 = int(os.environ.get("E38_NB30", "100"))

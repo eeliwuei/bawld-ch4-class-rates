@@ -5,10 +5,10 @@ Written from scratch; it imports nothing from, and copies nothing out of, e37_*.
 Runs on the Mac only (numpy, pandas, scipy, PIL). Output: results/check_r6_fable_independent.json.
 
 Inputs
-  ext_data/Arctic_Boreal_CO2_Flux_V2_2448/data/Arctic_Boreal_CO2_Flux_V2_Terrestrial.csv   (rows with data_usage == 'Tier1' only)
+  ext/abcflux_v2/data/Arctic_Boreal_CO2_Flux_V2_Terrestrial.csv   (rows with data_usage == 'Tier1' only)
   results/e19_budget.json (k, class rates), results/e19_cells.csv (cell areas, D0, region), results/e31_tower_season.json
   (month shares of BAWLD-CH4 chamber records), results/e30_hierarchical_levels.json (variance components for part d),
-  data_mirror/canonical_records.csv (390 wetland chamber records, part d),
+  data/canonical_records.csv (390 wetland chamber records, part d),
   results/e37_sites.csv: used for ONE thing only, the distance of each tower to the nearest k calibration site (the
   calibration-site list is not on this machine), and afterwards as a comparison target for the values recomputed here.
   WorldClim 2.1 10' monthly mean temperature (public file wc2.1_10m_tavg.zip), read from $WC_TAVG_DIR
@@ -28,7 +28,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
-ABC = os.path.join(ROOT, "ext_data/Arctic_Boreal_CO2_Flux_V2_2448/data/Arctic_Boreal_CO2_Flux_V2_Terrestrial.csv")
+ABC = os.path.join(ROOT, "ext/abcflux_v2/data/Arctic_Boreal_CO2_Flux_V2_Terrestrial.csv")
 WCD = os.environ.get("WC_TAVG_DIR", "/tmp/wc21_tavg_10m_dl")
 WC_URL = "https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_tavg.zip"
 MDAYS = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
@@ -629,7 +629,7 @@ for sname, ng in sizes.items():
         D_["d1_few_cluster_ratio_coverage"]["configs"][f"{sname}|tau={tau}|rho={rho}|heavy={int(heavy)}"] = run_d1(ng, tau, rho, heavy)
 
 # ---- d2: bootstrap intervals for the rate x regional-transfer core of the budget, real design, synthetic fluxes
-rec = pd.read_csv(os.path.join(ROOT, "data_mirror/canonical_records.csv"))
+rec = pd.read_csv(os.path.join(ROOT, "data/canonical_records.csv"))
 rec = rec[rec["Class"].isin(BCLS)].reset_index(drop=True)
 assert len(rec) == 390
 obs_means = rec.groupby("Class")["CH4Av"].mean().reindex(BCLS).values

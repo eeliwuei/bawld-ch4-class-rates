@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """E8b: skill of class rates when the class is supplied by an oracle map that reports the majority
 field class of each published coordinate (the best any map could do at these coordinates)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, collections
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 df = load(); y = df["y"].values; blk = df["block"].values; cid = df["coord_id"].values
 cls = df["Class"].astype(str).str.strip().values

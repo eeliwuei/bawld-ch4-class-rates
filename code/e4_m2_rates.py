@@ -8,8 +8,9 @@ time-matched climate covariates add transferable skill *within* class?
 
 Usage: e4_m2_rates.py <tag> <extra_csv_or_none> <colA,colB,...>   (extra columns joined on rec)
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import statsmodels.formula.api as smf
 import warnings

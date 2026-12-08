@@ -3,6 +3,7 @@
 Everything that touches the held-out fold (imputation, scaling, tuning, smearing)
 is fitted inside the outer training fold.
 """
+import paths as _p  # repository layout (code/paths.py)
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import json, hashlib, math
@@ -16,7 +17,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
-ROOT = "/deepet/zhu_wetland_ai/bg_v2"
+ROOT = _p.ROOT
 DATA = ROOT + "/data"
 RES = ROOT + "/results"
 N_JOBS = int(os.environ.get("BG_NJOBS", "24"))

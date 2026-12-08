@@ -9,8 +9,9 @@ d) temporal transfer: train on the other two periods (shared blocks removed), wi
 e) environmental transfer by biome and by an independent permafrost map (Obu et al. 2019),
    classes with fewer than 10 training records fall back to the training mean; CIs
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 

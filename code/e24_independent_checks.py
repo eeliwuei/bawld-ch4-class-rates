@@ -18,8 +18,9 @@
    identifier or a matching plot description and year; the script checks every listed link against these criteria.
 Intervals resample sites.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree
@@ -120,7 +121,7 @@ def study_key(ref):
 
 T["sur"], T["yr"] = zip(*[study_key(r) for r in T["Reference"]])
 # BAWLD-CH4 terrestrial records: coordinates and studies
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 BW = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), ref=r[ix["Reference"]], cls=r[ix["Class"]].strip(), av=num(r, "CH4Av"),

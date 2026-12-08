@@ -7,9 +7,10 @@ CH4 months are dropped when e37_abcflux_season.py builds its units, so the publi
 site clusters and the bootstrap are those of e37_abcflux_season.py: its definitions (everything above its "sets"
 marker, which reads data and writes nothing) are executed unchanged here, and the SHA-256 of that file is recorded.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, hashlib
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
-SRC = "/deepet/zhu_wetland_ai/bg_v2/code/e37_abcflux_season.py"
+sys.path.insert(0, _p.CODE)
+SRC = _p.CODE + "/e37_abcflux_season.py"
 MARK = "# ---------------------------------------------------------------- sets"
 _src = open(SRC).read()
 assert _src.count(MARK) == 1

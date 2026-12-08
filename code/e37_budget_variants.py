@@ -14,9 +14,10 @@ and for non-permafrost classes (Bog, Fen, Marshes = Bog, Fen, Marsh towers).
 Interval: tower site clusters resampled with replacement (the E37 bootstrap: 2000 draws, seed 37), required k recomputed
 in every replicate; class rates, class areas, D0 and the threshold are held fixed.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct, hashlib
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
-SRC = "/deepet/zhu_wetland_ai/bg_v2/code/e37_abcflux_season.py"
+sys.path.insert(0, _p.CODE)
+SRC = _p.CODE + "/e37_abcflux_season.py"
 MARK = "# ---------------------------------------------------------------- sets"
 _src = open(SRC).read()
 assert _src.count(MARK) == 1
@@ -36,7 +37,7 @@ dfr = load()
 raw = dfr["CH4Av"].values.astype(float); cls = dfr["Class"].astype(str).str.strip().values
 MAP = {"Bog": "BOG", "Fen": "FEN", "Marshes": "MAR", "PermBog": "PEB", "PermWet": "WTU"}
 WETC = list(MAP)
-f_ = open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
+f_ = open(_p.SRC + "/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
 nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)

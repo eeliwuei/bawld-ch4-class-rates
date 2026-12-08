@@ -10,15 +10,16 @@ of the cluster's records are weighted by
 Variants: all represented classes, and wetland classes only (then "one" is a single wetland rate).
 Sensitivity: radius 100/250/500 km, k = 8/10/12. Cluster bootstrap interval of the median |log10 ratio|.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 df = load()
 raw = df["CH4Av"].values.astype(float); cls = df["Class"].astype(str).str.strip().values; blk = df["block"].values
 WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]; UPC = ["UpTundra", "Boreal"]
 MAPC = {"Bog": "BOG", "Fen": "FEN", "Marshes": "MAR", "PermBog": "PEB", "PermWet": "WTU", "UpTundra": "TUN", "Boreal": "BOR"}
-f_ = open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
+f_ = open(_p.SRC + "/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
 nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)

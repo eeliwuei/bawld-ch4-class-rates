@@ -13,8 +13,9 @@ distinct identities), each with 20 draws of new regional effects. Areas (BAWLD c
 k are fixed, so the interval covers the rate term and its regional level only, comparable with the rates-only and
 level-transfer-only Monte Carlo of e19.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, warnings
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import statsmodels.formula.api as smf
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """S1b: site rankings on the 78 WetCH4 sites: WetCH4, class rates (known class) and the tuned point model."""
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from scipy.stats import spearmanr
 load()

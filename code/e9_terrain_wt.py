@@ -7,8 +7,9 @@ c) deployable water-table chain on top of class rates: WT is cross-fitted inside
    training fold (training records carry inner out-of-fold WT predictions, held-out records carry
    predictions from the model fitted on the outer training fold), then added to the class-rate model
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build, merged
 import warnings

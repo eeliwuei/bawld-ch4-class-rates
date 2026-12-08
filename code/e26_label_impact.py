@@ -8,8 +8,9 @@ budget (BAWLD class areas, WorldClim season, annualisation k) is recomputed, wit
 A second set of draws first resamples the studies that contribute links, so that the interval reflects how few studies
 carry the observed transitions.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 rng = np.random.default_rng(0)

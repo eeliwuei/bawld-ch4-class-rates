@@ -15,8 +15,9 @@ Predictions of the growing-season mean, all trained on the static-chamber wetlan
 Scores per tower set: summed prediction / summed observation (95 % interval from resampling sites), median
 log10(prediction / observation) over sites with positive flux, Spearman correlation across sites.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, csv, struct
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree
@@ -35,7 +36,7 @@ btc = BallTree(np.radians(cells[["lat", "lon"]].values), metric="haversine")
 
 # point model, as in e28
 FR = ["WET", "BOG", "FEN", "MAR", "PEB", "WTU", "TUN", "BOR", "LAK", "RIV"]
-f_ = open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
+f_ = open(_p.SRC + "/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
 nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)
@@ -103,7 +104,7 @@ def score(obs, P, site):
 
 out = {"rates_mean": mu, "rates_median": med, "one_rate": one, "smearing_point_model": smear}
 # (a) BAWLD-CH4 towers, one value per site
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 E = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), av=num(r, "CH4Av"), cls=r[ix["Class"]].strip(), site=r[ix["SiteID"]].strip(),

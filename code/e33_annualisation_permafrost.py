@@ -15,8 +15,9 @@ source per 0.1 degree location (the first in the order above where locations rep
 Medians of location values are reported as well. Budget sensitivities replace k0 for the PermBog and PermWet classes
 (and, separately, for all classes) by the continuous-measurement factors, or scale k0 by the continuous/manual ratio.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from sklearn.neighbors import BallTree
 

@@ -14,8 +14,9 @@ i) environmental transfer with an independent permafrost map (Obu et al. 2019)
 j) within-class temperature range and minimum detectable slope
 k) eddy-covariance test at site level
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct, collections
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 from scipy.stats import spearmanr
@@ -142,7 +143,7 @@ out["variance_decomposition"] = {"between_class": float(((cmean - yy.mean()) ** 
 print("d", out["variance_decomposition"], flush=True)
 
 # ---------------------------------------------------------------- e) regional budget transfer with BAWLD class areas
-B = "/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf"
+B = _p.SRC + "/data/bawld_lc/BAWLD_V1.dbf"
 f_ = open(B, "rb"); hdr = f_.read(32); nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12])
 flds = []
 for _ in range((hlen - 33) // 32):

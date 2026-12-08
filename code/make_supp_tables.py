@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 R = os.path.join(os.path.dirname(__file__), "..", "results")
-D = os.path.join(os.path.dirname(__file__), "..", "data_mirror")
+D = os.path.join(os.path.dirname(__file__), "..", "data")
 OUT = os.path.join(os.path.dirname(__file__), "..", "manuscript_cee", "supp_tables.tex")
 J = lambda n: json.load(open(os.path.join(R, n)))
 f3 = lambda v: "--" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f"${v:+.3f}$"
@@ -13,8 +13,8 @@ tex = []
 
 # tab:s-corr: field class vs mapped composition (record medians)
 can = pd.read_csv(os.path.join(D, "canonical_records.csv"))
-lc = pd.read_csv(os.path.join(D, "landcover_coord.csv"))
-lr = pd.read_csv(os.path.join(D, "landcover_record.csv"))
+lc = pd.read_csv(os.path.join(D, "..", "ext", "landcover", "landcover_coord.csv"))
+lr = pd.read_csv(os.path.join(D, "..", "ext", "landcover", "landcover_record.csv"))
 m = can.merge(lc.drop(columns=[c for c in lc.columns if c in can.columns and c != "coord_id"]), on="coord_id").merge(
     lr[["rec"] + [c for c in lr.columns if c.startswith("cci_")]], on="rec")
 cols = [("wc10_herbwet_r500", "WC herb.\\ wetland 0.5\\,km"), ("wc10_mosslichen_r500", "WC moss/lichen 0.5\\,km"),

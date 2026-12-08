@@ -10,8 +10,9 @@ b) CV+ intervals (Barber et al. 2021) with blocks as the leave-out unit, nested 
 c) hotspot capture (91 sites): class rates with random tie-breaking (500 permutations); a deployable
    variant in which class probabilities come from the map-to-class classifier
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time, math
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 from sklearn.ensemble import RandomForestClassifier

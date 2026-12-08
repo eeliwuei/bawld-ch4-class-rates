@@ -2,8 +2,9 @@
 """E27: the two season terms on BAWLD-CH4 eddy-covariance wetland records that report annual and growing-season flux
 (not used to estimate our annualisation factor; two of the five screened sites lie within 10 km of its calibration sites,
 so the test is also reported without them)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, csv
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree
@@ -11,7 +12,7 @@ rng = np.random.default_rng(0)
 WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]
 NGS = {"Bog": 1 / 0.83, "Fen": 1 / 0.83, "Marshes": 1 / 0.83, "PermWet": 1 / 0.83, "PermBog": 1 / 0.70}
 DAYS = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 E = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), av=num(r, "CH4Av"), an=num(r, "CH4An"), cls=r[ix["Class"]].strip(),

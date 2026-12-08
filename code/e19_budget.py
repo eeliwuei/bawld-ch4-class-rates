@@ -24,8 +24,9 @@ Uncertainty (Monte Carlo):
 Also: estimator, class-scheme and country-jackknife sensitivities, and attribution against Kuhn et al. (2025)
 using their per-cell growing-season days and non-growing-season factors.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct, csv
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio, geopandas as gpd
 from scipy.stats import spearmanr
@@ -41,7 +42,7 @@ WETC = list(MAP)
 out = {}
 
 # ---- BAWLD cells
-f_ = open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
+f_ = open(_p.SRC + "/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
 nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)
@@ -123,7 +124,7 @@ out["season_days"] = {"cell_area_weighted_mean_wetland": float((D0 * Awet).sum()
                       "chamber_records_median": float(np.median(season(0.0, Tr)))}
 
 # ---- annualisation factor (wetland-class chamber records reporting both annual and growing-season flux)
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}; R = [r for r in rows[1:] if len(r) >= len(h)]
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 ann = [(num(r, "LatDec"), num(r, "LongDec"), num(r, "CH4Av"), num(r, "CH4An"), r[ix["SiteID"]].strip(), r[ix["Class"]].strip()) for r in R

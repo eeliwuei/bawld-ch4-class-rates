@@ -10,8 +10,9 @@ resampling sites (0.1 degree locations); a budget-level factor weights the class
 Estimators: median; back-transformed mean of log10(x + 10) (records, and sites weighted equally); geometric mean
 of positive values (back-transformed mean of ln x); back-transformed mean of ln(x + 1).
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, csv
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 rng = np.random.default_rng(0)
@@ -27,7 +28,7 @@ EST = {
 }
 
 # ---------------------------------------------------------------- data sets
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}
 num = lambda r, c: float(r[ix[c]]) if r[ix[c]].strip() not in ("", "-", "NA") else np.nan
 BW = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), x=num(r, "CH4Av"), cls=r[ix["Class"]].strip(), meth=r[ix["Meth"]].strip())

@@ -11,12 +11,13 @@ Outputs (data/):
   coords.csv              the distinct record coordinates with their precision
   record_months.csv       long table (rec, year, month) for time matching
 """
+import paths as _p  # repository layout (code/paths.py)
 import csv, re, struct, sys, json
 import numpy as np
 import rasterio
 
-B = "/deepet/zhu_wetland_ai/flux_upscale"
-OUT = "/deepet/zhu_wetland_ai/bg_v2/data"
+B = _p.SRC
+OUT = _p.DATA
 MISS = {"", "-", "NA", "NAN", "NULL", "#N/A", "na", "nan"}
 
 

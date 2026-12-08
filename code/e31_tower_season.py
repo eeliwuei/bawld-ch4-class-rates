@@ -13,8 +13,9 @@ al. (2025) (mean flux x 30 x min(months above 1 degC, 6) x 1/0.83, or 1/0.70 for
 the measured annual flux. Summed prediction / summed observation, with 95 % intervals from resampling sites; the
 implied k (annual / (mean flux x D)) per site is also reported.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree

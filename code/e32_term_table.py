@@ -8,8 +8,9 @@ thresholds of 1-3 degC, e19), class areas (an independent peatland map, e29), cl
 the observed transitions, e26), stratification (one or two wetland rates, e19). Sampling and transfer terms are the
 95 % intervals of the Monte Carlo of e19 for each source alone and of the hierarchical model of e30.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]

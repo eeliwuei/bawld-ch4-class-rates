@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# third-party inputs (see README)
+ext/source/
+ext/kuhn2025/
+ext/abcflux_v2/
+ext/treat2018/
+ext/hugelius2020v2/
+ext/worldclim_tavg/
+ext/basemap/

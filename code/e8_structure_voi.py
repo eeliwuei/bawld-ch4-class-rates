@@ -6,8 +6,9 @@ a) structure: variance within shared coordinates, coordinate-level ceiling, coor
 b) area of applicability (Meyer & Pebesma 2021) per fold; skill inside vs outside
 c) value of field information on top of class rates (M2): water table, vegetation, soil temperature
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time, collections
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build
 

@@ -14,8 +14,9 @@ B) Season term at the wetland chamber records that report both annual and growin
    effective days (1000 CH4An / CH4Av) against WorldClim days above 0 degC (our term) and against the
    growing-season days of the enclosing cell times the non-growing-season factor (their term).
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from scipy.optimize import minimize
 import rasterio
@@ -152,7 +153,7 @@ print("F", out["F_random_intercept"], flush=True)
 
 # ---------------------------------------------------------------- B) season term at the annual-flux records
 import csv
-rows = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rows = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rows[0]; ix = {c: i for i, c in enumerate(h)}; R = [x for x in rows[1:] if len(x) >= len(h)]
 num = lambda x, c: float(x[ix[c]]) if x[ix[c]].strip() not in ("", "-", "NA") else np.nan
 A = pd.DataFrame([dict(lat=num(x, "LatDec"), lon=num(x, "LongDec"), av=num(x, "CH4Av"), an=num(x, "CH4An"), gsl=num(x, "GrowSL"),

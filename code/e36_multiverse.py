@@ -10,8 +10,9 @@ For each specification: budget (Tg/yr) and the ratio of our season term to the p
 areas, sum A mu D k / sum A mu gsd NGS (gsd = the published growing-season days of each cell, NGS = 1/0.83, 1/0.70 for
 permafrost bogs), as in the attribution of e19.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, itertools
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 

@@ -1,0 +1,33 @@
+{
+ "n_records": 510,
+ "n_sites": 91,
+ "n_studies": 102,
+ "n_blocks": 56,
+ "n_coords": 148,
+ "year_imputed": 4,
+ "months_imputed": 2,
+ "median_pub_lag": 3,
+ "month_count_mismatch": 3,
+ "month_mismatch_examples": [
+  [
+   400,
+   "JAS",
+   1.0
+  ],
+  [
+   426,
+   "JASO",
+   3.0
+  ],
+  [
+   427,
+   "JASO",
+   3.0
+  ]
+ ],
+ "year_range": [
+  1974,
+  2019
+ ],
+ "negative_records": 75
+}

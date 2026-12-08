@@ -6,8 +6,9 @@ TerraClimate, Sentinel-2), alone and added to the legacy tier T3: block-aware ri
 Delta NSE = NSE(set) - NSE(climatology), paired block bootstrap (blocks resampled jointly).
 Per family the extraction with the highest Delta is reported, which favours point mode.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import build, merged
 import warnings

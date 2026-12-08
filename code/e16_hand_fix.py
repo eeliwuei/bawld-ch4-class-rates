@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """E16: sensitivity of the legacy gridded tier to the corrected HAND value (tile-edge fix, metres)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 df = load(); M = merged(df); y = df["y"].values; blk = df["block"].values; lobo = groups_to_folds(blk)

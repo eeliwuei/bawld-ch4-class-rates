@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """E17: data-quality numbers quoted in the supplement, computed from the extraction tables."""
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 df = load(); M = merged(df)

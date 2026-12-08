@@ -4,13 +4,14 @@ BAWLD-CH4 (method flag E). For each EC record, every chamber record from the sam
 study-site block (if the EC site is also a chamber site) is removed from training, so the test is
 independent in measurement type and in study-site component.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, csv, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio, struct
 from scipy.stats import spearmanr
 
-B = "/deepet/zhu_wetland_ai/flux_upscale"
+B = _p.SRC
 MISS = {"", "-", "NA", "NAN", "NULL", "#N/A", "na", "nan"}
 
 

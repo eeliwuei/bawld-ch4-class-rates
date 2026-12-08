@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """E15: nested super learner (e2_learners.py) on the best extraction of each predictor family and on all families combined."""
+import paths as _p  # repository layout (code/paths.py)
 import subprocess, sys
 SPECS = {
  "fam_gsw250": "LOC+CLIM+HYD+re:^gsw_(occ_mean|occ_gt0|occ_gt50|seas_mean)_r250$",
@@ -12,5 +13,5 @@ SPECS = {
 }
 for tag, spec in SPECS.items():
     print("RUN", tag, flush=True)
-    subprocess.run([sys.executable, "/deepet/zhu_wetland_ai/bg_v2/code/e2_learners.py", tag, spec], check=False)
+    subprocess.run([sys.executable, _p.CODE + "/e2_learners.py", tag, spec], check=False)
 print("E15_DONE")

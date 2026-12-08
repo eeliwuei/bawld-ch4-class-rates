@@ -14,8 +14,9 @@ tundra includes mineral wetlands that a peat map does not cover); (c) peat exten
 peat classes of each cell by their BAWLD shares (cells without BAWLD peat classes use the map's own split); this
 separates extent from composition. Rates (arithmetic class means), D (months above 0 degC) and k as in e19.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from pyproj import CRS, Proj, Transformer

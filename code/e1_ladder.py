@@ -5,8 +5,9 @@ Designs: repeated record-random 5-fold (x100), repeated block-grouped 5-fold (x1
 training fraction as random 5-fold), leave-one-study/site/block-out, leave-one-geo-cluster-out
 (spherical k-means, k=10), leave-one-country-out, and leave-one-block-out with spatial buffers.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 t0 = time.time()

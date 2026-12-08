@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """E0: reproduce the published core numbers with the v2 library before extending anything."""
+import paths as _p  # repository layout (code/paths.py)
 import sys, time
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 t0 = time.time()

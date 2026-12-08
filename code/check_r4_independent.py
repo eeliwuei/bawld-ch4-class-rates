@@ -46,8 +46,7 @@ chk("multiverse: share of specifications with our season term below the publishe
 
 # 5. FLUXNET-CH4 season test (BAWLD domain, Jul-Sep): sum ratio of our term from the implied k per site
 e31 = J("e31_tower_season.json")
-FP = [p for p in [os.path.join(R, "..", "data_mirror", "fluxnetch4", "delwiche2021_B3_sites.csv"),
-                  os.path.join(R, "..", "github_repo", "data_mirror", "fluxnetch4", "delwiche2021_B3_sites.csv")] if os.path.exists(p)][0]
+FP = os.path.join(R, "..", "ext", "fluxnetch4", "delwiche2021_B3_sites.csv")
 F = pd.read_csv(FP)
 F = F.set_index("SITE_ID"); C2 = 16.04 / 12.01
 dom = e31["in_bawld_domain"]; kim = e31["JAS"]["implied_k"]["by_site"]

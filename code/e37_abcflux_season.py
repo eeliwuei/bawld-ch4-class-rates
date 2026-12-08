@@ -19,8 +19,9 @@ Summed prediction / summed measurement, intervals from resampling site clusters 
 decomposition into window bias (mean x D / flux of the months inside the season) and non-growing-season increment
 (annual / flux of the months inside the season). Units within 10 km of a calibration site of k are excluded.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, csv, re, hashlib, datetime
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree
@@ -136,7 +137,7 @@ out["candidate_units"] = {"n": N, "by_method": U["flux_method"].value_counts().t
                           "sites_by_method": U.groupby("flux_method")["site_name"].nunique().to_dict()}
 
 # ---------------------------------------------------------------- calibration sites of k (e19 filter) and distances
-rws = list(csv.reader(open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
+rws = list(csv.reader(open(_p.SRC + "/data/bawld_terrestrial.csv", encoding="utf-8", errors="replace")))
 h = rws[0]; ix = {cc: i for i, cc in enumerate(h)}
 num = lambda r, cc: float(r[ix[cc]]) if r[ix[cc]].strip() not in ("", "-", "NA") else np.nan
 KR = pd.DataFrame([dict(lat=num(r, "LatDec"), lon=num(r, "LongDec"), av=num(r, "CH4Av"), an=num(r, "CH4An"), site=r[ix["SiteID"]].strip(),

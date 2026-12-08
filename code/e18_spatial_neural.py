@@ -8,8 +8,9 @@ b) class rates with Gaussian-process interpolation of their residuals (regionall
    under leave-one-block-out, buffered leave-one-block-out and the purged geographic designs
 c) Sentinel-2 indices as a further point-mode family
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, time, itertools
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 from features import merged
 from sklearn.neural_network import MLPRegressor

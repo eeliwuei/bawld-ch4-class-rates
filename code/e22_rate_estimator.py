@@ -12,8 +12,9 @@ Summaries per class and pooled: median log10(estimate / held-out) over unit-clas
 summed predicted to summed observed flux over held-out records (a budget over held-out records).
 Intervals resample held-out units.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 
 df = load()

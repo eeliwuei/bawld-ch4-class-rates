@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """E1b: leave-one-study-out and leave-one-site-out with tuned point-mode comparators (block-aware ridge)."""
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 df = load(); y = df["y"].values; blk = df["block"].values; T = legacy_tiers(df)
 cls = df["Class"].astype(str).str.strip().values

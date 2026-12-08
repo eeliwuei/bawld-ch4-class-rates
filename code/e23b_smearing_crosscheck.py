@@ -15,8 +15,9 @@ site-group bootstrap (refit in each replicate). code/e23_lme4_check.R repeats th
    (33.17 Tg annual).
 5. Within their data: class arithmetic means against naive and smeared model predictions.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import save_json, ci, RES, ROOT
 import numpy as np, pandas as pd
 from scipy.optimize import minimize_scalar

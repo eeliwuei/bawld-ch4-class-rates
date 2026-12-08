@@ -10,8 +10,9 @@ The BAWLD fractions are taken from the nearest cell without a distance limit, so
 describe the test location; the point models are therefore also fitted without them (location and climate only).
 Scores: NSE on log10(flux + 10) and its gain over the training wetland mean; intervals resample test locations.
 """
+import paths as _p  # repository layout (code/paths.py)
 import sys, struct
-sys.path.insert(0, "/deepet/zhu_wetland_ai/bg_v2/code")
+sys.path.insert(0, _p.CODE)
 from core import *
 import rasterio
 from sklearn.neighbors import BallTree
@@ -20,7 +21,7 @@ rng = np.random.default_rng(0)
 WETC = ["Bog", "Fen", "Marshes", "PermBog", "PermWet"]
 DAYS = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
 FR = ["WET", "BOG", "FEN", "MAR", "PEB", "WTU", "TUN", "BOR", "LAK", "RIV"]
-f_ = open("/deepet/zhu_wetland_ai/flux_upscale/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
+f_ = open(_p.SRC + "/data/bawld_lc/BAWLD_V1.dbf", "rb"); hdr = f_.read(32)
 nrec, hlen, rlen = struct.unpack("<I H H", hdr[4:12]); flds = []
 for _ in range((hlen - 33) // 32):
     d_ = f_.read(32)

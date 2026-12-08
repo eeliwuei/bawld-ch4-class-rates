@@ -10,10 +10,11 @@ with finite values in all requested months is used (search over the 5 x 5 block 
 tmean = (tmax + tmin) / 2, months 1970-01 to the last month served.
 Output: ext/climate/towers_tc/tc_towers_monthly.csv (location x year x month), ext/climate/towers_tc/provenance.json.
 """
+import paths as _p  # repository layout (code/paths.py)
 import os, json, datetime, time
 import numpy as np, pandas as pd, netCDF4
 
-ROOT = "/deepet/zhu_wetland_ai/bg_v2"
+ROOT = _p.ROOT
 OUT = ROOT + "/ext/climate/towers_tc"
 os.makedirs(OUT, exist_ok=True)
 URL = "http://thredds.northwestknowledge.net:8080/thredds/dodsC/agg_terraclimate_{v}_1950_CurrentYear_GLOBE.nc"
