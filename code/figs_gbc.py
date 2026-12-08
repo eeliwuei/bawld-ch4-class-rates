@@ -45,6 +45,19 @@ def fig_map():
         lo = np.linspace(-180, 180, 361)
         gx, gy = tf.transform(lo, np.full_like(lo, latc))
         ax.plot(gx, gy, color="#d9d9d9", lw=0.4, zorder=1)
+    for lonc in range(-180, 180, 30):  # meridians every 30 degrees, labelled every 60 degrees
+        la = np.linspace(46, 84, 50)
+        gx, gy = tf.transform(np.full_like(la, lonc), la)
+        ax.plot(gx, gy, color="#d9d9d9", lw=0.4, zorder=1)
+        if lonc % 60 == 0:
+            tx, ty = tf.transform(lonc, 51.5)
+            lab = "0°" if lonc == 0 else ("180°" if lonc == -180 else f"{abs(lonc)}°{'E' if lonc > 0 else 'W'}")
+            ax.text(tx, ty, lab, fontsize=6.5, color="#525252", ha="center", va="center", zorder=2,
+                    bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.8))
+    for latc in (50, 60, 70, 80):  # parallel labels along 150 degrees E, clear of the site clusters
+        tx, ty = tf.transform(150, latc)
+        ax.text(tx, ty, f"{latc}°N", fontsize=6.5, color="#525252", ha="center", va="center", zorder=2,
+                bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.8))
     sc = ax.scatter(sx, sy, c=s["y"], s=8 + 3 * np.sqrt(s["n"]) * 4, cmap="viridis", edgecolor="k", linewidth=0.3, zorder=3)
     ax.scatter(ex, ey, marker="^", s=28, facecolor="none", edgecolor=C_M1, linewidth=0.9, zorder=4,
                label="eddy-covariance sites (cross-method test)")
